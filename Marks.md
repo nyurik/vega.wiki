@@ -1,1 +1,112 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Marks**
+
+Marks are the basic visual building block of a visualization. Similar to other mark-based frameworks such as [Protovis](http://protovis.org), marks provide basic shapes whose properties can be set according to backing data. Mark properties can be simple constants, or Scales and Encoders can be used to map from data to property values. The basic supported mark types are rectangles (`rect`), plotting symbols (`symbol`), general paths or polygons (`path`), circular arcs (`arc`), filled areas (`area`), lines (`line`), images (`image`) and text labels (`text`).
+
+Each mark supports a set of visual _properties_ which determine the position and appearance of mark instances. Typically one mark instance is generated per input data element; the exceptions are the `line` and `area` mark types, which represent multiple data elements as a contiguous line or area shape. There are three primary property sets: _enter_, _exit_ and _update_. _Enter_ properties are evaluated when data is processed for the first time and a mark instance is newly added to a scene. Similarly, _exit_ properties are evaluated when the data backing a mark is removed, and so the mark is leaving the visual scene. The _update_ properties are evaluated for all existing (non-exiting) mark instances. In addition, an optional _hover_ set determines visual properties when the mouse cursor hovers over a mark instance. Upon mouse out, the _update_ set is applied.
+
+A mark definition typically looks something like this:
+```json
+{
+  "type": "rect",
+  "from": {"data": "table"},
+  "properties": {
+    "enter": {...},
+    "exit": {...},
+    "update": {...},
+    "hover": {...}
+  }
+}
+```
+
+## Top-Level Mark Properties
+
+* __name__ [String] - A unique name for the mark instance (optional).
+* __type__ [String] - The mark type (`rect`, `path`, `arc`, etc.)
+* __from__ [Data] - The data this mark set should visualize.
+* __properties__ [Object] - An object containing the property set definitions.
+* __duration__ - [Number] The global transition duration, in milliseconds, for mark updates.
+* __delay__ - [ValueRef -> Number] The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.
+* __ease__ - [Number] The transition easing function for mark updates. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).
+
+## Mark Property Sets
+
+The rest of this page describes the available mark properties in greater detail. All visual mark property definitions are specified as name-value pairs in a property set (such as `update`, `enter`, or `exit`). The name is simply the name of the visual property. The value should be a _ValueRef_, as defined below. The transition parameters _duration_, _delay_ and _ease_ can also be set on a property set object to specify more nuanced behaviors (i.e., to use different animation styles for updating and exiting marks).
+
+## Value References
+
+A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include application of scale transform to either.
+
+* __value__ - [*] A constant value. If _field_ is specified, this value is ignored.
+* __field__ - [String | Array<String>] A field (column) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. A String value indicates the field name of the data to use. An Array of indicates references to nested values. For example, the field setting `['data', 'price']` is similar to `data.price` in standard JavaScript.
+* __scale__ - [String] The name of a scale transform to apply.
+* __offset__ - [Number] A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation.
+* __band__ - [Boolean] If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
+
+## Shared Visual Properties
+
+* __x__ [ValueRef -> Number] - The first (typically left-most) x-coordinate.
+* __x2__ [ValueRef -> Number] - The second (typically right-most) x-coordinate.
+* __width__ [ValueRef -> Number] - The width of the mark (if supported).
+* __y__ [ValueRef -> Number] - The first (typically top-most) y-coordinate.
+* __y2__ [ValueRef -> Number] - The second (typically bottom-most) y-coordinate.
+* __height__ [ValueRef -> Number] - The height of the mark (if supported).
+* __opacity__ [ValueRef -> Number] - The overall opacity.
+* __fill__ [ValueRef -> Color] - The fill color.
+* __fillOpacity__ [ValueRef -> Number] - The fill opacity.
+* __stroke__ [ValueRef -> Color] - The stroke color.
+* __strokeWidth__ [ValueRef -> Number] - The stroke width, in pixels.
+* __strokeOpacity__ [ValueRef -> Number] - The stroke opacity.
+* __duration__ [Number] - The transition duration, in milliseconds (see above).
+* __delay__ [ValueRef -> Number] - The transition delay, in milliseconds (see above).
+* __ease__ [String] - The transition easing function (see above).
+
+For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized.
+
+## rect
+
+* (No additional properties.)
+
+## symbol
+
+* __size__ [ValueRef -> Number] - The pixel area of the symbol. For example: in the case of circles, the radius is determined in part by the square root of the size value.
+* __shape__ [ValueRef -> String] - The symbol shape to use. One of `circle` (default), `square`, `cross`, `diamond`, `triangle-up`, or `triangle-down`
+
+## path
+
+* __path__ [ValueRef -> PathString] - A path definition in the form of an SVG Path string.
+
+## arc
+
+* __innerRadius__ [ValueRef -> Number] - The inner radius of the arc, in pixels.
+* __outerRadius__ [ValueRef -> Number] - The outer radius of the arc, in pixels.
+* __startAngle__ [ValueRef -> Number] - The start angle of the arc, in radians.
+* __endAngle__ [ValueRef -> Number] - The end angle of the arc, in radians.
+
+## area
+
+* __interpolate__ [ValueRef -> String] - The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.
+* __tension__ [ValueRef -> Number] - Depending on the interpolation type, sets the tension parameter.
+
+## line
+
+* __interpolate__ [ValueRef -> String] - The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.
+* __tension__ [ValueRef -> Number] - Depending on the interpolation type, sets the tension parameter.
+
+## image
+
+* __url__ [ValueRef -> String] - The URL from which to retrieve the image.
+* __align__ [ValueRef -> String] - The horizontal alignment of the text. One of `left`, `right`, `center`.
+* __baseline__ [ValueRef -> String] - The vertical alignment of the text. One of `top`, `middle`, `bottom`.
+
+## text
+
+* __text__ [ValueRef -> String] - The text to display.
+* __align__ [ValueRef -> String] - The horizontal alignment of the text. One of `left`, `right`, `center`.
+* __baseline__ [ValueRef -> String] - The vertical alignment of the text. One of `top`, `middle`, `bottom`.
+* __dx__ [ValueRef -> Number] - The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.
+* __dy__ [ValueRef -> Number] - The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.
+* __angle__ [ValueRef -> Number] - The rotation angle of the text, in degrees.
+* __font__ [ValueRef -> String] - The typeface to set the text in (e.g., `Helvetica Neue`).
+* __fontSize__ [ValueRef -> Number] - The font size, in pixels.
+* __fontWeight__ [ValueRef -> String] - The font weight (e.g., `bold`).
+* __fontStyle__ [ValueRef -> String] - The font style (e.g., `italic`).
