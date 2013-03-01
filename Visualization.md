@@ -13,6 +13,6 @@ _Visualization Properties_
 The other major components of a visualization are:
 
 * __data__ - [Array<Data>] Definitions of data to visualize. See the [[Data]] page.
-* __scales__ - [Array<Scales>] Scale transform definitions (optional). See the [[Scales]] page.
-* __axes__ - [Array<Axes>] Axis definitions (optional). See the [[Axes]] page.
-* __marks__ - [Array<Marks>] Graphical mark definitions. See the [[Marks]] page.
+* __scales__ - [Array<Scale>] Scale transform definitions (optional). See the [[Scales]] page.
+* __axes__ - [Array<Axis>] Axis definitions (optional). See the [[Axes]] page.
+* __marks__ - [Array<Mark>] Graphical mark definitions. See the [[Marks]] page.
