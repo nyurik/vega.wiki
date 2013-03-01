@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Data**
+
 Data is assumed to be represented in a tabular format, with data attributes accessible by unique names. Data bindings can be lazy (with data provided at chart instantiation time), or specified in advance (either through including the data inline or providing a URL from which to load the data).
 
 ## Data Properties
@@ -9,7 +11,7 @@ Data is assumed to be represented in a tabular format, with data attributes acce
 * __url__ - [String] A URL from which to load the data set. Use the _type_ property to ensure the loaded data is correctly parsed. If the _type_ property is not specified, the data is assumed to be in a row-oriented JSON format.
 * __transform__ - [Array<Transform>] An array of transforms to perform on the data. Transform operators will be run on the default data, as provided by late-binding or as specified by the _source_, _values_, or _url_ properties.
 
-## Data Formats
+## Formats
 
 Supported formats for loaded data:
 
@@ -25,6 +27,6 @@ Load a comma-separated values (CSV) file.
 
 Load a tab-separated values (TSV) file.
 
-## Data Transforms
+## Transforms
 
 Data sets can also be manipulated by a number of transforms. For more details, see the [[Data Transforms]] documentation.
