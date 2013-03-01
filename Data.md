@@ -9,7 +9,7 @@ Data is assumed to be represented in a tabular format, with data attributes acce
 * __values__ - [JSON] The actual data set to use. The _values_ property allows data to be inlined directly within the specification itself.
 * __source__ - [String] The name of another data set to use as the source for this data set. The _source_ property is particularly useful in combination with a transform pipeline to derive new data.
 * __url__ - [String] A URL from which to load the data set. Use the _type_ property to ensure the loaded data is correctly parsed. If the _type_ property is not specified, the data is assumed to be in a row-oriented JSON format.
-* __transform__ - [Array<Transform>] An array of transforms to perform on the data. Transform operators will be run on the default data, as provided by late-binding or as specified by the _source_, _values_, or _url_ properties.
+* __transform__ - [Array&lt;Transform&gt;] An array of transforms to perform on the data. Transform operators will be run on the default data, as provided by late-binding or as specified by the _source_, _values_, or _url_ properties.
 
 ## Formats
 
