@@ -31,7 +31,8 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 The following string values can be used to automatically set a scale range.
 
 * `width` - Set the scale range to `[0, width]`, where the width value is defined by the enclosing group or data rectangle.
-* `height` - Set the scale range to `[0, width]`, where the width value is defined by the enclosing group or data rectangle.
+* `height` - Set the scale range to `[0, height]`, where the height value is defined by the enclosing group or data rectangle.
+* `shapes` - Set the scale range to the symbol type names: `["circle", "cross", "diamond", "square", "triangle-down", "triangle-up"]`
 * `category10` - Set the scale range to a 10-color categorical palette:
 <b><font color="#1f77b4">#1f77b4</font>
 <font color="#ff7f0e">#ff7f0e</font>
