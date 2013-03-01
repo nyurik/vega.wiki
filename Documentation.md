@@ -8,14 +8,14 @@ While intended to be a general (platform-agnostic) specification, Vega has been 
 
 # Overview
 
-A Vega visualization specification is simply a JSON object that describes a visualization design. We refer to the top-level object as the _Visualization_ specification. A visualization consists of some basic properties (such as the width and height of the view) and definitions for the _Data_ to visualize, _Scales_ that map data values to visual values, _Axes_ that visualize these scales as ticks and labels, and finally _Marks_: graphical elements (such as rectangles, circles, arcs, etc) that visualize the data.
+A Vega visualization specification is simply a JSON object that describes a visualization design. We refer to the top-level object as the Visualization specification. A [[Visualization]] consists of basic properties (such as the width and height of the view) and definitions for: the [[Data]] to visualize, [[Scales]] that map data values to visual values, [[Axes]] that visualize these scales as ticks and labels, and [[Marks]]: graphical elements (such as rectangles, circles, arcs, etc) that visualize the data.
 
-# Detailed Documentation
+# Visualization Components
 
-Documentation for each component of a Vega specification can be found on these dedicated wiki pages:
+Documentation for each major component of a Vega specification can be found on these dedicated wiki pages:
 
-* [[Visualization]]
-* [[Data]]
-* [[Scales]]
-* [[Axes]]
-* [[Marks]]
+* [[Visualization]] - Top-level visualization properties
+* [[Data]] - Define, load and transform data
+* [[Scales]] - Map data properties to visual properties with scales 
+* [[Axes]] - Axes visualize scales for spatial encodings
+* [[Marks]] - Visualize data using various graphical marks
