@@ -1,4 +1,4 @@
-* [Vega Documentation](Documentation)
+* [[Documentation]]
  * [[Visualization]]
  * [[Data]]
  * [[Data Transforms]]
