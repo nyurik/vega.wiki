@@ -15,7 +15,8 @@ A Vega visualization specification is simply a JSON object that describes a visu
 Documentation for each major component of a Vega specification can be found on these dedicated wiki pages:
 
 * [[Visualization]] - Top-level visualization properties
-* [[Data]] - Define, load and transform data
-* [[Scales]] - Map data properties to visual properties with scales 
+* [[Data]] - Define and load data to visualize
+* [[Data Transforms]] - Transform data prior to visualization
+* [[Scales]] - Map data properties to visual properties using scales 
 * [[Axes]] - Axes visualize scales for spatial encodings
 * [[Marks]] - Visualize data using various graphical marks
