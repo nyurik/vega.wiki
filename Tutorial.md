@@ -60,7 +60,7 @@ Though not shown here, one can use the `viewport` property to determine the visi
 
 ## Data
 
-The `data` property is an array of data definitions. Each entry in the data array must be an object with a unique `name` for the data set. As shown here, data can be directly defined inline using the `values` property.
+The `data` property is an array of data definitions. Each entry in the data array must be an object with a unique `name` for the data set. As shown here, data can be directly defined inline using the `values` property. In this example, we have an array of data objects with `x` (a string label) and `y` (a number) fields.
 
 ```
   "data": [
@@ -75,13 +75,17 @@ The `data` property is an array of data definitions. Each entry in the data arra
   ],
 ```
 
-Data can be loaded from the web by using the `url` property (including JSON and CSV files), derived from a previously defined data set using the `source` property, or left undefined and dynamically set when the visualization is constructed. Only one of the `values`, `url` or `source` properties may be defined. For more details see the [[Data]] documentation.
+Data can be loaded from the web by using the `url` property (including JSON and CSV files), derived from a previously defined data set using the `source` property, or left undefined and dynamically set when the visualization is constructed. Only one of the `values`, `url` or `source` properties may be defined.
+
+When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a container object. As a result, fields of the raw data such as `x` or `y` above are then referenced as `data.x` or `data.y`. You'll often see this in Vega's array notation as `["data","x"]` or `["data","y"]`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"index"`, which is a 0-based index based on the order of objects in the input data.
+
+Data sets in Vega can also be modified using a collection of [[Data Transforms]] such as filter, grouping, statistics and layout operations. Transformations are specified using the `transform` property, which takes an array of transform definitions.
+
+For more details see the [[Data]] documentation.
 
 ## Scales
 
-Scale functions map data values to visual values, such as pixel positions or colors. Here we've defined two scales, one each for the X and Y axes. The X axis uses an `ordinal` scale, which maps a `domain` of ordered elements (in this case letters) to a visual `range`. The Y axis uses a quantitative `linear` scale, which is the default scale type and so not explicitly defined here.
-
-Note that each scale definition should have a unique name. (Actually, to be precise, scale definitions nested within `group` marks _can_ repeat names to override previously defined scales, but that is a more advanced concept.)
+Scale functions map data values to visual values, such as pixel positions or colors:
 
 ```
   "scales": [
@@ -89,6 +93,10 @@ Note that each scale definition should have a unique name. (Actually, to be prec
     {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":["data","y"]}}
   ],
 ```
+
+Here we've defined two scales, one each for the X and Y axes. The X axis uses an `ordinal` scale, which maps a `domain` of ordered elements (in this case letters) to a visual `range`. The Y axis uses a quantitative `linear` scale, which is the default scale type and so not explicitly defined here.
+
+Note that each scale definition should have a unique name. (Actually, to be precise, scale definitions nested within `group` marks _can_ repeat names to override previously defined scales, but that is a more advanced concept.)
 
 The `range` settings of `"width"` and `"height"` are conveniences provided by Vega, and in this case map to the arrays `[0, 400]` and `[0, 200]`, as defined by the size of the visualization. Ranges can also be defined explicitly as arrays of values: two-element numerical arrays should be used for spatial mappings, longer arrays (e.g., of RGB hex values like `"#ffa804"`) can be used for ordinal mappings such as color palettes.
 
