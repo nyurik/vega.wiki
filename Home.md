@@ -2,7 +2,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 ## Documentation and Tutorials
 
-[Vega Documentation](/wiki/Documentation)
+[Vega Documentation](wiki/Documentation)
 * [[Visualization]] - Top-level visualization properties.
 * [[Data]] - Define and load data to visualize.
 * [[Data Transforms]] - Transform data prior to visualization.
