@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
+
 Here is an example Vega specification for a simple bar chart. First take a look at the full definition. Then, we'll examine each part in turn.
 
 ## Bar Chart Specification
