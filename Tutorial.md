@@ -100,7 +100,7 @@ For more details, see the [[Scales]] documentation.
 
 ## Axes
 
-Axes visualize scales using ticks and labels that can help viewers interpret a chart. Vega supports standard `x` and `y` scale types for horizontal and vertical axes, respectively. At minimum, an axis definition must specify the axis type and the scale to visualize. Based on their type, axes are automatically positioned on the edges of a visualization (or enclosing `group` mark, in more advanced situations). To ensure axes are visible, you may need to appropriately set the `padding` values for the visualization.
+Axes visualize scales using ticks and labels that can help viewers interpret a chart.
 
 ```
   "axes": [
@@ -109,7 +109,9 @@ Axes visualize scales using ticks and labels that can help viewers interpret a c
   ],
 ```
 
-Axes can be further customized. Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels.
+Vega supports standard `x` and `y` scale types for horizontal and vertical axes, respectively. At minimum, an axis definition must specify the axis type and the scale to visualize. Based on their type, axes are automatically positioned on the edges of a visualization (or enclosing `group` mark, in more advanced situations). To ensure axes are visible, you may need to appropriately set the `padding` values for the visualization.
+
+Now let's look at how we might further customize the axes:
 
 ```
   "axes": [
@@ -117,6 +119,8 @@ Axes can be further customized. Here we've adjusted the Y axis in multiple ways,
     {"type":"y", "scale":"y", "ticks":5, "orient":"right", "offset":6}
   ],
 ```
+
+Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels.
 
 For more details, see the [[Axes]] documentation.
 
