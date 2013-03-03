@@ -1,14 +1,14 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
 
-This tutorial is intended to introduce the reader to the Vega visualization specification language. We'll start with a simple bar chart and deconstruct it into its component elements.
+This tutorial is intended to introduce you to the basics of the Vega visualization specification language. We'll look at a bar chart and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
 
 ## Bar Chart Specification
 
-Here is one of the most basic (but also most useful!) forms of visualization, the bar chart:
+Here is one of the most basic (but also most useful!) forms of visualization, the humble bar chart:
 
-![Vega Bar Chart](bar1.png)
+![Vega Bar Chart](http://trifacta.github.com/vega/images/bar1.png)
 
-And here is a Vega specification for defining this bar chart. First take a look over the full definition. We'll then examine each part in turn.
+And here is the Vega specification that defines the bar chart. First take a look over the full definition; we'll then examine each part in turn.
 
 ```json
 {
@@ -136,7 +136,7 @@ Now let's look at how we might further customize the axes:
 
 Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels. Here's what the modified visualization looks like:
 
-![Vega Bar Chart](bar2.png)
+![Vega Bar Chart](http://trifacta.github.com/vega/images/bar2.png)
 
 For more details, see the [[Axes]] documentation.
 
@@ -187,7 +187,7 @@ For more details see the [[Marks]] documentation.
 
 You've now worked through a full Vega visualization. Next, we recommend experimenting with and modifying this example. Can you adjust the scales and axes? Can you change the chart from a vertical bar chart to a horizontal bar chart? Can you visualize a new data set with a similar structure?
 
-Then, we recommend exploring and modifying the various examples included with Vega. Many of the more advanced examples include data transforms that you'll want to learn in order to organize data elements and perform layouts. As you explore, you may find it useful to refer to the documentation for each of the main visualization components:
+Then, we recommend exploring and modifying the examples included in the [Vega Editor](http://trifacta.github.com/vega/editor). Many of the more advanced examples include data transforms that you'll want to learn in order to organize data elements and perform layouts. As you explore, you may find it useful to refer to the documentation for each of the main visualization components:
 
 * [[Visualization]] - Top-level visualization properties
 * [[Data]] - Define and load data to visualize
