@@ -6,11 +6,13 @@ A Vega specification is simply a JSON object that describes a visualization. A s
 
 While intended to be a general (platform-agnostic) specification, Vega has been primary designed for creating web-based visualizations using HTML5 technologies. This focus has inevitably sculpted the specification language to the web domain.
 
-# Overview
+## Overview
 
 A Vega visualization specification is simply a JSON object that describes a visualization design. We refer to the top-level object as the Visualization specification. A [[Visualization]] consists of basic properties (such as the width and height of the view) and definitions for: the [[Data]] to visualize, [[Scales]] that map data values to visual values, [[Axes]] that visualize these scales as ticks and labels, and [[Marks]]: graphical elements (such as rectangles, circles, arcs, etc) that visualize the data.
 
-# Visualization Components
+We recommend that you start by reading the introductory [Bar Chart Tutorial](Tutorial) example.
+
+## Specification Components
 
 Documentation for each major component of a Vega specification can be found on these dedicated wiki pages:
 
