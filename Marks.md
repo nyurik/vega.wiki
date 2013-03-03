@@ -95,8 +95,8 @@ For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dim
 ## image
 
 * __url__ [ValueRef -> String] - The URL from which to retrieve the image.
-* __align__ [ValueRef -> String] - The horizontal alignment of the text. One of `left`, `right`, `center`.
-* __baseline__ [ValueRef -> String] - The vertical alignment of the text. One of `top`, `middle`, `bottom`.
+* __align__ [ValueRef -> String] - The horizontal alignment of the image. One of `left`, `right`, `center`.
+* __baseline__ [ValueRef -> String] - The vertical alignment of the image. One of `top`, `middle`, `bottom`.
 
 ## text
 
