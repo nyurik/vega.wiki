@@ -1,10 +1,14 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
 
-Here is an example Vega specification for a simple bar chart. First take a look at the full definition. Then, we'll examine each part in turn.
+This tutorial is intended to introduce the reader to the Vega visualization specification language. We'll start with a simple bar chart and deconstruct it into its component elements.
 
 ## Bar Chart Specification
 
+Here is one of the most basic (but also most useful!) forms of visualization, the bar chart:
+
 ![Vega Bar Chart](bar1.png)
+
+And here is a Vega specification for defining this bar chart. First take a look over the full definition. We'll then examine each part in turn.
 
 ```json
 {
