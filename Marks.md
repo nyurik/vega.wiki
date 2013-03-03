@@ -34,13 +34,22 @@ The rest of this page describes the available mark properties in greater detail.
 
 ## Value References
 
-A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include application of scale transform to either.
+A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include the application of a scale transform to either.
 
 * __value__ - [*] A constant value. If _field_ is specified, this value is ignored.
 * __field__ - [String | Array&lt;String&gt;] A field (column) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. A String value indicates the field name of the data to use. An Array of indicates references to nested values. For example, the field setting `['data', 'price']` is similar to `data.price` in standard JavaScript.
 * __scale__ - [String] The name of a scale transform to apply.
 * __offset__ - [Number] A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation.
 * __band__ - [Boolean] If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
+
+### Examples
+
+* `{"value": 5}` - The constant value `5`.
+* `{"field": ["data", "price"]}` - The value of `data.price`, for the current datum.
+* `{"scale": "x", "value": 0}` - The result of running the value `0` through the scale named `x`.
+* `{"scale": "y", "field": ["data","price"]}` - The result of running `data.price` for the current datum through the scale named `y`.
+* `{"scale": "x", "band": true}` - The range band width of the ordinal scale `x`. Note that the scale must be ordinal!
+* `{"scale": "x", "band": true, "offset": -1}` - The range band width of the ordinal scale `x`, reduced (negative offset) by one pixel.
 
 ## Shared Visual Properties
 
