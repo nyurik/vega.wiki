@@ -20,9 +20,9 @@ A mark definition typically looks something like this:
 
 ## Top-Level Mark Properties
 
+* __type__ [String] - The mark type (`rect`, `path`, `arc`, etc.)
 * __name__ [String] - A unique name for the mark instance (optional).
 * __description__ [String] - An optional description of this mark. Can be used as a comment.
-* __type__ [String] - The mark type (`rect`, `path`, `arc`, etc.)
 * __from__ [Object] - An object describing the data this mark set should visualize. The supported properties are `data` (the name of the data set to use) and `transform` (to provide an array of data transformations to apply). If the `data` property is not defined, the mark will attempt to inherit data from its parent group mark, if any. Otherwise, a default, single element data set is assumed.
 * __properties__ [Object] - An object containing the property set definitions.
 * __duration__ - [Number] The global transition duration, in milliseconds, for mark updates.
