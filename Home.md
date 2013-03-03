@@ -1,7 +1,12 @@
-* [[Documentation]]
- * [[Visualization]]
- * [[Data]]
- * [[Data Transforms]]
- * [[Scales]]
- * [[Axes]]
- * [[Marks]]
+__Vega__ is a _visualization grammar_, a declarative format for creating, saving and sharing visualization designs - without programming. This wiki contains documentation and learning materials for getting up and running with Vega.
+
+[Vega Documentation](Documentation)
+* [[Visualization]] - Top-level visualization properties.
+* [[Data]] - Define and load data to visualize.
+* [[Data Transforms]] - Transform data prior to visualization.
+* [[Scales]] - Map data properties to visual properties using scales.
+* [[Axes]] - Axes visualize scales for spatial encodings.
+* [[Marks]] - Visualize data using various graphical marks.
+* [[Runtime]] - Deploying and using the browser-based Vega runtime.
+
+[[Tutorial]] - A Vega Bar Chart, Deconstructed
