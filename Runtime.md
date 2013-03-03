@@ -31,9 +31,9 @@ The HTML headers import the necessary libraries (D3 and Vega) and standard Vega 
 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart instances. This constructor takes up to three arguments: 
 
-* __el__ - [_required_] the DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
-* __data__ - [_optional_] an object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Only data sets whose names do not match any data definitions in the Vega specification will be ignored.
-* __renderer__ - [_optional_] specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be ysed instead.
+* __el__ - _(required)_ the DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+* __data__ - _(optional)_ an object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Only data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* __renderer__ - _(optional)_ specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be ysed instead.
 
 Once a visualization component has been instantiated and configured, the `update()` method initiates visual encoding and rendering.
 
