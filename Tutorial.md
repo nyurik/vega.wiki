@@ -4,6 +4,8 @@ Here is an example Vega specification for a simple bar chart. First take a look 
 
 ## Bar Chart Specification
 
+![Vega Bar Chart](bar1.png)
+
 ```json
 {
   "width": 400,
@@ -128,7 +130,9 @@ Now let's look at how we might further customize the axes:
   ],
 ```
 
-Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels.
+Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels. Here's what the modified visualization looks like:
+
+![Vega Bar Chart](bar2.png)
 
 For more details, see the [[Axes]] documentation.
 
