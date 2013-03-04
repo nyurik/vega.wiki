@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
 
-This tutorial is intended to introduce you to the basics of the Vega visualization specification language. We'll look at a bar chart and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
+This tutorial is intended to introduce you to the basics of the Vega. We'll look at a bar chart and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
 
 ## Bar Chart Specification
 
