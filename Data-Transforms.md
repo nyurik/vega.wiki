@@ -62,6 +62,19 @@ By default, the __geopath__ transform sets the following values on each datum:
 
 ### ▸ link
 
+Computes a path definition for connecting nodes within a node-link network or tree diagram.
+
+_Properties_
+* __source__ [Field] - The data field that references the source node for this link.
+* __target__ [Field] - The data field that references the target node for this link.
+* __shape__ [String] - A string describing the path shape to use. One of `"line"` (default), `"curve"`, `"diagonal"`, `"diagonalX"`, or `"diagonalY"`.
+* __tension__ [Number] - A tension parameter in the range [0,1] for the "tightness" of `"curve"`-shaped links.
+
+_Output_
+
+By default, the __link__ transform sets the following values on each datum:
+* __path__
+
 ### ▸ pie
 
 Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
