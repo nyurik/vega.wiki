@@ -1,6 +1,8 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Data Transforms**
 
-A data transform performs operations on a data set prior to visualization. Common examples include filtering and grouping (e.g., group data points with the same stock ticker for plotting as separate lines). Other examples include layout functions (e.g., streamgraphs, treemaps, graph layout) that are run prior to mark encoding.
+A data transform performs operations on a data set prior to visualization. Common examples include filtering and grouping (e.g., group data points with the same stock ticker for plotting as separate lines). Other examples include layout functions (e.g., stream graphs, treemaps, graph layout) that are run prior to mark encoding.
+
+All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.
 
 ## Data Manipulation Transforms
 
@@ -21,6 +23,26 @@ These transforms can be used to manipulate the data: to filter and sort elements
 These transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
 ### ▸ force
+
+Performs force-directed layout for network data. Force-directed layouts treat nodes as charged particles and edges (links among nodes) as springs, and uses a physics simulation to determine node positions. The __force__ transform acts on two data sets: one containing nodes and one containing links. Apply the transform to the node data, and include the name of the link data as a transform parameter.
+
+_Properties_
+* __links__ [String] - The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.
+* __size__ [Array<Number>] - The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.
+* __iterations__ [Number] - The number of iterations to run the force directed layout. The default value is 500.
+* __charge__ [Number | Field] - The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.
+* __linkDistance__ [Number | Field] - Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.
+* __linkStrength__ [Number | Field] - Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.
+* __friction__ [Number] - The strength of the friction force used to stabilize the layout.
+* __theta__ [Number] - The theta parameter for the Barnes-Hut algorithm, which is used to compute charge forces between nodes.
+* __gravity__ [Number] - The strength of the pseudo-gravity force that pulls nodes towards the center of the layout area.
+* __alpha__ [Number] - A "temperature" parameter that determines how much node positions are adjusted at each step.
+
+_Output_
+
+By default, the __force__ transform sets the following values on each node datum:
+* __x__, __y__, __px__, __py__, __fixed__, __weight__, __index__
+
 ### ▸ geo
 
 Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
