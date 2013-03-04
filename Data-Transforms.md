@@ -147,41 +147,49 @@ This example computes descriptive statistics, including the median.
 
 ### ▸ unique
 
-Description
+Given an input data set, constructs a new data set containing the unique values for a requested field.
 
 _Properties_
-* __prop__ - [Type] Description
+* __field__ - [Field] The data field for which to compute unique values.
+* __as__ - [String] The field name under which to store the unique values in the new data set.
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+The __unique__ transform produces a new data set consisting of objects with a single defined property, named according to the _as_ parameter.
 
 _Example_
 
 ```
-{}
+{"type": "unique", "field": ["data", "category"], "as": "value"}
 ```
-Description
+This example extracts all unique values of `data.category` in the input data, and produces a new data set in which each object contains a unique value in the `value` property.
 
 ### ▸ zip
 
-Description
+Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set.
 
 _Properties_
-* __prop__ - [Type] Description
+* __with__ - [String] The name of the secondary data set to "zip" with the current, primary data set.
+* __as__ - [String] The name of the field in which to store the secondary data set values.
+* __key__ - [Field] The field in the primary data set to match against the secondary data set.
+* __withKey__ [Field] the field in the secondary data set to match against the primary data set. 
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+The __zip__ transform extends the primary data set with values from a matching member of the secondary ("`with`") data set, and stores the value from the secondary data in the field specified by the _as_ parameter.
 
 _Example_
 
 ```
-{}
+{
+  "type": "zip",
+  "key": ["data", "id"],
+  "with": "unemployment",
+  "withKey": ["data", "key"],
+  "as": "value"
+}
 ```
-Description
+This example matches records in the input data with records in the data set named "unemployment", where the values of `data.id` (primary data) and `data.key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
 
 ## Visual Encoding Transforms
 
