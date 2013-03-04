@@ -48,7 +48,7 @@ Supported formats for loaded data:
 
 Loads a JavaScript Object Notation (JSON) file. Assumes row-oriented data, where each row is an object with named attributes. If specified, the `format` parameter should have a `type` property of `"json"`, and can also accept the following:
 
-* __property__ [String | Array<String>] - The JSON property containing the desired data. This parameter can be used when the loaded JSON file may have surrounding structure or meta-data.
+* __property__ [String | Array&lt;String&gt;] - The JSON property containing the desired data. This parameter can be used when the loaded JSON file may have surrounding structure or meta-data.
 
 ### ▸ csv
 
