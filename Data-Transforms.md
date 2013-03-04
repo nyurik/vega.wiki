@@ -6,28 +6,28 @@ A data transform performs operations on a data set prior to visualization. Commo
 
 These transforms can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
-### array
-### copy
-### facet
-### filter
-### flatten
-### sort
-### stats
-### unique
-### zip
+### ▸ array
+### ▸ copy
+### ▸ facet
+### ▸ filter
+### ▸ flatten
+### ▸ sort
+### ▸ stats
+### ▸ unique
+### ▸ zip
 
 ## Visual Encoding Transformations
 
 These transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
-### force
-### geo
-### geopath
-### link
-### pie
-### stack
+### ▸ force
+### ▸ geo
+### ▸ geopath
+### ▸ link
+### ▸ pie
+### ▸ stack
 
-### treemap
+### ▸ treemap
 
 Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout. The __treemap__ transform is intended for visualizing hierarchical or faceted data with the __rect__ mark type.
 
@@ -44,7 +44,7 @@ _Output_
 By default, the treemap transform sets the following values on each datum:
 * __x__, __y__, __width__, __height__
 
-### wordcloud
+### ▸ wordcloud
 
 Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The __wordcloud__ transform is intended for visualizing words or phrases with the __text__ mark type.
 
