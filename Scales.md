@@ -15,13 +15,6 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 * __reverse__ - [Boolean] If true, flips the scale range.
 * __round__ - [Boolean] If true, rounds numeric output values to integers. This can be helpful for snapping to the pixel grid.
 
-## Scale Domains
-
-Scale domains may be defined directly as an array of values, or can be inferred from input data. In the latter case, the scale domain can be defined in Vega as an object we call a "DataRef" (for _data reference_). A DataRef is simply an object with two properties:
-
-* __data__ - [String] The name of the data set containing domain values.
-* __field__ - [String | Array&lt;String&gt;] A reference to the desired data field (e.g., `["data", "price"]` for `data.price`).
-
 ## Ordinal Scale Properties
 
 * __points__ - [Boolean] If true, distributes the ordinal values over a quantitative range at uniformly spaced points. The spacing of the points can be adjusted using the _padding_ property. If false, the ordinal scale will construct evenly-spaced bands, rather than points.
@@ -32,6 +25,15 @@ Scale domains may be defined directly as an array of values, or can be inferred 
 * __exponent__ - [Number] Sets the exponent of the scale transformation. For `pow` scale types only, otherwise ignored.
 * __nice__ - [Boolean] If true, modifies the scale domain to use more human-friendly numbers for the range (e.g., 7 instead of 6.96).
 * __zero__ - [Boolean] If true, ensures that a zero baseline value is included in the scale domain. This option is ignored for non-quantitative scales.
+
+## Scale Domains
+
+Scale domains may be defined directly as an array of values, or can be inferred from input data. In the latter case, the scale domain can be defined in Vega as an object we call a "DataRef" (for _data reference_). A DataRef is simply an object with up to two properties:
+
+* __data__ - [String] The name of the data set containing domain values.
+* __field__ - [String | Array&lt;String&gt;] A reference to the desired data field (e.g., `["data", "price"]` for `data.price`).
+
+_Advanced Use_: For scales that are defined within a __group__ mark, one can omit the _data_ property to tell Vega to instead use the data values that are bound to the __group__ mark instance.
 
 ## Scale Range Literals
 
