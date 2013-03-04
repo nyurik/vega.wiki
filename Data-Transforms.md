@@ -22,10 +22,69 @@ These transforms can be used to create more advanced visualizations, including l
 
 ### ▸ force
 ### ▸ geo
+
+Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
+
+_Properties_
+* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercactor"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
+* __lon__ [Field] - The input longitude values.
+* __lat__ [Field] - The input latitude values.
+* __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
+* __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
+* __scale__ [Number] - The scale of the projection.
+* __rotate__ [Number] - The rotation of the projection.
+* __precision__ [Number] - The desired precision of the projection.
+* __clipAngle__ [Number] - The clip angle of the projection.
+
+_Output_
+By default, the __geo__ transform sets the following values on each datum:
+* __x__, __y__
+
 ### ▸ geopath
+
+Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
+
+_Properties_
+* __field__ [Field] - The data field containing GeoJSON Feature data.
+* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercactor"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
+* __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
+* __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
+* __scale__ [Number] - The scale of the projection.
+* __rotate__ [Number] - The rotation of the projection.
+* __precision__ [Number] - The desired precision of the projection.
+* __clipAngle__ [Number] - The clip angle of the projection.
+
+_Output_
+By default, the __geopath__ transform sets the following values on each datum:
+* __path__
+
 ### ▸ link
+
 ### ▸ pie
+
+Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
+
+_Properties_
+* __sort__ [Boolean] - If true, will sort the data prior to computing angles.
+* __value__ [Field] - The data values to encode as angular spans.
+
+_Output_
+By default, the __pie__ transform sets the following values on each datum:
+* __startAngle__, __endAngle__
+
 ### ▸ stack
+
+Computes layout values for stacked graphs, as in stacked bar charts or stream graphs.
+
+_Properties_
+* __point__ [Field] - The data field determining the "points" at which to stack. When values are stacked vertically, this corresponds to the x-coorindates.
+* __height__ [Field] - The data field determining the thickness or "height" of a stacks.
+* __offset__ [String] - The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].
+* __order__ [String] - The sort order for stack layers. One of `default` (default), `reverse`, or `inside-out`.
+
+_Output_
+By default, the __stack__ transform sets the following values on each datum:
+* __y__,  __y2__
 
 ### ▸ treemap
 
@@ -40,7 +99,6 @@ _Properties_
 * __value__ [Field] - The values to use to determine the area of each leaf-level treemap cell.
 
 _Output_
-
 By default, the treemap transform sets the following values on each datum:
 * __x__, __y__, __width__, __height__
 
@@ -59,6 +117,5 @@ _Properties_
 * __text__ [Field] - The data field containing the text to visualize for each datum.
 
 _Output_
-
 By default, the wordcloud transform sets the following values on each datum:
 * __x__, __y__, __font__, __fontSize__, __angle__
