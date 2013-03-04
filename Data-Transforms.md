@@ -43,6 +43,12 @@ _Output_
 By default, the __force__ transform sets the following values on each node datum:
 * __x__, __y__, __px__, __py__, __fixed__, __weight__, __index__
 
+_Example_
+
+`{"type": "force", "links": "edges", "linkDistance": 70, "charge": -100, "iterations": 1000}`
+
+This example assumes a data set named "`edges`" has already been defined, and has appropriate `source` and `target` attributes that reference the graph nodes.
+
 ### ▸ geo
 
 Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
@@ -63,6 +69,21 @@ _Output_
 By default, the __geo__ transform sets the following values on each datum:
 * __x__, __y__
 
+_Example_
+
+```
+{
+  "type": "geo",
+  "lat": ["data", "latitude"],
+  "lon": ["data", "longitude"],
+  "projection": "winkel3",
+  "scale": 300,
+  "translate": [960, 500]
+}
+```
+
+This example computes a Winkel3 projection for lat/lon pairs stored in the `data.latitude` and `data.longitude` attributes.
+
 ### ▸ geopath
 
 Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
@@ -82,6 +103,20 @@ _Output_
 By default, the __geopath__ transform sets the following values on each datum:
 * __path__
 
+_Example_
+
+```
+{
+  "type": "geopath",
+  "field": "data",
+  "projection": "winkel3",
+  "scale": 300,
+  "translate": [960, 500]
+}
+```
+
+This example creates path definitions using a Winkel3 projection applied to GeoJSON data stored in the `data` attribute of input data elements.
+
 ### ▸ link
 
 Computes a path definition for connecting nodes within a node-link network or tree diagram.
@@ -97,6 +132,16 @@ _Output_
 By default, the __link__ transform sets the following values on each datum:
 * __path__
 
+_Examples_
+
+`{"type": "link", "shape": "line"}`
+
+Create straight-line links.
+
+`{"type": "link", "shape": "curve", "tension": 0.15}`
+
+Creates curved links with a limited amount of curvature (tension = 0.15).
+
 ### ▸ pie
 
 Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
@@ -109,6 +154,12 @@ _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
 * __startAngle__, __endAngle__
+
+_Example_
+
+`{"type": "pie", "value": ["data", "price"]}`
+
+Computes angular widths for pie slices based on the field `data.price`.
 
 ### ▸ stack
 
@@ -124,6 +175,17 @@ _Output_
 
 By default, the __stack__ transform sets the following values on each datum:
 * __y__,  __y2__
+
+_Example_
+
+```
+"transform": [
+  {"type": "facet", "keys": [["data","group"]]},
+  {"type": "stack", "point": ["data","x"], "height": ["data","y"]}
+]
+```
+
+This example first applies a __facet__ transform to split the data into groups (stacks) according to the field `data.group`. Next, it applies a __stack__ transform to determine a stacked graph layout.
 
 ### ▸ treemap
 
@@ -141,6 +203,12 @@ _Output_
 
 By default, the treemap transform sets the following values on each datum:
 * __x__, __y__, __width__, __height__
+
+_Example_
+
+`{"type": "treemap", "value": ["data", "price"]}`
+
+Computes a treemap layout where elements are sized according to the field `data.price`. This example assumes the input data is hierarchical or has already been suitably faceted.
 
 ### ▸ wordcloud
 
@@ -160,3 +228,17 @@ _Output_
 
 By default, the wordcloud transform sets the following values on each datum:
 * __x__, __y__, __font__, __fontSize__, __angle__
+
+_Example_
+
+```
+{
+  "type": "wordcloud",
+  "text": ["data", "text"],
+  "font": "Helvetica Neue",
+  "fontSize": ["data", "value"],
+  "rotate": {"random": [-60,-30,0,30,60]}
+}
+```
+
+Computes a word cloud layout using random angles in the set [-60,-30,0,30,60].
