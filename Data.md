@@ -1,6 +1,17 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Data**
 
-Data is assumed to be represented in a tabular format, with data attributes accessible by unique names. Data bindings can be lazy (with data provided at chart instantiation time), or specified in advance (either through including the data inline or providing a URL from which to load the data).
+The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object. Raw input data (the original rows) are stored in the `data` property of this object. Derived values (from statistical or visual encoding transforms) are then stored on this special object.
+
+For example, if a Vega spec loads input JSON data like this:
+```
+[{"x":0, "y":3}, {"x":1, "y":5}]
+```
+the input data is then loaded into data objects like this:
+```
+[{"index":0, "data":{"x":0, "y":3}}, {"index":1, "data":{"x":1, "y":5}}]
+```
+
+Data sets can be specified directly (either through including the data inline or providing a URL from which to load the data), or bound dynamically at runtime (by providing data at chart instantiation time).
 
 ## Examples
 
