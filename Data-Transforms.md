@@ -37,6 +37,7 @@ _Properties_
 * __clipAngle__ [Number] - The clip angle of the projection.
 
 _Output_
+
 By default, the __geo__ transform sets the following values on each datum:
 * __x__, __y__
 
@@ -55,6 +56,7 @@ _Properties_
 * __clipAngle__ [Number] - The clip angle of the projection.
 
 _Output_
+
 By default, the __geopath__ transform sets the following values on each datum:
 * __path__
 
@@ -69,6 +71,7 @@ _Properties_
 * __value__ [Field] - The data values to encode as angular spans.
 
 _Output_
+
 By default, the __pie__ transform sets the following values on each datum:
 * __startAngle__, __endAngle__
 
@@ -83,6 +86,7 @@ _Properties_
 * __order__ [String] - The sort order for stack layers. One of `default` (default), `reverse`, or `inside-out`.
 
 _Output_
+
 By default, the __stack__ transform sets the following values on each datum:
 * __y__,  __y2__
 
@@ -99,6 +103,7 @@ _Properties_
 * __value__ [Field] - The values to use to determine the area of each leaf-level treemap cell.
 
 _Output_
+
 By default, the treemap transform sets the following values on each datum:
 * __x__, __y__, __width__, __height__
 
@@ -117,5 +122,6 @@ _Properties_
 * __text__ [Field] - The data field containing the text to visualize for each datum.
 
 _Output_
+
 By default, the wordcloud transform sets the following values on each datum:
 * __x__, __y__, __font__, __fontSize__, __angle__
