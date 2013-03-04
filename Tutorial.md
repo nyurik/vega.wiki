@@ -81,13 +81,18 @@ The `data` property is an array of data definitions. Each entry in the data arra
   ],
 ```
 
-Data can be loaded from the web by using the `url` property (including JSON and CSV files), derived from a previously defined data set using the `source` property, or left undefined and dynamically set when the visualization is constructed. Only one of the `values`, `url` or `source` properties may be defined.
+In Vega specifications, data can be:
+* loaded from the web by using the `url` property (including JSON and CSV files),
+* derived from a previously defined data set using the `source` property,
+* or left undefined and dynamically set when the visualization is constructed.
+
+Only _one_ of the `values`, `url` or `source` properties may be defined.
 
 When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a container object. As a result, fields of the raw data such as `x` or `y` above are then referenced as `data.x` or `data.y`. You'll often see this in Vega's array notation as `["data","x"]` or `["data","y"]`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"index"`, which is a 0-based index based on the order of objects in the input data.
 
 Data sets in Vega can also be modified using a collection of [[Data Transforms]] such as filter, grouping, statistics and layout operations. Transformations are specified using the `transform` property, which takes an array of transform definitions.
 
-For more details see the [[Data]] documentation.
+For more details see the [[Data]] and [[Data Transforms]] documentation.
 
 ## Scales
 
