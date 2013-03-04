@@ -44,19 +44,19 @@ Finally, one might copy an existing data set and/or apply data transforms. In th
 
 Supported formats for loaded data:
 
-### json
+### ▸ json
 
 Loads a JavaScript Object Notation (JSON) file. Assumes row-oriented data, where each row is an object with named attributes. If specified, the `format` parameter should have a `type` property of `"json"`, and can also accept the following:
 
 * __property__ [String | Array<String>] - The JSON property containing the desired data. This parameter can be used when the loaded JSON file may have surrounding structure or meta-data.
 
-### csv
+### ▸ csv
 
 Load a comma-separated values (CSV) file. The `format` parameter should have a `type` property of `"csv"`, and can also accept the following:
 
 * __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the CSV file. By default, all attributes are treated as strings. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"` or "`boolean`").
 
-### tsv
+### ▸ tsv
 
 Load a tab-separated values (TSV) file. The `format` parameter should have a `type` property of `"tsv"`, and can also accept the following:
 
