@@ -69,79 +69,81 @@ Facets the data according to the values of the `data.category` attribute.
 
 ### ▸ filter
 
-Description
+Filters elements from a data set to remove unwanted items.
 
 _Properties_
-* __prop__ - [Type] Description
+* __test__ - [String] A string containing an expression (in JavaScript syntax) for the filter predicate. The expression language includes the variable `d`, corresponding to the current data object.
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+The __filter__ transform returns a new data set containing only elements that match the filter _test_.
 
 _Example_
 
 ```
-{}
+{"type": "filter", "test": "d.data.x > 10"}
 ```
-Description
+This example retains only data elements for which the field `data.x` is greater than 10.
 
 ### ▸ flatten
 
-Description
+Converts a faceted or hierarchical data set back into a flat, tabular structure.
 
 _Properties_
-* __prop__ - [Type] Description
+_None_
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+The __flatten__ transform returns an array of flattened data values.
 
 _Example_
 
 ```
-{}
+{"type": "flatten"}
 ```
-Description
+Flattens a faceted or tree data set.
 
 ### ▸ sort
 
-Description
+Sorts the values of a data set (whether it be flat or faceted).
 
 _Properties_
-* __prop__ - [Type] Description
+* __by__ - [String | Array&lt;String&gt;] A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+The __sort__ transform returns the input data set with elements sorted in place.
 
 _Example_
 
 ```
-{}
+{"type": "sort", "by": "-index"}
 ```
-Description
+This example sorts a data set in descending order by the value of the `index` field.
 
 ### ▸ stats
 
-Description
+Computes descriptive statistics for a data set. If the data set is faceted, this transform will compute stats separately for each facet. By default, the __stats__ operator computes minimum, maximum, sum, mean (average), sample variance and sample standard deviation statistics.
 
 _Properties_
-* __prop__ - [Type] Description
+* __value__ - [Field] The field for which to compute the statistics. This field should contain quantitative values.
+* __median__ - [Boolean] If true, the median statistic will also be computed.
 
 _Output_
 
-By default, the __tx__ transform sets the following values on each datum:
-* __field__
+By default, the __stats__ transform sets the following values on each datum:
+* __count__, __min__, __max__, __sum__, __mean__, __variance__, __stdev__
+
+In addition, a __median__ property may be included if requested.
+
+If the data set is faceted, the statistics will be stored on each facet's root element. If the input data is flat, the __stats__ transform will return a new object with the statistics values.
 
 _Example_
 
 ```
-{}
+{"type": "stats", "median": true}
 ```
-Description
+This example computes descriptive statistics, including the median.
 
 ### ▸ unique
 
