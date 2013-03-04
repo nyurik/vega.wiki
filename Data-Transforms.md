@@ -20,7 +20,7 @@ These transforms can be used to manipulate the data: to filter and sort elements
 ### ▸ unique
 ### ▸ zip
 
-## Visual Encoding Transformations
+## Visual Encoding Transforms
 
 These transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
