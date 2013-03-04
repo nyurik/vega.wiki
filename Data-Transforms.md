@@ -11,14 +11,175 @@ Many transforms accept data attributes, or fields (denoted as "Field"), as param
 These transforms can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 ### ▸ array
+
+Map a data object to an array of selected values.
+
+_Properties_
+* __fields__ - [Array] An array of field references to copy into an array, preserving the order specified.
+
+_Output_
+
+The __array__ transforms outputs a new array instance for each datum.
+
+_Example_
+
+```
+{"type": "array", "fields": [["data","x"], ["data","y"]]}
+```
+This example generates new 2-element arrays containing the `data.x` and `data.y` values, in that order.
+
 ### ▸ copy
+
+Copies values within a sub-element to the top-level data object. This can be useful for "promoting" raw input values to fields on the wrapping data object.
+
+_Properties_
+* __from__ - [Field] The name of the object to copy values from.
+* __fields__ - [Array&lt;String&gt;] The individual field values to copy.
+* __as__ - [Array&lt;String&gt;] The name field names to copy the values to. This array must be identical in length to the _fields_ parameter.
+
+_Output_
+
+The __copy__ transform will populate the requested _fields_ in the top-level of the datum.
+
+_Example_
+
+```
+{"type": "copy", "from": "data", "fields": ["source", "target"]}
+```
+This example copies the fields `data.source` and `data.target` to the top-level datum. This particular example can be useful for defining source and target fields on network edges.
+
 ### ▸ facet
+
+Organizes a data set into groups or "facets"
+
+_Properties_
+* __keys__ - [Array&lt;Field&gt;] The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
+* __sort__ - [String | Array&lt;String&gt] Optional sort criteria to use for sorting values within each facet.
+
+_Output_
+
+The __facet__ transform returns a transformed data set organized into facets. Vega uses a standardized data structure for representing hierarchical or faceted data, which consists of a hierarchy of objects with __key__ and __values__ properties.
+
+_Example_
+
+```
+{"type": "facet", "keys": [["data", "category"]]}
+```
+Facets the data according to the values of the `data.category` attribute.
+
 ### ▸ filter
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
+
 ### ▸ flatten
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
+
 ### ▸ sort
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
+
 ### ▸ stats
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
+
 ### ▸ unique
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
+
 ### ▸ zip
+
+Description
+
+_Properties_
+* __prop__ - [Type] Description
+
+_Output_
+
+By default, the __tx__ transform sets the following values on each datum:
+* __field__
+
+_Example_
+
+```
+{}
+```
+Description
 
 ## Visual Encoding Transforms
 
