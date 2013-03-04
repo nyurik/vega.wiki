@@ -4,6 +4,8 @@ A data transform performs operations on a data set prior to visualization. Commo
 
 All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.
 
+Many transforms accept data attributes, or fields (denoted as "Field"), as parameters. Data field parameters can either be strings (e.g., `"data"`) or arrays (e.g., `["data", "price"]`). Array references can be used to address sub-attributes of data, similar to `data.price` in standard JavaScript.
+
 ## Data Manipulation Transforms
 
 These transforms can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
@@ -132,7 +134,7 @@ _Output_
 By default, the __link__ transform sets the following values on each datum:
 * __path__
 
-_Examples_
+_Example_
 
 `{"type": "link", "shape": "line"}`
 
