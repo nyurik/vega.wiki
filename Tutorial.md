@@ -8,7 +8,7 @@ Here is one of the most basic (but also most useful!) forms of visualization, th
 
 ![Vega Bar Chart](http://trifacta.github.com/vega/images/bar1.png)
 
-And here is the Vega specification that defines the bar chart. First take a look over the full definition; we'll then examine each part in turn.
+Here is the Vega specification that defines this bar chart. First take a look over the full definition; we'll then examine each part in turn.
 
 ```json
 {
