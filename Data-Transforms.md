@@ -10,6 +10,7 @@ Many transforms accept data attributes, or fields (denoted as "Field"), as param
 
 These transforms can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
+-----
 ### ▸ array
 
 Map a data object to an array of selected values.
@@ -28,6 +29,7 @@ _Example_
 ```
 This example generates new 2-element arrays containing the `data.x` and `data.y` values, in that order.
 
+-----
 ### ▸ copy
 
 Copies values within a sub-element to the top-level data object. This can be useful for "promoting" raw input values to fields on the wrapping data object.
@@ -48,6 +50,7 @@ _Example_
 ```
 This example copies the fields `data.source` and `data.target` to the top-level datum. This particular example can be useful for defining source and target fields on network edges.
 
+-----
 ### ▸ facet
 
 Organizes a data set into groups or "facets"
@@ -67,6 +70,7 @@ _Example_
 ```
 Facets the data according to the values of the `data.category` attribute.
 
+-----
 ### ▸ filter
 
 Filters elements from a data set to remove unwanted items.
@@ -85,6 +89,7 @@ _Example_
 ```
 This example retains only data elements for which the field `data.x` is greater than 10.
 
+-----
 ### ▸ flatten
 
 Converts a faceted or hierarchical data set back into a flat, tabular structure.
@@ -103,6 +108,7 @@ _Example_
 ```
 Flattens a faceted or tree data set.
 
+-----
 ### ▸ sort
 
 Sorts the values of a data set (whether it be flat or faceted).
@@ -121,6 +127,7 @@ _Example_
 ```
 This example sorts a data set in descending order by the value of the `index` field.
 
+-----
 ### ▸ stats
 
 Computes descriptive statistics for a data set. If the data set is faceted, this transform will compute stats separately for each facet. By default, the __stats__ operator computes minimum, maximum, sum, mean (average), sample variance and sample standard deviation statistics.
@@ -145,6 +152,7 @@ _Example_
 ```
 This example computes descriptive statistics, including the median.
 
+-----
 ### ▸ unique
 
 Given an input data set, constructs a new data set containing the unique values for a requested field.
@@ -164,6 +172,7 @@ _Example_
 ```
 This example extracts all unique values of `data.category` in the input data, and produces a new data set in which each object contains a unique value in the `value` property.
 
+-----
 ### ▸ zip
 
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set.
@@ -193,8 +202,9 @@ This example matches records in the input data with records in the data set name
 
 ## Visual Encoding Transforms
 
-These transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
+Visual encoding transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
+-----
 ### ▸ force
 
 Performs force-directed layout for network data. Force-directed layouts treat nodes as charged particles and edges (links among nodes) as springs, and uses a physics simulation to determine node positions. The __force__ transform acts on two data sets: one containing nodes and one containing links. Apply the transform to the node data, and include the name of the link data as a transform parameter.
@@ -222,6 +232,7 @@ _Example_
 
 This example assumes a data set named "`edges`" has already been defined, and has appropriate `source` and `target` attributes that reference the graph nodes.
 
+-----
 ### ▸ geo
 
 Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
@@ -257,6 +268,7 @@ _Example_
 
 This example computes a Winkel3 projection for lat/lon pairs stored in the `data.latitude` and `data.longitude` attributes.
 
+-----
 ### ▸ geopath
 
 Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
@@ -290,6 +302,7 @@ _Example_
 
 This example creates path definitions using a Winkel3 projection applied to GeoJSON data stored in the `data` attribute of input data elements.
 
+-----
 ### ▸ link
 
 Computes a path definition for connecting nodes within a node-link network or tree diagram.
@@ -315,6 +328,7 @@ Create straight-line links.
 
 Creates curved links with a limited amount of curvature (tension = 0.15).
 
+-----
 ### ▸ pie
 
 Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
@@ -334,6 +348,7 @@ _Example_
 
 Computes angular widths for pie slices based on the field `data.price`.
 
+-----
 ### ▸ stack
 
 Computes layout values for stacked graphs, as in stacked bar charts or stream graphs.
@@ -360,6 +375,7 @@ _Example_
 
 This example first applies a __facet__ transform to split the data into groups (stacks) according to the field `data.group`. Next, it applies a __stack__ transform to determine a stacked graph layout.
 
+-----
 ### ▸ treemap
 
 Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout. The __treemap__ transform is intended for visualizing hierarchical or faceted data with the __rect__ mark type.
@@ -383,6 +399,7 @@ _Example_
 
 Computes a treemap layout where elements are sized according to the field `data.price`. This example assumes the input data is hierarchical or has already been suitably faceted.
 
+-----
 ### ▸ wordcloud
 
 Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The __wordcloud__ transform is intended for visualizing words or phrases with the __text__ mark type.
