@@ -2,6 +2,35 @@
 
 Data is assumed to be represented in a tabular format, with data attributes accessible by unique names. Data bindings can be lazy (with data provided at chart instantiation time), or specified in advance (either through including the data inline or providing a URL from which to load the data).
 
+## Examples
+
+Here is an example defining data directly in a specification:
+```
+{"name": "table", "values": [12, 23, 47, 6, 52, 19]}
+```
+
+One can also load data from an external file (in this case, JSON):
+```
+{"name": "points", "url": "data/points.json"}
+```
+
+Or, one can simply declare the existence of a data set. The data can then be dynamically provided when the visualization is actually constructed (see the [[Runtime]] documentation for more):
+```
+{"name": "table"}
+```
+
+Finally, one might copy an existing data set and/or apply data transforms. In this case, we create a new data set ("stats") by computing statistics for data groups (facets) computed from the "table" data set:
+```
+{
+  "name": "stats",
+  "source": "table",
+  "transform": [
+    {"type": "facet", "keys": [["data","x"]]},
+    {"type": "stats", "value": ["data","y"]}
+  ]
+}
+```
+
 ## Data Properties
 
 * __name__ - [String] A unique name for the data set.
@@ -17,16 +46,24 @@ Supported formats for loaded data:
 
 ### json
 
-Loads a JavaScript Object Notation (JSON) file. Assumes row-oriented data, where each row is an object with named attributes.
+Loads a JavaScript Object Notation (JSON) file. Assumes row-oriented data, where each row is an object with named attributes. If specified, the `format` parameter should have a `type` property of `"json"`, and can also accept the following:
+
+* __property__ [String | Array<String>] - The JSON property containing the desired data. This parameter can be used when the loaded JSON file may have surrounding structure or meta-data.
 
 ### csv
 
-Load a comma-separated values (CSV) file.
+Load a comma-separated values (CSV) file. The `format` parameter should have a `type` property of `"csv"`, and can also accept the following:
+
+* __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the CSV file. By default, all attributes are treated as strings. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"` or "`boolean`").
 
 ### tsv
 
-Load a tab-separated values (TSV) file.
+Load a tab-separated values (TSV) file. The `format` parameter should have a `type` property of `"tsv"`, and can also accept the following:
+
+* __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the TSV file. By default, all attributes are treated as strings. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"` or "`boolean`").
 
 ## Transforms
 
-Data sets can also be manipulated by a number of transforms. For more details, see the [[Data Transforms]] documentation.
+Data sets can also be manipulated by a number of transforms. Transformations are specified as an array of transform definitions.
+
+See the [[Data Transforms]] documentation for more details.
