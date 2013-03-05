@@ -274,7 +274,7 @@ This example computes a Winkel3 projection for lat/lon pairs stored in the `data
 Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
 
 _Properties_
-* __field__ [Field] - The data field containing GeoJSON Feature data.
+* __value__ [Field] - The data field containing GeoJSON Feature data.
 * __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercactor"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
 * __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
 * __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
