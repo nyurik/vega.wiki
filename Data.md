@@ -3,11 +3,11 @@
 The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object. Raw input data (the original rows) are stored in the `data` property of this object. Derived values (from statistical or visual encoding transforms) are then stored on this special object.
 
 For example, if a Vega spec loads input JSON data like this:
-```
+```json
 [{"x":0, "y":3}, {"x":1, "y":5}]
 ```
 the input data is then loaded into data objects like this:
-```
+```json
 [{"index":0, "data":{"x":0, "y":3}}, {"index":1, "data":{"x":1, "y":5}}]
 ```
 
@@ -16,22 +16,22 @@ Data sets can be specified directly (either through including the data inline or
 ## Examples
 
 Here is an example defining data directly in a specification:
-```
+```json
 {"name": "table", "values": [12, 23, 47, 6, 52, 19]}
 ```
 
 One can also load data from an external file (in this case, JSON):
-```
+```json
 {"name": "points", "url": "data/points.json"}
 ```
 
 Or, one can simply declare the existence of a data set. The data can then be dynamically provided when the visualization is actually constructed (see the [[Runtime]] documentation for more):
-```
+```json
 {"name": "table"}
 ```
 
 Finally, one might copy an existing data set and/or apply data transforms. In this case, we create a new data set ("stats") by computing statistics for data groups (facets) computed from the "table" data set:
-```
+```json
 {
   "name": "stats",
   "source": "table",
