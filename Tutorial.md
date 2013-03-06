@@ -26,8 +26,8 @@ Here is the Vega specification that defines this bar chart. First take a look ov
     }
   ],
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":["data","x"]}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":["data","y"]}}
+    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"data.x"}},
+    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"data.y"}}
   ],
   "axes": [
     {"type":"x", "scale":"x"},
@@ -39,9 +39,9 @@ Here is the Vega specification that defines this bar chart. First take a look ov
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":["data","x"]},
+          "x": {"scale":"x", "field":"data.x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":["data","y"]},
+          "y": {"scale":"y", "field":"data.y"},
           "y2": {"scale":"y", "value":0}
         },
         "update": { "fill": {"value":"steelblue"} },
@@ -100,8 +100,8 @@ Scale functions map data values to visual values, such as pixel positions or col
 
 ```
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":["data","x"]}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":["data","y"]}}
+    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"data.x"}},
+    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"data.y"}}
   ],
 ```
 
@@ -158,9 +158,9 @@ Every mark must have a `type` property, which determines which kind of mark (rec
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":["data","x"]},
+          "x": {"scale":"x", "field":"data.x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":["data","y"]},
+          "y": {"scale":"y", "field":"data.y"},
           "y2": {"scale":"y", "value":0}
         },
         "update": { "fill": {"value":"steelblue"} },
@@ -174,9 +174,9 @@ Visual mark properties, such as position and color, are specified using named _p
 
 Now let's take a closer look at the specific mark definitions in the `enter` set:
 ```
-          "x": {"scale":"x", "field":["data","x"]},
+          "x": {"scale":"x", "field":"data.x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":["data","y"]},
+          "y": {"scale":"y", "field":"data.y"},
           "y2": {"scale":"y", "value":0}
 ```
 
