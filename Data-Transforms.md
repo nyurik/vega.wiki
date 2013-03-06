@@ -4,7 +4,7 @@ A data transform performs operations on a data set prior to visualization. Commo
 
 All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.
 
-Many transforms accept data attributes, or fields (denoted as "Field"), as parameters. Data field parameters can either be strings (e.g., `"data"`) or arrays (e.g., `["data", "price"]`). Array references can be used to address sub-attributes of data, similar to `data.price` in standard JavaScript.
+Many transforms accept data attributes, or fields (denoted as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"index"`) or access paths (e.g., `"data.price"`). Data fields can also access array indices (e.g., `"data.list.0"` is equivalent to `data.list[0]` in normal JavaScript).
 
 ## Data Manipulation Transforms
 
@@ -16,7 +16,7 @@ These transforms can be used to manipulate the data: to filter and sort elements
 Map a data object to an array of selected values.
 
 _Properties_
-* __fields__ - [Array] An array of field references to copy into an array, preserving the order specified.
+* __fields__ - [Array&lt;Field&gt;] An array of field references to copy into an array, preserving the order specified.
 
 _Output_
 
@@ -24,8 +24,8 @@ The __array__ transforms outputs a new array instance for each datum.
 
 _Example_
 
-```
-{"type": "array", "fields": [["data","x"], ["data","y"]]}
+```json
+{"type": "array", "fields": ["data.x", "data.y"]}
 ```
 This example generates new 2-element arrays containing the `data.x` and `data.y` values, in that order.
 
@@ -45,7 +45,7 @@ The __copy__ transform will populate the requested _fields_ in the top-level of 
 
 _Example_
 
-```
+```json
 {"type": "copy", "from": "data", "fields": ["source", "target"]}
 ```
 This example copies the fields `data.source` and `data.target` to the top-level datum. This particular example can be useful for defining source and target fields on network edges.
@@ -57,7 +57,7 @@ Organizes a data set into groups or "facets"
 
 _Properties_
 * __keys__ - [Array&lt;Field&gt;] The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
-* __sort__ - [String | Array&lt;String&gt] Optional sort criteria to use for sorting values within each facet.
+* __sort__ - [String | Array&lt;String&gt;] Optional sort criteria to use for sorting values within each facet.
 
 _Output_
 
@@ -65,8 +65,8 @@ The __facet__ transform returns a transformed data set organized into facets. Ve
 
 _Example_
 
-```
-{"type": "facet", "keys": [["data", "category"]]}
+```json
+{"type": "facet", "keys": ["data.category"]}
 ```
 Facets the data according to the values of the `data.category` attribute.
 
@@ -84,7 +84,7 @@ The __filter__ transform returns a new data set containing only elements that ma
 
 _Example_
 
-```
+```json
 {"type": "filter", "test": "d.data.x > 10"}
 ```
 This example retains only data elements for which the field `data.x` is greater than 10.
@@ -103,7 +103,7 @@ The __flatten__ transform returns an array of flattened data values.
 
 _Example_
 
-```
+```json
 {"type": "flatten"}
 ```
 Flattens a faceted or tree data set.
@@ -114,7 +114,7 @@ Flattens a faceted or tree data set.
 Sorts the values of a data set (whether it be flat or faceted).
 
 _Properties_
-* __by__ - [String | Array&lt;String&gt;] A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
+* __by__ - [Field | Array&lt;Field&gt;] A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
 
 _Output_
 
@@ -122,7 +122,7 @@ The __sort__ transform returns the input data set with elements sorted in place.
 
 _Example_
 
-```
+```json
 {"type": "sort", "by": "-index"}
 ```
 This example sorts a data set in descending order by the value of the `index` field.
@@ -147,7 +147,7 @@ If the data set is faceted, the statistics will be stored on each facet's root e
 
 _Example_
 
-```
+```json
 {"type": "stats", "median": true}
 ```
 This example computes descriptive statistics, including the median.
@@ -167,8 +167,8 @@ The __unique__ transform produces a new data set consisting of objects with a si
 
 _Example_
 
-```
-{"type": "unique", "field": ["data", "category"], "as": "value"}
+```json
+{"type": "unique", "field": "data.category", "as": "value"}
 ```
 This example extracts all unique values of `data.category` in the input data, and produces a new data set in which each object contains a unique value in the `value` property.
 
@@ -189,12 +189,12 @@ The __zip__ transform extends the primary data set with values from a matching m
 
 _Example_
 
-```
+```json
 {
   "type": "zip",
-  "key": ["data", "id"],
+  "key": "data.id",
   "with": "unemployment",
-  "withKey": ["data", "key"],
+  "withKey": "data.key",
   "as": "value"
 }
 ```
@@ -228,7 +228,9 @@ By default, the __force__ transform sets the following values on each node datum
 
 _Example_
 
-`{"type": "force", "links": "edges", "linkDistance": 70, "charge": -100, "iterations": 1000}`
+```json
+{"type": "force", "links": "edges", "linkDistance": 70, "charge": -100, "iterations": 1000}
+```
 
 This example assumes a data set named "`edges`" has already been defined, and has appropriate `source` and `target` attributes that reference the graph nodes.
 
@@ -255,11 +257,11 @@ By default, the __geo__ transform sets the following values on each datum:
 
 _Example_
 
-```
+```json
 {
   "type": "geo",
-  "lat": ["data", "latitude"],
-  "lon": ["data", "longitude"],
+  "lat": "data.latitude",
+  "lon": "data.longitude",
   "projection": "winkel3",
   "scale": 300,
   "translate": [960, 500]
@@ -290,7 +292,7 @@ By default, the __geopath__ transform sets the following values on each datum:
 
 _Example_
 
-```
+```json
 {
   "type": "geopath",
   "field": "data",
@@ -320,12 +322,14 @@ By default, the __link__ transform sets the following values on each datum:
 
 _Example_
 
-`{"type": "link", "shape": "line"}`
+```json
+{"type": "link", "shape": "line"}
+```
+Creates straight-line links.
 
-Create straight-line links.
-
-`{"type": "link", "shape": "curve", "tension": 0.15}`
-
+```json
+{"type": "link", "shape": "curve", "tension": 0.15}
+```
 Creates curved links with a limited amount of curvature (tension = 0.15).
 
 -----
@@ -344,7 +348,9 @@ By default, the __pie__ transform sets the following values on each datum:
 
 _Example_
 
-`{"type": "pie", "value": ["data", "price"]}`
+```json
+{"type": "pie", "value": "data.price"}
+```
 
 Computes angular widths for pie slices based on the field `data.price`.
 
@@ -366,11 +372,9 @@ By default, the __stack__ transform sets the following values on each datum:
 
 _Example_
 
-```
-"transform": [
-  {"type": "facet", "keys": [["data","group"]]},
-  {"type": "stack", "point": ["data","x"], "height": ["data","y"]}
-]
+```json
+{"type": "facet", "keys": ["data.group"]}
+{"type": "stack", "point": "data.x", "height": "data.y"}
 ```
 
 This example first applies a __facet__ transform to split the data into groups (stacks) according to the field `data.group`. Next, it applies a __stack__ transform to determine a stacked graph layout.
@@ -395,7 +399,9 @@ By default, the treemap transform sets the following values on each datum:
 
 _Example_
 
-`{"type": "treemap", "value": ["data", "price"]}`
+```json
+{"type": "treemap", "value": "data.price"}
+```
 
 Computes a treemap layout where elements are sized according to the field `data.price`. This example assumes the input data is hierarchical or has already been suitably faceted.
 
@@ -421,12 +427,12 @@ By default, the wordcloud transform sets the following values on each datum:
 
 _Example_
 
-```
+```json
 {
   "type": "wordcloud",
-  "text": ["data", "text"],
+  "text": "data.text",
   "font": "Helvetica Neue",
-  "fontSize": ["data", "value"],
+  "fontSize": "data.value",
   "rotate": {"random": [-60,-30,0,30,60]}
 }
 ```
