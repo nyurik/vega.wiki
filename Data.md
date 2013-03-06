@@ -36,8 +36,8 @@ Finally, one might copy an existing data set and/or apply data transforms. In th
   "name": "stats",
   "source": "table",
   "transform": [
-    {"type": "facet", "keys": [["data","x"]]},
-    {"type": "stats", "value": ["data","y"]}
+    {"type": "facet", "keys": ["data.x"]},
+    {"type": "stats", "value": "data.y"}
   ]
 }
 ```
