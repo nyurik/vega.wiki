@@ -211,7 +211,7 @@ Performs force-directed layout for network data. Force-directed layouts treat no
 
 _Properties_
 * __links__ [String] - The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.
-* __size__ [Array<Number>] - The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.
+* __size__ [Array<Number>] - The dimensions [width, height] of this force layout. Defaults to the width and height of the enclosing data rectangle or group.
 * __iterations__ [Number] - The number of iterations to run the force directed layout. The default value is 500.
 * __charge__ [Number | Field] - The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.
 * __linkDistance__ [Number | Field] - Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.
