@@ -32,13 +32,23 @@ The HTML headers import the necessary libraries (D3 and Vega) and standard Vega 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart instances. This constructor takes up to three arguments: 
 
 * __el__ - _(required)_ the DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
-* __data__ - _(optional)_ an object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Only data sets whose names do not match any data definitions in the Vega specification will be ignored.
-* __renderer__ - _(optional)_ specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be ysed instead.
+* __data__ - _(optional)_ an object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* __renderer__ - _(optional)_ specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be used instead.
 
 Once a visualization component has been instantiated and configured, the `update()` method initiates visual encoding and rendering.
 
 ## View Component API
 
-The `chart` constructor returns an instance of `vg.View`, which provides an API for further runtime customization of the visualization, including the addition of event listeners for interaction.
+The `chart` constructor returns an instance of `vg.View`, which provides a public API for further runtime customization of the visualization, including the addition of event listeners for interaction. The documentation below describes the available methods of the view component. Each can be invoked using a method chaining style. For example, the following code changes the size and rendering method for an existing view: `view.width(500).height(200).renderer("svg").update()`.
 
-API Details TODO.
+* __width__ - [Integer] Sets the width of the view canvas, in pixels.
+* __height__ - [Integer] Sets the height of the view canvas, in pixels.
+* __padding__ - [Object] Sets the padding of the view component. The input object _must_ include `left`, `right`, `top`, and `bottom` properties, each with an integer value.
+* __viewport__ - [Array&lt;Integer&gt;] Sets the visible viewport size. The input should be a two-element array with integer values indicating the width and height of the viewport, in pixels. If the viewport size is smaller than the __width__ or __height__ properties, the view component will include scroll bars.
+* __renderer__ - [String] Sets which renderer to use to draw the Vega visualization. The legal values are `"canvas"` for HTML5 2D canvas drawing (the default) and `"svg"` for Scalable Vector Graphics.
+* __data__ - [Object] Updates the current data bindings. This input should be an object containing named data sets. The input can be used to bind or update data sets at runtime. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* __initialize__ - [String | DOMElement] Initializes the view component for use with the input DOM element reference. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+* __render__ - [Array&lt;SceneItems&gt;] Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.
+* __update__ - [String, Array&lt;SceneItems&gt;] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. If provided, the first argument must be a string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. If provided, the second argument should be an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items.
+* __on__ - [String, Function] Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.
+* __off__ - [String, Function] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
