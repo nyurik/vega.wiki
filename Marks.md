@@ -38,7 +38,7 @@ The rest of this page describes the available mark properties in greater detail.
 A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include the application of a scale transform to either.
 
 * __value__ - [*] A constant value. If _field_ is specified, this value is ignored.
-* __field__ - [String | Array&lt;String&gt;] A field (column) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. A String value indicates the field name of the data to use. An Array of indicates references to nested values. For example, the field setting `['data', 'price']` is similar to `data.price` in standard JavaScript.
+* __field__ - [String] A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation ("`data.price`") is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: "`some\.field`".
 * __scale__ - [String] The name of a scale transform to apply.
 * __offset__ - [Number] A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation.
 * __band__ - [Boolean] If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
