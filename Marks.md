@@ -67,9 +67,6 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 * __stroke__ [ValueRef -> Color] - The stroke color.
 * __strokeWidth__ [ValueRef -> Number] - The stroke width, in pixels.
 * __strokeOpacity__ [ValueRef -> Number] - The stroke opacity.
-* __duration__ [Number] - The transition duration, in milliseconds (see above).
-* __delay__ [ValueRef -> Number] - The transition delay, in milliseconds (see above).
-* __ease__ [String] - The transition easing function (see above).
 
 For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized.
 
