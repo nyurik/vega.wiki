@@ -42,13 +42,51 @@ Once a visualization component has been instantiated and configured, the `update
 The `chart` constructor returns an instance of `vg.View`, which provides a public API for further runtime customization of the visualization, including the addition of event listeners for interaction. The documentation below describes the available methods of the view component. Each can be invoked using a method chaining style. For example, the following code changes the size and rendering method for an existing view: `view.width(500).height(200).renderer("svg").update()`.
 
 * __width__ - [Integer] Sets the width of the view canvas, in pixels.
+
 * __height__ - [Integer] Sets the height of the view canvas, in pixels.
+
 * __padding__ - [Object] Sets the padding of the view component. The input object _must_ include `left`, `right`, `top`, and `bottom` properties, each with an integer value.
+
 * __viewport__ - [Array&lt;Integer&gt;] Sets the visible viewport size. The input should be a two-element array with integer values indicating the width and height of the viewport, in pixels. If the viewport size is smaller than the __width__ or __height__ properties, the view component will include scroll bars.
+
 * __renderer__ - [String] Sets which renderer to use to draw the Vega visualization. The legal values are `"canvas"` for HTML5 2D canvas drawing (the default) and `"svg"` for Scalable Vector Graphics.
+
 * __data__ - [Object] Updates the current data bindings. The input argument must be an object containing named data sets. The input object can be used to bind or update data sets at runtime. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+
 * __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+
 * __render__ - [Array&lt;SceneItems&gt;] Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.
-* __update__ - [String, Array&lt;SceneItems&gt;] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. If provided, the first argument must be a string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. If provided, the second argument should be an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items.
+
+* __update__ - [String, Array&lt;SceneItems&gt;, Number, String] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. If provided, the first argument must be a string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. If provided, the second argument should be an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. The last two (optional) arguments specify a transition duration and easing function, respectively. These can be used to request that updates are conveyed using an animated transition.
+
+    _Examples_
+
+    `view.update()` - Update the visualization view. Invokes the "update" property set for all marks.
+
+    `view.update("hover", item)` - Update the view by invoking the "hover" property set for the given scenegraph item.
+
+    `view.update(500)` - Update the visualization view using a 500 millisecond (0.5s) animated transition.
+
+    `view.update(500, "bounce-in")` - Update the visualization view using a 500 millisecond (0.5s) animated transition and a "bounce-in" easing function.
+
+    `view.update("hover", item, 500, "bounce-in")` - Updates the view to show the hover properties of the given scenegraph item, using a 500ms animated transition.
+
 * __on__ - [String, Function] Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the actual DOM event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.
+
+    _Examples_
+
+    `view.on("mouseover", function(event, item) { console.log(item); })` - Adds a listener function to receive "mouseover" events. This particular listener simply prints the scenegraph item being hovered over.
+
+    `view.on("click", function(event, item) { view.update("click", item); })` - Adds a listener function to receive "click" events. This particular listener invokes a custom "click" property set for the selected item; the "click" properties must be defined with the mark specification.
+
+    `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix for later reference.
+
 * __off__ - [String, Function] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
+
+    _Examples_
+
+    `view.off("mouseover")` - Removes all event listeners registered for the "mouseover" event. Listeners registered with a special suffix (e.g., "mouseover.custom") will not be removed.
+
+    `view.off("mouseover.custom")` - Removes all event listeners registered for the "mouseover.custom" event. Listeners registered with no suffix ("mouseover") or a different suffix ("mouseover.mine") will not be removed.
+
+    `view.off("mouseout", func)` - Removes the event listener function `func` registered on "mouseout" events.
