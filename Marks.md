@@ -25,7 +25,6 @@ A mark definition typically looks something like this:
 * __description__ [String] - An optional description of this mark. Can be used as a comment.
 * __from__ [Object] - An object describing the data this mark set should visualize. The supported properties are `data` (the name of the data set to use) and `transform` (to provide an array of data transformations to apply). If the `data` property is not defined, the mark will attempt to inherit data from its parent group mark, if any. Otherwise, a default, single element data set is assumed.
 * __properties__ [Object] - An object containing the property set definitions.
-* __duration__ - [Number] The global transition duration, in milliseconds, for mark updates.
 * __delay__ - [ValueRef -> Number] The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.
 * __ease__ - [String] The transition easing function for mark updates. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).
 
