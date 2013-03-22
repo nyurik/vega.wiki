@@ -18,9 +18,10 @@ Next, you can explore the online examples in the __[Vega Editor](http://trifacta
 
 Documentation for each major component of a Vega specification can be found on these wiki pages:
 
-* [[Visualization]] - Top-level visualization properties
-* [[Data]] - Define and load data to visualize
-* [[Data Transforms]] - Transform data prior to visualization
-* [[Scales]] - Map data properties to visual properties using scales 
-* [[Axes]] - Axes visualize scales for spatial encodings
-* [[Marks]] - Visualize data using various graphical marks
+* [[Visualization]] - Top-level visualization properties.
+* [[Data]] - Define and load data to visualize.
+* [[Data Transforms]] - Transform data prior to visualization.
+* [[Scales]] - Map data properties to visual properties using scales.
+* [[Axes]] - Axes visualize scales for spatial encodings.
+* [[Marks]] - Visualize data using various graphical marks.
+* [[Runtime]] - Deploying and using the browser-based Vega runtime.
