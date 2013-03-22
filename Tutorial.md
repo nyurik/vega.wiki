@@ -180,11 +180,13 @@ Now let's take a closer look at the specific mark definitions in the `enter` set
           "y2": {"scale":"y", "value":0}
 ```
 
-The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"x"` (defined in `scales` above) to the data field `data.x`. Note that there are three very different "x"'s here! Make sure you understand the differences. The `width` property is set to the range band determined by the ordinal scale `x`. Ordinal scales can chop up a spatial range into a set of uniformly sized "bands". Including `"band":true` requests this size of a band from the scale. In addition, `"offset":-1` reduces the width by one pixel, to enforce a 1px space between each of the bars.
+The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"x"` (defined in `scales` above) to the data field `data.x`. Note that there are three very different "x"'s here; make sure you understand the differences!
 
-The second two properties (`y` and `y2`) determine the vertical position and height of the bars. Similar to `x` and `width`, one _could_ use `y` and `height` properties. However, here it is easier to specify the bar heights using two end points: one for the top of the bar (`y`) and one for the bottom of the bar (`y2`). We hardwire the value `0` and pass it through the linear scale named `"y"` to ensure the bottom of bars is always at zero. It does not matter if `y` or `y2` is greater or smaller than the other, Vega will set the positions correctly. You can similarly use `x` and `x2`, which can be useful for visualizations such as horizontal bar charts and timelines.
+The `width` property is set to the range band determined by the ordinal scale `x`. Ordinal scales can chop up a spatial range into a set of uniformly sized "bands". Including `"band":true` retrieves the size of the band for the scale. In addition, `"offset":-1` reduces the width by one pixel, to enforce a 1px space between each of the bars.
 
-In addition to standard graphical marks (rectangles, arcs, plotting symbols, etc), Vega also supports nested marks through the special `group` mark type. Groups are marks that can contain other marks, and can be used to visualize nested data (e.g., arrays of arrays, or hierarchical data created with a data `transform`) and creates small multiples displays. If nested data is provided, one group element is created for each top-level data set. The data is then recursively passed down to children marks within the group. Groups can also include custom `scales` and `axes` definitions that are specific to that group and its backing data.
+The second two properties (`y` and `y2`) determine the vertical position and height of the bars. Similar to `x` and `width`, one _could_ use `y` and `height` properties. However, here it is easier to specify the bar heights using two end points: one for the top of the bar (`y`) and one for the bottom of the bar (`y2`). We hardwire the value `0` and pass it through the linear scale named `"y"` to ensure that one edge of each bar is always at zero. It actually does not matter which of `y` or `y2` is greater than the other; Vega will set the positions correctly. You can similarly use `x` and `x2`, which can be useful for creating visualizations such as horizontal bar charts and timelines.
+
+In addition to standard graphical marks (rectangles, arcs, plotting symbols, etc), Vega also supports nested marks through the special `group` mark type. Groups are marks that can contain other marks, and can be used to visualize nested data (e.g., hierarchical data created with a data `transform`) and create [small multiple displays](http://en.wikipedia.org/wiki/Small_multiple). If nested data is provided, one group element is created for each top-level data set. The data is then recursively passed down to children marks within the group. Groups can also include custom `scales` and `axes` definitions that are specific to a group instance and its backing data.
 
 For more details see the [[Marks]] documentation.
 
@@ -192,11 +194,12 @@ For more details see the [[Marks]] documentation.
 
 You've now worked through a full Vega visualization. Next, we recommend experimenting with and modifying this example. Copy & paste the full specification above into the online __[Vega Editor](http://trifacta.github.com/vega/editor)__. Can you adjust the scales and axes? Can you change the chart from a vertical bar chart to a horizontal bar chart? Can you visualize a new data set with a similar structure?
 
-You should then be ready to explore and modify the others examples included in the __[Vega Editor](http://trifacta.github.com/vega/editor)__. Many of the more advanced examples include data transforms that you'll want to learn in order to organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
+You should then be ready to explore and modify the others examples included in the __[Vega Editor](http://trifacta.github.com/vega/editor)__. Many of the more advanced examples include data transforms that organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
 
-* [[Visualization]] - Top-level visualization properties
-* [[Data]] - Define and load data to visualize
-* [[Data Transforms]] - Transform data prior to visualization
-* [[Scales]] - Map data properties to visual properties using scales 
-* [[Axes]] - Axes visualize scales for spatial encodings
-* [[Marks]] - Visualize data using various graphical marks
+* [[Visualization]] - Top-level visualization properties.
+* [[Data]] - Define and load data to visualize.
+* [[Data Transforms]] - Transform data prior to visualization.
+* [[Scales]] - Map data properties to visual properties using scales.
+* [[Axes]] - Axes visualize scales for spatial encodings.
+* [[Marks]] - Visualize data using various graphical marks.
+* [[Runtime]] - Deploying and using the browser-based Vega runtime.
