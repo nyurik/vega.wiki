@@ -6,7 +6,7 @@ Vega provides a higher-level visualization specification language on top of D3. 
 
 We had a number of motivations for creating Vega:
 
-* __Support fast and customizable designs__. Following in the footsteps of Protovis, Vega provides a convenient language of _graphical marks_ for creating custom graphics. These marks support a wide variety of chart types, without the artificial restrictions of monolithic chart widgets. Vega also provides an integrated workflow model of data transformations that enable custom processing and advanced layout algorithms.
+* __Support fast and customizable design__. Following in the footsteps of Protovis, Vega provides a convenient language of _graphical marks_ for creating custom graphics. These marks support a wide variety of chart types, without the artificial restrictions of monolithic chart widgets. Vega also provides an integrated workflow model of data transformations that enable custom processing and advanced layout algorithms.
 
 * __Make visualizations more reusable and shareable__. Each Vega specification defines a reusable and shareable chart component. Input data can also be included within a specification, resulting in stand-alone definitions. In essence, Vega provides a file-format for saving and sharing visualization designs.
 
