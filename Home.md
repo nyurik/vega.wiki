@@ -11,9 +11,9 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 
-[[Tutorial]] - A Vega Bar Chart, Deconstructed
+[[Tutorial]] - A Vega Bar Chart, Deconstructed.
 
-[[Vega and D3]] - A short note on the relationship between Vega and D3.js
+[[Vega and D3]] - On the relationship between Vega and D3.js.
 
 ## Related Links
 
