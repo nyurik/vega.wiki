@@ -13,6 +13,8 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 [[Tutorial]] - A Vega Bar Chart, Deconstructed
 
+[[Vega and D3]] - A short note on the relationship between Vega and D3.js
+
 ## Related Links
 
 * [Online Vega Editor](http://trifacta.github.com/vega/editor)
