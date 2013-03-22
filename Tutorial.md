@@ -105,7 +105,7 @@ Scale functions map data values to visual values, such as pixel positions or col
   ],
 ```
 
-Here we've defined two scales, one each for the X and Y axes. The X axis uses an `ordinal` scale, which maps a `domain` of ordered elements (in this case letters) to a visual `range`. The Y axis uses a quantitative `linear` scale, which is the default scale type and so not explicitly defined here.
+Here we've defined two scales, one each for the X and Y axes. The X axis uses an `ordinal` scale, which maps a `domain` of ordered elements (in this case letters) to a visual `range`. The Y axis uses a quantitative `linear` scale. Linear scales are used by default, and so not explicitly specified in the Y scale definition above.
 
 Note that each scale definition should have a unique name. (Actually, to be precise, scale definitions nested within `group` marks _can_ repeat names to override previously defined scales, but that is a more advanced concept.)
 
