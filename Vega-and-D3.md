@@ -1,0 +1,15 @@
+A number of great tools for web-based visualization already exist. Principal among them is [D3 (Data-Driven Documents](http://d3js.org), by Mike Bostock and collaborators at the [Stanford Visualization Group](http://vis.stanford.edu). So why create Vega?
+
+First let's be clear: Vega is __NOT__ intended as a replacement for D3. D3 is intentionally low-level; during D3's early design, we referred to it as a "visualization kernel" rather than a "library". In addition to custom design, D3 is intended as a supporting layer for higher-level visualization tools. Vega is one such tool, and uses D3 heavily within its interpretation.
+
+Vega provides a higher-level visualization specification language on top of D3. By design, D3 will maintain an "expressivity advantage" and in many cases will be better suited for novel and highly customized graphics. On the other hand, we hope that Vega will be more convenient for a wide range of common yet customizable visualizations. Vega's design builds on the concepts developed in both Protovis and D3, and was informed by multiple years of research at Stanford and design experiences at Trifacta.
+
+In addition, we had a number of motivations for creating Vega:
+
+* __Make visualizations more shareable__. Each Vega specification provides a shareable and reusable chart component. Visualized data can be included within a specification, resulting in 100% stand-alone definitions. In essence, Vega is a file-format for saving and sharing visualization designs.
+
+* __Enable programmatic generation of visualizations__. Once one has climbed the learning curve, manually writing D3 code can be both fun and efficient. However, D3 is not always the most convenient form for automatically generating visualizations. One goal of Vega is to provide a "target language" in which computer programs can dynamically generate visualizations.
+
+* __Performance and flexibility__. D3 maintains a tight binding between data objects and HTML/SVG Document Object Model (DOM) elements. This design decision carries a number of nice advantages, including uses of CSS for styling, transparency, and ease of debugging. However, it is also limited to DOM-based displays. Vega instead abstracts rendering and event processing to enable more flexibility. By using an internal scenegraph (rather than the DOM), Vega supports rendering using both HTML5 Canvas and SVG: canvas provides improved rendering performance and scalability (often 2-5 times faster than SVG), while SVG can be used for print-worthy vector graphics. Vega's model can also be extended in a straightforward fashion to other emerging rendering technologies, such as WebGL.
+
+Whichever tool is right for you may depend on the job. For novel visual designs or customized interactive pieces, we expect D3 will continue to be the tool of choice. For common (yet customizable!) chart types, programmatic generation, and flexible rendering, we think Vega is a great choice in many scenarios -- and significantly leverages D3 under the hood!
