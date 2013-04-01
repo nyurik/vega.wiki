@@ -57,19 +57,24 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
 * __render__ - [Array&lt;SceneItems&gt;] Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.
 
-* __update__ - [String, Array&lt;SceneItems&gt;, Number, String] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. If provided, the first argument must be a string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. If provided, the second argument should be an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. The last two (optional) arguments specify a transition duration and easing function, respectively. These can be used to request that updates are conveyed using an animated transition.
+* __update__ - [Object] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. The update function takes an optional options hash as its single argument. The following options are supported:
+
+    * _props_ - [String] A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings.
+    * _items_ - [SceneItem | Array&lt;SceneItem&gt;] A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items.
+    * _duration_ [Number] The length of an animated transition, in milliseconds. If unspecified, a static (zero second) transition will be used. 
+    * _ease_ [String] The easing function for an animated transition.
 
     _Examples_
 
     `view.update()` - Update the visualization view. Invokes the "update" property set for all marks.
 
-    `view.update("hover", item)` - Update the view by invoking the "hover" property set for the given scenegraph item.
+    `view.update({props:"hover", items:item})` - Update the view by invoking the "hover" property set for the given scenegraph item.
 
-    `view.update(500)` - Update the visualization view using a 500 millisecond (0.5s) animated transition.
+    `view.update({duration: 500})` - Update the visualization view using a 500 millisecond (0.5s) animated transition.
 
-    `view.update(500, "bounce-in")` - Update the visualization view using a 500 millisecond (0.5s) animated transition and a "bounce-in" easing function.
+    `view.update({duration:500, ease:"bounce-in"})` - Update the visualization view using a 500 millisecond (0.5s) animated transition and a "bounce-in" easing function.
 
-    `view.update("hover", item, 500, "bounce-in")` - Updates the view to show the hover properties of the given scenegraph item, using a 500ms animated transition.
+    `view.update({props:"hover", items:item, duration:500, ease:"bounce-in"})` - Updates the view to show the hover properties of the given scenegraph item, using a 500ms animated transition.
 
 * __on__ - [String, Function] Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the actual DOM event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.
 
