@@ -39,7 +39,7 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 * __value__ - [*] A constant value. If _field_ is specified, this value is ignored.
 * __field__ - [String] A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"data.price"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.
 * __scale__ - [String] The name of a scale transform to apply.
-* __mult__ - [Number] A multiplier for the value, equivalent to (mult * value).
+* __mult__ - [Number] A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.
 * __offset__ - [Number] A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.
 * __band__ - [Boolean] If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
 
