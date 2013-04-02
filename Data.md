@@ -25,7 +25,7 @@ One can also load data from an external file (in this case, JSON):
 {"name": "points", "url": "data/points.json"}
 ```
 
-Or, one can simply declare the existence of a data set. The data can then be dynamically provided when the visualization is actually constructed (see the [[Runtime]] documentation for more):
+Or, one can simply declare the existence of a data set. The data can then be dynamically provided when the visualization is instantiated (see the [[Runtime]] documentation for more):
 ```json
 {"name": "table"}
 ```
