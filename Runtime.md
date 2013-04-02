@@ -9,7 +9,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 ```html
 <html>
   <head>
-    <title>Vega Scaffolding</title>
+    <title>Vega Scaffold</title>
     <link rel="stylesheet" href="http://trifacta.github.com/vega/css/vega.css"/>
     <script src="http://trifacta.github.com/vega/d3.v3.min.js"></script>
     <script src="http://trifacta.github.com/vega/vega.js"></script>
@@ -22,7 +22,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 function parse(spec) {
   vg.parse.spec(spec, function(chart) { chart("#vis").update(); });
 }
-parse("url/to/your/vega/spec.json"):
+parse("uri/to/your/vega/spec.json"):
 </script>
 </html>
 ```
