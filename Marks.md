@@ -47,6 +47,7 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 
 * `{"value": 5}` - The constant value `5`.
 * `{"field": "data.price"}` - The value of `data.price`, for the current datum.
+* `{"field": "index", "mult": 20}` - The value of `index` for the current datum, multiplied by 20.
 * `{"scale": "x", "value": 0}` - The result of running the value `0` through the scale named `x`.
 * `{"scale": "y", "field": "data.price"}` - The result of running `data.price` for the current datum through the scale named `y`.
 * `{"scale": "x", "band": true}` - The range band width of the ordinal scale `x`. Note that the scale must be ordinal!
