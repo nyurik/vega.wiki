@@ -20,7 +20,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 <script type="text/javascript">
 // parse a spec and create a visualization view
 function parse(spec) {
-  vg.parse.spec(spec, function(chart) { chart("#vis").update(); });
+  vg.parse.spec(spec, function(chart) { chart({el:"#vis"}).update(); });
 }
 parse("uri/to/your/vega/spec.json"):
 </script>
@@ -29,11 +29,12 @@ parse("uri/to/your/vega/spec.json"):
 
 The HTML headers import the necessary libraries (D3 and Vega) and standard Vega CSS definitions. The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
-Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart instances. This constructor takes up to three arguments: 
+Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
-* __el__ - _(required)_ the DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
-* __data__ - _(optional)_ an object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
-* __renderer__ - _(optional)_ specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be used instead.
+* _el_ - [DOMElement | String] _(required)_ The DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+* _data_ - [Object] _(optional)_ An object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* _hover_ - [Boolean] _(optional)_ Determines if the chart should use the default hover behavior, which is to invoke the `"hover"` property set upon mouseover and the `"update"` property set upon mouseout. This option defaults to true if undefined. If set to `false`, the returned chart view instance will have no registered event listeners.
+* _renderer_ - [String] _(optional)_ Specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be used instead.
 
 Once a visualization component has been instantiated and configured, the `update()` method initiates visual encoding and rendering.
 
@@ -53,16 +54,16 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
 * __data__ - [Object] Updates the current data bindings. The input argument must be an object containing named data sets. The input object can be used to bind or update data sets at runtime. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
 
-* __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+* __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. Clients should rarely if ever invoke this method, as it is invoked by the chart view constructor.
 
 * __render__ - [Array&lt;SceneItems&gt;] Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.
 
-* __update__ - [Object] Invokes an update for the visualizations. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. The update function takes an optional options hash as its single argument. The following options are supported:
+* __update__ - [Object] Invokes an update for the visualization. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. The update function takes an optional options hash as its single argument. The following options are supported:
 
-    * _props_ - [String] A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings.
-    * _items_ - [SceneItem | Array&lt;SceneItem&gt;] A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items.
-    * _duration_ [Number] The length of an animated transition, in milliseconds. If unspecified, a static (zero second) transition will be used. 
-    * _ease_ [String] The easing function for an animated transition.
+    * _props_ - [String] A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. This option should only be used _after_ a full build of the visualization has been performed.
+    * _items_ - [SceneItem | Array&lt;SceneItem&gt;] A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. This option should only be used _after_ a full build of the visualization has been performed.
+    * _duration_ [Number] The length of an animated transition for this update, in milliseconds. If unspecified, a static (zero second) transition will be used. 
+    * _ease_ [String] The easing function for the animated transition.
 
     _Examples_
 
@@ -82,9 +83,9 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
     `view.on("mouseover", function(event, item) { console.log(item); })` - Adds a listener function to receive "mouseover" events. This particular listener simply prints the scenegraph item being hovered over.
 
-    `view.on("click", function(event, item) { view.update("click", item); })` - Adds a listener function to receive "click" events. This particular listener invokes a custom "click" property set for the selected item; the "click" properties must be defined with the mark specification.
+    `view.on("click", function(event, item) { view.update("click", item); })` - Adds a listener function to receive "click" events. This particular listener invokes a custom "click" property set for the selected item; the "click" properties must be defined within the mark specification.
 
-    `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix for later reference.
+    `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix to aid targeted removal of the listener later on.
 
 * __off__ - [String, Function] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
 
@@ -94,4 +95,4 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
     `view.off("mouseover.custom")` - Removes all event listeners registered for the "mouseover.custom" event. Listeners registered with no suffix ("mouseover") or a different suffix ("mouseover.mine") will not be removed.
 
-    `view.off("mouseout", func)` - Removes the event listener function `func` registered on "mouseout" events.
+    `view.off("mouseout", func)` - Removes the specific event listener function `func` registered on "mouseout" events.
