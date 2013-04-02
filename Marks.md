@@ -30,7 +30,7 @@ A mark definition typically looks something like this:
 
 ## Mark Property Sets
 
-The rest of this page describes the available mark properties in greater detail. All visual mark property definitions are specified as name-value pairs in a property set (such as `update`, `enter`, or `exit`). The name is simply the name of the visual property. The value should be a _ValueRef_, as defined below. The transition parameters _duration_, _delay_ and _ease_ can also be set on a property set object to specify more nuanced behaviors (i.e., to use different animation styles for updating and exiting marks).
+The rest of this page describes the available mark properties in greater detail. All visual mark property definitions are specified as name-value pairs in a property set (such as `update`, `enter`, or `exit`). The name is simply the name of the visual property. The value should be a _ValueRef_, as defined below.
 
 ## Value References
 
