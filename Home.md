@@ -1,4 +1,4 @@
-__Vega__ is a _visualization grammar_, a declarative format for creating, saving and sharing visualization designs - without programming. This wiki contains documentation and learning materials for getting up and running with Vega.
+__Vega__ is a _visualization grammar_, a declarative format for creating, saving and sharing visualization designs. This wiki contains documentation and learning materials for getting up and running with Vega.
 
 ## Documentation and Tutorials
 
