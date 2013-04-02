@@ -63,7 +63,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
     * _props_ - [String] A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. This option should only be used _after_ a full build of the visualization has been performed.
     * _items_ - [SceneItem | Array&lt;SceneItem&gt;] A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. This option should only be used _after_ a full build of the visualization has been performed.
     * _duration_ [Number] The length of an animated transition for this update, in milliseconds. If unspecified, a static (zero second) transition will be used. 
-    * _ease_ [String] The easing function for the animated transition.
+    * _ease_ [String] The easing function for the animated transition. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).
 
     _Examples_
 
