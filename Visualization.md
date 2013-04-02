@@ -8,7 +8,6 @@ _Visualization Properties_
 * __height__ - [Integer] The total height, in pixels, of the data rectangle.
 * __viewport__ - [Array&lt;Integer&gt;] The width and height of the on-screen viewport, in pixels. If necessary, clipping and scrolling will be applied.
 * __padding__ - [Number | Object] The internal padding, in pixels, from the edge of the visualization canvas to the data rectangle. If an object is provided, it must include {top, left, right, bottom} properties.
-* __duration__ - [Number] The default transition duration, in milliseconds. This value may be overridden by mark-specific transition parameters.
 
 The other major components of a visualization are:
 
