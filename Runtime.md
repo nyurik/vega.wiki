@@ -22,7 +22,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 function parse(spec) {
   vg.parse.spec(spec, function(chart) { chart({el:"#vis"}).update(); });
 }
-parse("uri/to/your/vega/spec.json"):
+parse("uri/to/your/vega/spec.json");
 </script>
 </html>
 ```
