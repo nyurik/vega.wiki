@@ -5,7 +5,7 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 ## Common Scale Properties
 
 * __name__ - [String] A unique name for the scale.
-* __type__ - [String] The type of scale. For ordinal scales, the value should be `ordinal`. The supported quantitative scale types  are `linear`, `log`, `pow`, `sqrt`, `quantile`, `quantize`, and `threshold`.
+* __type__ - [String] The type of scale. For ordinal scales, the value should be `ordinal`. For dates and times the value should be `time` or `utc` (for UTC time). The supported quantitative scale types  are `linear`, `log`, `pow`, `sqrt`, `quantile`, `quantize`, and `threshold`.
 * __domain__ - [Array | DataRef] The domain of the scale, representing the set of data values. For quantitative data, this can take the form of a two-element array with minimum and maximum values. For ordinal/categorical data, this may be an array of valid input values. The domain may also be specified by a reference to a data source.
 * __domainMin__ - [Number | DataRef] For quantitative scales only, sets the minimum value in the scale domain. domainMin can be used to override, or (with domainMax) used in lieu of, the domain property.
 * __domainMax__ - [Number | DataRef] For quantitative scales only, sets the maximum value in the scale domain. domainMax can be used to override, or (with domainMin) used in lieu of, the domain property.
@@ -19,11 +19,16 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 
 * __points__ - [Boolean] If true, distributes the ordinal values over a quantitative range at uniformly spaced points. The spacing of the points can be adjusted using the _padding_ property. If false, the ordinal scale will construct evenly-spaced bands, rather than points.
 
+## Time Scale Properties
+
+* __clamp__ - [Boolean] If true, values that exceed the data domain are clamped to either the minimum or maximum range value.
+* __nice__ - [String] If specified, modifies the scale domain to use a more human-friendly value range. For `time` and `utc` scale types only, the nice value should be a string indicating the desired time interval; legal values are `"second"`, `"minute"`, `"hour"`, `"day"`, `"week"`, `"month"`, or `"year"`.
+
 ## Quantitative Scale Properties
 
 * __clamp__ - [Boolean] If true, values that exceed the data domain are clamped to either the minimum or maximum range value.
 * __exponent__ - [Number] Sets the exponent of the scale transformation. For `pow` scale types only, otherwise ignored.
-* __nice__ - [Boolean] If true, modifies the scale domain to use more human-friendly numbers for the range (e.g., 7 instead of 6.96).
+* __nice__ - [Boolean] If true, modifies the scale domain to use a more human-friendly number range (e.g., 7 instead of 6.96).
 * __zero__ - [Boolean] If true, ensures that a zero baseline value is included in the scale domain. This option is ignored for non-quantitative scales.
 
 ## Scale Domains
