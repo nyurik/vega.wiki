@@ -339,20 +339,26 @@ Computes a pie chart layout. Given a set of data values, sets startAngle and end
 
 _Properties_
 * __sort__ [Boolean] - If true, will sort the data prior to computing angles.
-* __value__ [Field] - The data values to encode as angular spans.
+* __value__ [Field] - The data values to encode as angular spans. If this property is omitted, all pie slices will have equal spans.
 
 _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
 * __startAngle__, __endAngle__
 
-_Example_
+_Examples_
 
 ```json
 {"type": "pie", "value": "data.price"}
 ```
 
 Computes angular widths for pie slices based on the field `data.price`.
+
+```json
+{"type": "pie"}
+```
+
+Computes angular widths for equal-width pie slices.
 
 -----
 ### ▸ stack
