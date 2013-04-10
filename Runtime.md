@@ -10,7 +10,6 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 <html>
   <head>
     <title>Vega Scaffold</title>
-    <link rel="stylesheet" href="http://trifacta.github.com/vega/css/vega.css"/>
     <script src="http://trifacta.github.com/vega/d3.v3.min.js"></script>
     <script src="http://trifacta.github.com/vega/vega.js"></script>
   </head>
