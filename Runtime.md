@@ -26,7 +26,7 @@ parse("uri/to/your/vega/spec.json");
 </html>
 ```
 
-The HTML headers import the necessary libraries (D3 and Vega) and standard Vega CSS definitions. The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
+The HTML headers import the necessary libraries: D3 and Vega. The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
