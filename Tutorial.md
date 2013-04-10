@@ -194,7 +194,7 @@ For more details see the [[Marks]] documentation.
 
 You've now worked through a full Vega visualization. Next, we recommend experimenting with and modifying this example. Copy & paste the full specification above into the online __[Vega Editor](http://trifacta.github.com/vega/editor)__. Can you adjust the scales and axes? Can you change the chart from a vertical bar chart to a horizontal bar chart? Can you visualize a new data set with a similar structure?
 
-You should then be ready to explore and modify the others examples included in the __[Vega Editor](http://trifacta.github.com/vega/editor)__. Many of the more advanced examples include data transforms that organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
+You should then be ready to explore and modify the other examples included in the __[Vega Editor](http://trifacta.github.com/vega/editor)__. Many of the more advanced examples include data transforms that organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
 
 * [[Visualization]] - Top-level visualization properties.
 * [[Data]] - Define and load data to visualize.
