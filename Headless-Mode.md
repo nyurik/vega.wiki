@@ -9,9 +9,7 @@ Vega includes two command line tools for converting Vega JSON specifications to 
 * __vg2png__: `vg2png [-b basedir] vega_json_file [output_png_file]`
 * __vg2svg__: `vg2svg [-b basedir] [-h] vega_json_file [output_svg_file]`
 
-If no output file is given, the resulting PNG or SVG data will be written to standard output, and so can be piped into other applications (for example: `vg2svg examples/vega/arc.json | svg2pdf > arc.pdf`).
-
-These programs accept the following (optional) parameters:
+If no output file is given, the resulting PNG or SVG data will be written to standard output, and so can be piped into other applications. The programs also accept the following (optional) parameters:
 
 * __-b__, __--base__ - [String] A base directory to use for data and image loading. For web retrieval, use `-b http://host/data/`. For files, use `-b file:///dir/data/` (absolute paths) or `-b data/` (relative paths).
 * __-h__, __--header__ - [Flag] Includes XML header and DOCTYPE in SVG output (vg2svg only).
@@ -35,6 +33,11 @@ bin/vg2svg -h examples/vega/bar.json bar.svg
 Render the choropleth example to a PNG file. A base directory is specified for loading data files:
 ```
 bin/vg2png -b examples/ examples/vega/bar.json bar.svg
+```
+
+Render the arc example to SVG and pipe through svg2pdf (requires svg2pdf):
+```
+bin/vg2svg examples/vega/arc.json | svg2pdf > arc.pdf
 ```
 
 ## Using Vega in node.js Projects
@@ -64,5 +67,4 @@ For example, the following code will
 ### Custom View Handling
 
 Internally, Vega uses a custom view class (`vg.headless.View`) for browserless rendering. For custom handling, one can use this class directly. To do so, you must pass in the appropriate view constructor factory when parsing an input specification: `vg.parse.spec(spec, callback, vg.headless.View.Factory)`. If using a headless view in `"canvas"` rendering mode, you can retrieve the current canvas via the `view.canvas()` method. If using `"svg"` rendering mode, the generated SVG is written to a global document instance using jsdom. Use `d3.select("body").select("svg")` to re
-
 
