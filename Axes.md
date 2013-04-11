@@ -18,3 +18,40 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __tickSizeMinor__ - [Number] The size, in pixels, of minor ticks.
 * __tickSizeEnd__ - [Number] The size, in pixels, of end ticks.
 * __offset__ - [Number] The offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle.
+* __properties__ - [Object] Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).
+
+## Custom Axis Styles
+
+Custom mark properties can be set for all axis elements through the axis __properties__ setting. The addressable elements are `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line, including end ticks). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
+
+The following example shows how to set custom colors, thickness, text angle, and fonts.
+```
+"axes": [
+   {
+     "type": "x",
+     "scale": "x",
+     "properties": {
+       "ticks": {
+         "stroke": {"value": "steelblue"}
+       },
+       "majorTicks": {
+         "strokeWidth": {"value": 2}
+       },
+       "labels": {
+         "fill": {"value": "steelblue"},
+         "angle": {"value": 50},
+         "fontSize": {"value": 14},
+         "align": {"value": "left"},
+         "baseline": {"value": "middle"},
+         "dx": {"value": 3}
+       },
+       "axis": {
+         "stroke": {"value": "#333"},
+         "strokeWidth": {"value": 1.5}
+       }
+     }
+   }
+]
+```
+
+Custom text can be defined using the `"text"` property for `labels`. For example, one could define an ordinal scale that serves as a lookup table from axis values to axis label text.
