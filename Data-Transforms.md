@@ -76,18 +76,23 @@ Facets the data according to the values of the `data.category` attribute.
 Filters elements from a data set to remove unwanted items.
 
 _Properties_
-* __test__ - [String] A string containing an expression (in JavaScript syntax) for the filter predicate. The expression language includes the variable `d`, corresponding to the current data object.
+* __test__ - [String] A string containing an expression (in JavaScript syntax) for the filter predicate. The expression language includes the variable `d`, corresponding to the current data object. All methods and constants of the JavaScript `Math` object are also supported (no prefix required).
 
 _Output_
 
 The __filter__ transform returns a new data set containing only elements that match the filter _test_.
 
-_Example_
+_Examples_
 
 ```json
 {"type": "filter", "test": "d.data.x > 10"}
 ```
 This example retains only data elements for which the field `data.x` is greater than 10.
+
+```json
+{"type": "filter", "test": "log(d.data.y)/LN10 > 2"}
+```
+This example retains only data elements for which the base-10 logarithm of `data.y` is greater than 2.
 
 -----
 ### ▸ flatten
@@ -107,6 +112,31 @@ _Example_
 {"type": "flatten"}
 ```
 Flattens a faceted or tree data set.
+
+-----
+### ▸ formula
+
+Extends data elements with new values according to a calculation formula.
+
+_Properties_
+* __field__ - [String] The property name in which to store the computed formula value.
+* __expr__ - [String] A string containing an expression (in JavaScript syntax) for the formula. The expression language includes the variable `d`, corresponding to the current data object. All methods and constants of the JavaScript `Math` object are also supported (no prefix required).
+
+_Output_
+
+The __formula__ transform returns the input data set, with each element extended with the computed formula value.
+
+_Examples_
+
+```json
+{"type": "formula", "field": "logx", "expr": "log(d.data.x)/LN10"}
+```
+This example computes the base-10 logarithm of `data.x` and stores the result on each datum as the `"logx"` property.
+
+```json
+{"type": "formula", "field": "xy", "expr": "abs(d.data.x * d.data.y)"}
+```
+This example computes the absolute value of `data.x` times `data.y`, and stores the result on each datum as the `"xy"` property.
 
 -----
 ### ▸ sort
