@@ -9,12 +9,14 @@ Vega includes two command line tools for converting Vega JSON specifications to 
 * __vg2png__: `vg2png [-b basedir] vega_json_file [output_png_file]`
 * __vg2svg__: `vg2svg [-b basedir] [-h] vega_json_file [output_svg_file]`
 
-Within the Vega project directories, you can invoke these utilities using `./bin/vg2png` or `./bin/vg2svg`. If you import Vega using npm, these commands are accessible either locally (`./node_modules/bin/vg2png`) or globally (`vg2png`) depending on how you install the Vega package.
+If no output file is given, the resulting PNG or SVG data will be written to standard output, and so can be piped into other applications (for example: `vg2svg examples/vega/arc.json | svg2pdf > arc.pdf`).
 
-These utilities include the following optional parameters:
+These programs accept the following (optional) parameters:
 
 * __-b__, __--base__ - [String] A base directory to use for data and image loading. For web retrieval, use `-b http://host/data/`. For files, use `-b file:///dir/data/` (absolute paths) or `-b data/` (relative paths).
 * __-h__, __--header__ - [Flag] Includes XML header and DOCTYPE in SVG output (vg2svg only).
+
+Within the Vega project directories, you can use `./bin/vg2png` or `./bin/vg2svg`. If you import Vega using npm, the commands are accessible either locally (`./node_modules/bin/vg2png`) or globally (`vg2png`) depending on how you install the Vega package.
 
 ### Examples
 
