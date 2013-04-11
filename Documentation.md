@@ -25,3 +25,4 @@ Documentation for each major component of a Vega specification can be found on t
 * [[Axes]] - Axes visualize scales for spatial encodings.
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
+* [[Headless Mode]] - Server-side Vega using "headless" rendering.
