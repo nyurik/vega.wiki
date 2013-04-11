@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [[Documentation]] ▸ **Headless**
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Headless Mode**
 
 Vega can be run server-side using node.js to render visualizations outside the browser. When running in "headless" mode, Vega can render specifications directly to PNG (using [node-canvas](https://github.com/LearnBoost/node-canvas)) or SVG (using [jsdom](https://github.com/tmpvar/jsdom)).
 
@@ -15,6 +15,25 @@ These utilities include the following optional parameters:
 
 * __-b__, __--base__ - [String] A base directory to use for data and image loading. For web retrieval, use `-b http://host/data/`. For files, use `-b file:///dir/data/` (absolute paths) or `-b data/` (relative paths).
 * __-h__, __--header__ - [Flag] Includes XML header and DOCTYPE in SVG output (vg2svg only).
+
+### Examples
+
+In the top-level Vega directory, you can run the following from the command line.
+
+Render the bar chart example to a PNG file:
+```
+bin/vg2png examples/vega/bar.json bar.png
+```
+
+Render the bar chart example to an SVG file, including XML headers:
+```
+bin/vg2svg -h examples/vega/bar.json bar.svg
+```
+
+Render the choropleth example to a PNG file. A base directory is specified for loading data files:
+```
+bin/vg2png -b examples/ examples/vega/bar.json bar.svg
+```
 
 ## Using Vega in node.js Projects
 
