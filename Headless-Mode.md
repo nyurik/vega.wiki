@@ -81,4 +81,4 @@ Just like the standard (browser-based) Vega runtime, the callback function will 
 
 If using a headless view in `"canvas"` rendering mode, you can retrieve the current canvas via the `view.canvas()` method. If using `"svg"` rendering mode, the generated SVG can be retrieved with the `view.svg()` method. The SVG is also written to a global document instance using jsdom. You can access or modify it using `d3.select("body").select("svg")`.
 
-If you are creating multiple SVG-based instances, you may want to manually add new `div` elements to the jsdom tree to keep the instances separate. Otherwise, the generated SVG will be written directly to the `body` element of the global document instance.
+If you are creating multiple SVG-based instances, you may want to manually add new `div` elements to the jsdom tree to keep the instances separate, and use the `view.el(...)` method to target the SVG output to those divs. Otherwise, the generated SVG will be written directly to the `body` element of the global document instance.
