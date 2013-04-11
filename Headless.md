@@ -1,0 +1,47 @@
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Headless**
+
+Vega can be run server-side using node.js to render visualizations outside the browser. When running in "headless" mode, Vega can render specifications directly to PNG (using [node-canvas](https://github.com/LearnBoost/node-canvas)) or SVG (using [jsdom](https://github.com/tmpvar/jsdom)).
+
+## Command Line Tools
+
+Vega includes two command line tools for converting Vega JSON specifications to rendered PNG or SVG:
+
+* __vg2png__: `vg2png [-b basedir] vega_json_file [output_png_file]`
+* __vg2svg__: `vg2svg [-b basedir] [-h] vega_json_file [output_svg_file]`
+
+Within the Vega project directories, you can invoke these utilities using `./bin/vg2png` or `./bin/vg2svg`. If you import Vega using npm, these commands are accessible either locally (`./node_modules/bin/vg2png`) or globally (`vg2png`) depending on how you install the Vega package.
+
+These utilities include the following optional parameters:
+
+* __-b__, __--base__ - [String] A base directory to use for data and image loading. For web retrieval, use `-b http://host/data/`. For files, use `-b file:///dir/data/` (absolute paths) or `-b data/` (relative paths).
+* __-h__, __--header__ - [Flag] Includes XML header and DOCTYPE in SVG output (vg2svg only).
+
+## Using Vega in node.js Projects
+
+To include Vega in a node project, first install it from the command line
+using npm (`npm install vega`) or by including `"vega"` (version 1.2.0 or higher) among the installed dependencies in your package.json file. In your node.js JavaScript code, import Vega using `require("vega")`.
+
+### Headless Rendering
+
+To render visualizations within node.js, you can simply use the convenience method `vg.headless.render`.
+
+* __vg.headless.render__(opt, callback) Given an options hash that includes a Vega specification, render a visualization and return the results through the provided callback function. The `opt` hash supports the following options:
+
+    * _spec_ - [Object] _(required)_ A valid Vega JSON specification.
+    * _renderer_ - [String] _(optional)_ The renderer to use. One of
+      `"canvas"` or `"svg"`.
+    * _data_ - [Object] _(optional)_ A hash of named data sets to use within
+      the visualization. Useful for dynamic data binding at runtime.
+    
+    The callback function should have the signature `function(err, result)`.
+    The result parameter is an object containing the rendered result;
+    reference the property `canvas` to get the resulting node-canvas instance,
+    or `svg` to get the resulting SVG text.
+
+For example, the following code will
+
+### Custom View Handling
+
+Internally, Vega uses a custom view class (`vg.headless.View`) for browserless rendering. For custom handling, one can use this class directly. To do so, you must pass in the appropriate view constructor factory when parsing an input specification: `vg.parse.spec(spec, callback, vg.headless.View.Factory)`. If using a headless view in `"canvas"` rendering mode, you can retrieve the current canvas via the `view.canvas()` method. If using `"svg"` rendering mode, the generated SVG is written to a global document instance using jsdom. Use `d3.select("body").select("svg")` to re
+
+
