@@ -270,7 +270,7 @@ This example assumes a data set named "`edges`" has already been defined, and ha
 Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
 
 _Properties_
-* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercactor"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
+* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
 * __lon__ [Field] - The input longitude values.
 * __lat__ [Field] - The input latitude values.
 * __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
