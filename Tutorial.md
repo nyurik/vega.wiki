@@ -149,7 +149,7 @@ For more details, see the [[Axes]] documentation.
 
 Marks are the primary elements of a visualization: they are graphical primitives whose properties (such as position, size, shape, and color) can be used to visually encode data. Similar to previous systems like [Protovis](http://protovis.org), Vega provides a set of marks that serve as building blocks that can be combined to form rich visualizations. Here, we simply use rectangles (`rect` marks) to construct a bar chart.
 
-Every mark must have a `type` property, which determines which kind of mark (rectangle, line, area, etc) to use. Next, we must specify the data to be visualized using the `from` property. In many cases, one simply needs to a reference a named data set defined in the earlier top-level `data` property. In addition, `from` specifications can include a `transform` definition to further manipulate the data (see the [[Data]] documentation for more details about that).
+Every mark must have a `type` property, which determines which kind of mark (rectangle, line, area, etc) to use. Next, we must specify the data to be visualized using the `from` property. In many cases, one simply needs to reference a named data set defined in the earlier top-level `data` property. In addition, `from` specifications can include a `transform` definition to further manipulate the data (see the [[Data]] documentation for more details about that).
 
 ```
   "marks": [
