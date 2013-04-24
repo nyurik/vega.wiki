@@ -308,7 +308,7 @@ Creates paths for geographic regions, such as countries, states and counties. Gi
 
 _Properties_
 * __value__ [Field] - The data field containing GeoJSON Feature data.
-* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercactor"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
+* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
 * __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
 * __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
 * __scale__ [Number] - The scale of the projection.
