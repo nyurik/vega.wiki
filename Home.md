@@ -11,6 +11,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
+* [[Internals]] - A guide to how Vega works
 
 [[Tutorial]] - A Vega Bar Chart, Deconstructed.
 
