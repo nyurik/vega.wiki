@@ -1,14 +1,16 @@
-The goal of this document is to orient the reader to the internal structure of Vega. It assumes a general familiarity with js, and assumes that you are reading it along with the vega source code. 
+> [Wiki](Home) ▸ [[Documentation]] ▸ **Vega Internals**
 
-To get started, it's helpful to be familiar with the overall conventions for how the source files are organised:
+The goal of this page is to orient the reader to the internal structure of Vega. It assumes a general familiarity with JavaScript, and assumes that you are reading it along with the Vega source code. 
 
-* All functions and objects live in the `vg` "namespace" (i.e. a js object). Each directory creates it's own namespace object (`vg.dir`) in `_package.js`. Smaller functions and constants are created in `dir/_package.js`.
+To get started, it's helpful to be familiar with the overall conventions for how the source files are organized:
+
+* All functions and objects live in the `vg` "namespace" (i.e. a JS object). Each directory creates it's own namespace object (`vg.dir`) in `_package.js`. Smaller functions and constants are created in `dir/_package.js`.
 
 * Otherwise, each file creates a single function (if it starts with a lower case letter) or a class (if it starts with an upper case letter) called `vg.dir.filename`.
 
 * IIFE (immediately invoked function evaluation) is used extensively to control function/object visibility. Internal functions look like `function xxx(...) {...}`. External functions are either defined directly, or are the first function in file, and are the object returned by IIFE. Exported methods look like `prototype.xxx = function(...) {...}`.
 
-* `setTimeout(callback, 1)` common pattern to ensure asynchronous callback is run on next tick. Node has a special function for this: `process.nextTick(callback)`.
+* `setTimeout(callback, 1)` is a common pattern to ensure asynchronous callback is run on next tick. (Note than node.js has a special function for this: `process.nextTick(callback)`.)
 
 Next, recall that vega plots are usually initiated by code like:
 
@@ -19,15 +21,15 @@ function parse(uri) {
 parse("uri/to/your/vega/spec.json");
 ```
 
-(this is somewhat sloppy js code, but it makes the view object available at the top-level, and hence available for interactive exploration in the console)
+This is somewhat sloppy JS code, as it "leaks" the view object to the top-level, but this also makes it available for interactive exploration in the console.
 
 Parsing and updating are the two key external entry points into Vega. These are described in more depth below, along with the important objects that they use.
 
 ## Parsing (`parse/spec.js`)
 
-Parsing turns the json spec into a `View` object, replacing many properties with callbacks. Vega is designed around a clean separation between spec and data so that changing data performs minimal recomputation - this means that during the parsing phase the data is loaded, but not otherwise used to inform the plot.
+Parsing turns the json spec into a constructor for `View` objects. Parsing replaces many properties defined in the spec with corresponding encoding functions. Vega is designed around a clean separation between spec and data so that changing the data results in minimal recomputation; this means that during the parsing phase any external data is loaded, but not otherwise used to inform the plot.
 
-`vg.parse.spec(spec, callback)`: coordinates parsing of all spec components, taking a json spec object and a callback function (called with View object) as inputs. This function returns nothing; instead the View output must be captured through the callback (this is necessary because loading data is asynchronous).
+`vg.parse.spec(spec, callback)`: coordinates parsing of all spec components, taking a json spec object and a callback function (accepting the post-parse View object constructor) as inputs. The `vg.parse.spec` function returns nothing; instead the View output must be captured through the callback. This is necessary because loading data is asynchronous.
 
 The components of the spec are parsed as follows:
   
@@ -39,31 +41,31 @@ The components of the spec are parsed as follows:
 
     1. Each mark is then parsed with `vg.parse.mark(mark)`
 
-        1. Each element of `properties` is parsed with `vg.parse.properties(property)`, which converts the property spec into a function with arguments `item`, `group` and `trans`. This function is called during scene graph encoding, and modifies the properties of the `item`.
+        1. Each element of `properties` is parsed with `vg.parse.properties(property)`, which converts the property spec into a function with arguments `item`, `group` and `trans`. This function is called during scene graph encoding, and modifies the properties of the `item`. The `trans` argument is only provided when an animated transition is requested.
         
-        2. The `from` element is parsed with `vg.parse.dataflow(from)`, creating a closure with arguments `db`, `group` and `parentData` that looks up the data from name and transform when needed.
+        2. The `from` element is parsed with `vg.parse.dataflow(from)`, creating a closure with arguments `db`, `group` and `parentData` that looks up the data by name and computes transforms when needed.
         
         3. If the mark is a group, `vg.parse.mark` is called recursively for each enclosed `mark` element.
 
 4. `data` is parsed with `vg.parse.data(spec.data, callback)`.  
 
-    1. Each element of `data` is loaded as appropriate for its type. Remote loading happens asynchronously, so each attempt increments an internal `count`, which is decremented upon loading success or failure. 
+    1. Each element of `data` is loaded as appropriate for its type. Remote loading happens asynchronously, so each attempt increments an internal `count`, which is decremented upon loading success (or failure). 
 
-    2. The model object contains the original data specification (now called `defs`), a map of loaded datasets indexed by their names (`load`), a map of datasets that are transformation of others (`source`) and a set of dataflow closures for transformed datasets (`flow`).
+    2. The model object contains the original data specification (now called `defs`), a map of loaded datasets indexed by their names (`load`), a map of datasets that are transformation of others (`source`) and a set of dataflow closures for computing transform pipelines (`flow`).
 
-    3. When `count` is zero, the callback is activated on the next process tick, and the model object is returned.  (If this was in node, you'd [use nextTick](http://stackoverflow.com/questions/8112914) instead)
+    3. When `count` is zero, the callback is activated on the next process tick, and the model object is returned. (If we were reliably in node.js rather than the browser, you'd [use nextTick](http://stackoverflow.com/questions/8112914) instead.)
 
 5. `scales`, `axes` and `legends` are not parsed at this point, but are instead added to the top-level group mark, and will be parsed every time the data is updated.
 
 ## View object (`core/View.js`)
 
-The callback is called with a single argument, the View object. 
+The callback passed to `vg.spec.parse` is invoked with a single argument, a View object constructor. This is a function for instantiating actual visualizations, which are instances of the `vg.View` class. 
 
-The view object is created by combining the parsed spec object (now called the plot definition) with [run-time options](https://github.com/trifacta/vega/wiki/Runtime#view-component-api). It happens in two steps: first a constructor function is created by supplying the parsed spec to a ViewFactory, which is either supplied to `vg.parse.spec`, or defaults to `vg.ViewFactory` (defined in `core/View.js` and `headless/View.js`). A view factory is a closure with one arg, run-time options.
+The View constructor is created by combining the parsed spec object (now called the plot definition) with [run-time options](https://github.com/trifacta/vega/wiki/Runtime#view-component-api). The constructor function is created by a ViewFactory, which is either supplied as an argument to `vg.parse.spec` or defaults to `vg.ViewFactory` (as defined in `core/View.js` and `headless/View.js`). The resulting constructor is a function that accepts one argument: a hash of run-time options (`opt`).
 
-The constructor:
+The View constructor:
 
-1. Sets values `width`, `height`, `padding` and `viewport` from the def.
+1. Sets values `width`, `height`, `padding` and `viewport` from the parsed spec `def`.
 
 2. Creates appropriate renderer as requested by `opt.renderer` (e.g., either `"canvas"` or `"svg"`).
 
@@ -71,23 +73,27 @@ The constructor:
 
 5. The appropriate DOM node is `initialize()`d.
 
+Note that the chart is _not_ drawn upon construction. Instead, the internal scenegraph is built and then rendered when the `View.update` method is invoked.
+
 ## Model object (`core/Model.js`)
 
 The model object is in charge of managing the connection between the data and plot definition, and creating the scene graph. It is initialised with data during the creation of the view, but most of the action happens when the plot is updated (see below): the model is built and encoded, then rendered by the view. Rendering is dispatched to the appropriate renderer (svg or canvas), given the full scene graph from the model, and optionally, the parts of the scene graph that should be re-rendered.
 
 The key methods of the Model are:
 
-* `data()`: given a data definition object (as created by `vg.parse.data`), this function...
+* `data()`: returns the current data sets backing the visualization
 
 * `build()`: generates the scene graph `vg.scene.build.call(model, marks definition, parent data for the plot, current scene graph)`
 
 * `encode()`: `vg.scene.encode.call(m, scene, defs.marks, trans, request, item)`
 
+Note that 3rd party code should probably never invoke the model `build` and `encode` methods. These are managed from the `View` class upon updates.
+
 ## Scene graph (`scene/`)
 
 The scene graph is a data structure that manages transitions between data sets - it is a tree with the same structure as the marks (only group marks can be branches), and each node contains a list with one element per data row. Every time the data is updated, the scene graph figures out which rows are added, deleted or updated.
 
-[Jeff Heer's comments on the vega mailing list](https://groups.google.com/d/msg/vega-js/WjcW861zXx4/PXSq8KyjHv4J)
+For more about the scenegraph structure and how to inspect it at runtime, see [Jeff Heer's comments on the vega-js mailing list](https://groups.google.com/d/msg/vega-js/WjcW861zXx4/PXSq8KyjHv4J)
 
 The scene graph is created by `vg.scene.build()`, which:
 
