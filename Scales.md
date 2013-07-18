@@ -18,6 +18,8 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 ## Ordinal Scale Properties
 
 * __points__ - [Boolean] If true, distributes the ordinal values over a quantitative range at uniformly spaced points. The spacing of the points can be adjusted using the _padding_ property. If false, the ordinal scale will construct evenly-spaced bands, rather than points.
+* __padding__ - [Number] Applies spacing among ordinal elements in the scale range. The actual effect depends on how the scale is configured. If the __points__ parameter is `true`, the padding value is interpreted as a multiple of the spacing between points. A reasonable value is 1.0, such that the first and last point will be offset from the minimum and maximum value by half the distance between points. Otherwise, padding is typically in the range [0, 1] and corresponds to the fraction of space in the range interval to allocate to padding. A value of 0.5 means that the range band width will be equal to the padding width. For more, see the [https://github.com/mbostock/d3/wiki/Ordinal-Scales](D3 ordinal scale documentation).
+* __sort__ - [Boolean] If true, the values in the scale domain will be sorted according to their natural order. The default value is false.
 
 ## Time Scale Properties
 
@@ -33,12 +35,26 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 
 ## Scale Domains
 
-Scale domains may be defined directly as an array of values, or can be inferred from input data. In the latter case, the scale domain can be defined in Vega as an object we call a "DataRef" (for _data reference_). A DataRef is simply an object with up to two properties:
+Scale domains may be defined directly as an array of values, or can be inferred from input data. In the latter case, the scale domain can be defined in Vega as an object we call a "DataRef" (for _data reference_). In most cases, a DataRef is simply an object with up to two properties:
 
 * __data__ - [String] The name of the data set containing domain values.
 * __field__ - [Field | Array&lt;Field&gt;] A reference to the desired data field(s) (e.g., `"data.price"`). An array of fields will include values for all referenced fields.
 
 _Advanced Use_: For scales that are defined within a __group__ mark, one can omit the _data_ property to tell Vega to instead use the data values that are bound to the __group__ mark instance.
+
+### Scale Domains drawn from Multiple Fields or Data Sets
+
+To compute a scale domain over multiple data properties, one should typically use an array of field references. However, sometimes one may need to compute the domain over multiple fields from _different data sets_. For this case, there is a special form of DataRef: an object with a single property ( __fields__ ) that contains an array of DataRef instances.
+
+Here is an example that constructs a domain using the field `"data.field"` drawn from two different data sets:
+```json
+"domain": {
+  "fields": [
+    {"data": "table1", "field": "data.field"},
+    {"data": "table2", "field": "data.field"}
+   ]
+}
+```
 
 ## Scale Range Literals
 
