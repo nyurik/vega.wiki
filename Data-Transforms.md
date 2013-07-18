@@ -53,7 +53,7 @@ This example copies the fields `data.source` and `data.target` to the top-level 
 -----
 ### ▸ facet
 
-Organizes a data set into groups or "facets"
+Organizes a data set into groups or "facets". The __facet__ transform is useful for creating collections of data that are then passed along to group marks to create hierarchical structure in a visualization. It can also be used (in conjunction with the __stats__ transform) to compute descriptive statistics over subgroups of data. In this sense, it is similar to a "group by" operation in SQL.
 
 _Properties_
 * __keys__ - [Array&lt;Field&gt;] The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
@@ -68,7 +68,41 @@ _Example_
 ```json
 {"type": "facet", "keys": ["data.category"]}
 ```
-Facets the data according to the values of the `data.category` attribute.
+Facets the data according to the values of the `data.category` attribute. Given the following input data:
+
+```
+[
+  {"category":"A", "value":0},
+  {"category":"B", "value":1},
+  {"category":"A", "value":2},
+  {"category":"B", "value":3}
+]
+```
+
+The facet transform produces a hierarchical collection of data arrays:
+```
+{
+  "values": [
+    {
+       "key": "A",
+       "keys": ["A"],
+       "values": [{"category":"A", "value":0}, {"category":"A", "value":2}]
+    },
+    {
+      "key": "B",
+      "keys": ["B"],
+      "values": [{"category":"B", "value":1}, {"category":"B", "value":3}]
+    }
+  ]
+}
+```
+
+Each facet (group) is bundled into a "sentinel" object that includes:
+* A string concatenating all key values (`key`). This can be useful in conjunction with ordinal scales.
+* An ordered array of individual key values (`keys`).
+* The array of grouped data objects (`values`).
+
+When a faceted data set is the input data for a group mark, Vega will automatically lookup the `values` array and pass it down as the data source for any marks contained within each enclosing group mark instance.
 
 -----
 ### ▸ filter
