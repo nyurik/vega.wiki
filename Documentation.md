@@ -23,6 +23,7 @@ Documentation for each major component of a Vega specification can be found on t
 * [[Data Transforms]] - Transform data prior to visualization.
 * [[Scales]] - Map data properties to visual properties using scales.
 * [[Axes]] - Axes visualize scales for spatial encodings.
+* [[Legends]] - Legends visualize scales for color, shape and size encodings.
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
