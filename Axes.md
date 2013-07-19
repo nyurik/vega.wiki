@@ -10,6 +10,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __scale__ - [String] The name of the scale backing the axis component.
 * __orient__ - [String] The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).
 * __title__ - [String] A title for the axis (none by default).
+* __titleOffset__ - [Number] The offset (in pixels) from the axis at which to place the title.
 * __format__ - [String] The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).
 * __ticks__ - [Number] A desired number of ticks. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.
 * __values__ - [Array] Explicitly set the visible axis tick values.
@@ -20,11 +21,13 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __tickSizeMinor__ - [Number] The size, in pixels, of minor ticks.
 * __tickSizeEnd__ - [Number] The size, in pixels, of end ticks.
 * __offset__ - [Number] The offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle.
+* __layer__ - [String] A string indicating if the axis (and any gridlines) should be placed above or below the data marks. One of `"front"` (default) or `"back"`.
+* __grid__ - [Boolean] A flag indicate if gridlines should be created in addition to ticks.
 * __properties__ - [Object] Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).
 
 ## Custom Axis Styles
 
-Custom mark properties can be set for all axis elements through the axis __properties__ setting. The addressable elements are `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line, including end ticks). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
+Custom mark properties can be set for all axis elements through the axis __properties__ setting. The addressable elements are `ticks` (both major and minor), `majorTicks`, `minorTicks`, `grid` (for gridlines), `labels` and `axis` (for the axis line, including end ticks). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
 
 The following example shows how to set custom colors, thickness, text angle, and fonts.
 ```
