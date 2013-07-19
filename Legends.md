@@ -4,7 +4,7 @@ Similar to axes, legends visualize scales. However, whereas axes aid interpretat
 
 Legends take one or more scales as their primary input. At least one of the __size__, __shape__, __fill__ or __stroke__ parameters must be specified. If multiple scales are provided, it is very important that they share the _same domain_ of input vales. Otherwise, the behavior of the legend may be unpredictable.
 
-## Axis Properties
+## Legend Properties
 
 * __size__ - [String] The name of the scale that determines an item's size.
 * __shape__ - [String] The name of the scale that determines an item's shape.
