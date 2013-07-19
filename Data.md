@@ -77,6 +77,22 @@ Load a tab-separated values (TSV) file. The `format` parameter should have a `ty
 
 * __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the TSV file. By default, all attributes are treated as string-typed data. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"`, `"boolean"` or `"date"`). For example, `"parse": {"y":"number"}` ensures that the `y` value in each row of the input data is parsed as a numerical value.
 
+-----
+### ▸ topojson
+
+Load a JavaScript Object Notation (JSON) file using the [TopoJSON](https://github.com/mbostock/topojson/wiki) format. The input file must contain valid TopoJSON data. The TopoJSON input is then converted into a GeoJSON format for use within Vega. There are two mutually exclusive properties that can be used to specify the conversion process:
+
+* __feature__ [String] - The name of the TopoJSON object set to convert to a GeoJSON feature collection. For example, in a map of the world, there may be an object set named `"countries"`. Using the feature property, we can extract this set and generate a GeoJSON feature object for each country.
+* __mesh__ [String] - The name of the TopoJSON object set to convert to a mesh. Similar to the __feature__ option, __mesh__ extracts a named TopoJSON object set. Unlike the __feature__ option, the corresponding geo data is returned as a single, unified mesh instance, not as inidividual GeoJSON features. Extracting a mesh is useful for more efficiently drawing borders or other geographic elements that you do not need to associate with specific regions such as individual countries, states or counties.
+
+-----
+### ▸ treejson
+
+Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) data. This format consists of a top-level JSON object (the root) that includes a named array of child objects. Each child may then have its own children in turn. For an example of this format, see [flare.json](http://trifacta.github.io/vega/editor/data/flare.json). The treejson reader accepts the following properties:
+
+* __children__ [String] - The JSON property that contains an array of children nodes for each intermediate node. This parameter defaults to `"children"`.
+* __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of string-valued attributes in the JSON file. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"`, `"boolean"` or `"date"`). For example, `"parse": {"modified_on":"date"}` ensures that the `modified_on` value in each row of the input data is parsed as a Date value.
+
 ## Transforms
 
 Data sets can also be manipulated by a number of transforms. Transformations are specified as an array of transform definitions. See the [[Data Transforms]] documentation for more details.
