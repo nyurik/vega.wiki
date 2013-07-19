@@ -7,11 +7,12 @@ _Visualization Properties_
 * __width__ - [Integer] The total width, in pixels, of the data rectangle. Default is 500 if undefined.
 * __height__ - [Integer] The total height, in pixels, of the data rectangle. Default is 500 if undefined.
 * __viewport__ - [Array&lt;Integer&gt;] The width and height of the on-screen viewport, in pixels. If necessary, clipping and scrolling will be applied.
-* __padding__ - [Number | Object] The internal padding, in pixels, from the edge of the visualization canvas to the data rectangle. If an object is provided, it must include {top, left, right, bottom} properties.
+* __padding__ - [Number | Object | String] The internal padding, in pixels, from the edge of the visualization canvas to the data rectangle. If an object is provided, it must include {top, left, right, bottom} properties. Two string values are also acceptable: `"auto"` (the default) and `"strict"`. Auto-padding computes the padding dynamically based on the contents of the visualization. __All__ marks, including axes and legends, are used to compute the necessary padding. "Strict" auto-padding attempts to adjust the padding such that the overall width and height of the visualization is unchanged. This mode can cause the visualization's __width__ and __height__ parameters to be adjusted such that the total size, including padding, remains constant. Note that in some cases strict padding is not possible; for example, if the axis labels are much larger than the data rectangle.
 
 The other major components of a visualization are:
 
 * __data__ - [Array&lt;Data&gt;] Definitions of data to visualize. See the [[Data]] page.
 * __scales__ - [Array&lt;Scale&gt;] Scale transform definitions (optional). See the [[Scales]] page.
 * __axes__ - [Array&lt;Axis&gt;] Axis definitions (optional). See the [[Axes]] page.
+* __legends__ - [Array&lt;Legend&gt;] Legend definitions (optional). See the [[Legends]] page.
 * __marks__ - [Array&lt;Mark&gt;] Graphical mark definitions. See the [[Marks]] page.
