@@ -12,11 +12,12 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
-* [[Internals]] - A guide to how Vega works
 
 [[Tutorial]] - A Vega Bar Chart, Deconstructed.
 
 [[Vega and D3]] - On the relationship between Vega and D3.js.
+
+[[Internals]] - A tour of how Vega works. Read this if you intend to dig into the source code.
 
 [[Contribute]] - Some project ideas for anyone interested in improving Vega.
 
