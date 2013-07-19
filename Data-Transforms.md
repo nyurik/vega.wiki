@@ -20,7 +20,7 @@ _Properties_
 
 _Output_
 
-The __array__ transforms outputs a new array instance for each datum.
+The __array__ transform outputs a new array instance for each datum.
 
 _Example_
 
@@ -49,6 +49,36 @@ _Example_
 {"type": "copy", "from": "data", "fields": ["source", "target"]}
 ```
 This example copies the fields `data.source` and `data.target` to the top-level datum. This particular example can be useful for defining source and target fields on network edges.
+
+-----
+### ▸ cross
+
+Compute the cross-product of two data sets.
+
+_Properties_
+* __with__ - [String] The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.
+* __diagonal__ [Boolean] If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.
+
+_Output_
+
+The __cross__ transform outputs an array of data objects with two properties: one containing an item from the primary data set (named `a` by default), and an item from the secondary data set (named `b` by default). These names can be changed by setting the transforms output map. For example, the parameter `"output": {"left":"thing1", "right":"thing2"}`, causes the properties `thing1` and `thing2` to be used instead of `a` and `b`.
+
+_Example_
+
+```json
+{"type": "cross", "diagonal": false}
+```
+This example crosses a data set with itself, ignoring entries with the same indices (e.g., along the diagonal). If the input data is `[1, 2, 3]`, then the __cross__ transform will output:
+```json
+[
+  {"a":1, "b":2},
+  {"a":1, "b":3},
+  {"a":2, "b":1},
+  {"a":2, "b":3},
+  {"a":3, "b":1},
+  {"a":3, "b":2},
+]
+```
 
 -----
 ### ▸ facet
@@ -148,6 +178,40 @@ _Example_
 Flattens a faceted or tree data set.
 
 -----
+### ▸ fold
+
+Collapse ("fold") one or more data properties into two properties: a key property (containing the original data property name) and a value property (containing the data value). The __fold__ transform is useful for mapping matrix or cross-tabulation data into a standardized format.
+
+_Properties_
+* __fields__ - [Array&lt;Field&gt;] An array of field references indicating the data properties to fold.
+
+_Output_
+
+The __fold__ transform outputs a new array of data objects, each with four properties: `index` (a counter from 0 up), `data` (an original input data object), `key` (an extracted property name), and `value` (an extracted data value).
+
+_Example_
+
+```json
+{"type": "fold", "fields": ["data.gold", "data.silver"]}
+```
+This example folds the `gold` and `silver` properties. Given the following input data:
+```json
+[
+  {"data": {"country": "USA", "gold":10, "silver":20}}, 
+  {"data": {"country": "Canada", "gold":7, "silver":26}}
+]
+```
+this example will produce the following output:
+```json
+[
+  {"index": 0, "key":"gold", "value":10, "data": {"country": "USA", ...}},
+  {"index": 1, "key":"silver", "value":20, "data": {"country": "USA", ...}},
+  {"index": 2, "key":"gold", "value":7, "data": {"country": "Canada", ..}},
+  {"index": 3, "key":"silver", "value":26, "data": {"country": "Canada", ..}}
+]
+```
+
+-----
 ### ▸ formula
 
 Extends data elements with new values according to a calculation formula.
@@ -171,6 +235,41 @@ This example computes the base-10 logarithm of `data.x` and stores the result on
 {"type": "formula", "field": "xy", "expr": "abs(d.data.x * d.data.y)"}
 ```
 This example computes the absolute value of `data.x` times `data.y`, and stores the result on each datum as the `"xy"` property.
+
+-----
+### ▸ slice
+
+"Slices" an array to produce a subset of the input data.
+
+_Properties_
+* __by__ - [Number | Array[Number] | String] Indicates the sub-array of data to copy. For example, `3` will copy everything from the third element onwards, `-2` will copy the last two elements, `[3, 7]` will copy elements three through seven, exclusive. There are also three special options: `"max"`, `"min"`, and `"median"`, which extract a single element (either the max, min or median value) according to the __field__ parameter.
+* __field__ - [Field] The data field for which to copy the maximum, minimum or median value, as specified by the __by__ parameter. This parameter has no effect if the __by__ parameter is not one of `"max"`, `"min"`, or `"median"`.
+
+_Output_
+
+The __slice__ transform outputs a new array instance containing a subset of the input array.
+
+_Examples_
+
+```json
+{"type": "slice", "by": 3}
+```
+Copy the data, except for the first three elements.
+
+```json
+{"type": "slice", "by": -3}
+```
+Copy the last three elements of the input data.
+
+```json
+{"type": "slice", "by": [2,10]}
+```
+Copy elements two through through of the input data.
+
+```json
+{"type": "slice", "by": "min", "field": "data.score"}
+```
+Copies only the element with the minimum value of `data.score`.
 
 -----
 ### ▸ sort
@@ -199,6 +298,7 @@ Computes descriptive statistics for a data set. If the data set is faceted, this
 _Properties_
 * __value__ - [Field] The field for which to compute the statistics. This field should contain quantitative values.
 * __median__ - [Boolean] If true, the median statistic will also be computed.
+* __assign__ - [Boolean] If true, a `stats` property will be added to each individual data element. This property references an object containing all the computed statistics. This option is useful if you want construct downstream formulas that reference both individual values and aggregate statistics.
 
 _Output_
 
@@ -215,6 +315,30 @@ _Example_
 {"type": "stats", "median": true}
 ```
 This example computes descriptive statistics, including the median.
+
+-----
+### ▸ truncate
+
+Truncates (shortens) a string to specified length.
+
+_Properties_
+* __value__ - [Field] The field containing the string value to truncate.
+* __output__ - [String] The name of the field in which to store the truncated value. Defaults to `"truncate"`.
+* __limit__ - [Number] The maximum length of the truncated string.
+* __position__ - [String] The position in the string from which to remove text. One of `"left"`, `"middle"` or `"right"` (the default).
+* __ellipsis__ - [String] The text to use as an ellipsis for truncated text. Defaults to `"..."`.
+* __wordbreak__ - [Boolean] If true, the truncation algorithm will truncate along word boundaries.
+
+_Output_
+
+The __truncate__ transform adds a new property to the input data, whose name is determined by the __output__ parameter.
+
+_Example_
+
+```json
+{"type": "truncate", "value": "data.text", "output": "text", "limit": 50, "wordbreak": true}
+```
+Truncates the text in the field `data.text` to 50 characters, respecting word breaks, and stores the result in the `text` field of the data element.
 
 -----
 ### ▸ unique
@@ -235,6 +359,31 @@ _Example_
 {"type": "unique", "field": "data.category", "as": "value"}
 ```
 This example extracts all unique values of `data.category` in the input data, and produces a new data set in which each object contains a unique value in the `value` property.
+
+-----
+### ▸ window
+
+Performs a "sliding window" over a data array and outputs each window frame.
+
+_Properties_
+* __size__ - [Number] The size (in number of elements) of the sliding window. Defaults to `2`.
+* __step__ - [Number] The step size (in number of elements) by which to advance the window per frame. Defaults to `1`.
+
+_Output_
+
+The __window__ transform outputs a faceted data set, where each facet contains one frame of the sliding window.
+
+_Example_
+
+```json
+{"type": "window", "size": 2, "step": 1}
+```
+Returns all consecutive pairs of elements in the data set.
+
+```json
+{"type": "window", "size": 3, "step": 2}
+```
+Returns triples (three consecutive elements) in the data set, such that the last value of the previous triple is first value in the next triple (because the step size is 2).
 
 -----
 ### ▸ zip
