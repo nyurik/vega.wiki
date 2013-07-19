@@ -54,7 +54,7 @@ Here is the Vega specification that defines this bar chart. First take a look ov
 
 ## Visualization
 
-The first set of properties determine the size of the visualization. The total size is the sum of the `width`, `height`, and individual `padding` values. The `padding` property provides internal margins for the visualization view.
+The first set of properties determine the size of the visualization. The total size is the sum of the `width`, `height`, and individual `padding` values. The `padding` property provides internal margins for the visualization view. If the `padding` property is omitted, Vega will automatically compute the padding necessary to include all marks and labels.
 
 ```
   "width": 400,
@@ -201,5 +201,6 @@ You should then be ready to explore and modify the other examples included in th
 * [[Data Transforms]] - Transform data prior to visualization.
 * [[Scales]] - Map data properties to visual properties using scales.
 * [[Axes]] - Axes visualize scales for spatial encodings.
+* [[Legends]] - Legends visualize scales for color, shape and size encodings.
 * [[Marks]] - Visualize data using various graphical marks.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
