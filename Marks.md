@@ -70,8 +70,13 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 * __stroke__ [ValueRef -> Color] - The stroke color.
 * __strokeWidth__ [ValueRef -> Number] - The stroke width, in pixels.
 * __strokeOpacity__ [ValueRef -> Number] - The stroke opacity.
+* __strokeDash__ [ValueRef -> Array] - An array of alternating stroke, space lengths for creating dashed or dotted lines.
+* __strokeDashOffset__ [ValueRef -> Number] - The offset (in pixels) into which to begin drawing with the stroke dash array.
 
 For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized.
+
+_Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use bleeding-edge HTML5 canvas support, which can vary across browsers. Browsers with canvas implementations that do not support line dash or line dash offset will ignore these properties. Firefox only supports _strokeDash_ (through the `mozDash` proprietary canvas extension), not _strokeDashOffset_.
+
 
 ## rect
 
