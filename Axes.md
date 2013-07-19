@@ -9,6 +9,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __type__ - [String] The type of axis. One of `x` or `y`.
 * __scale__ - [String] The name of the scale backing the axis component.
 * __orient__ - [String] The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).
+* __title__ - [String] A title for the axis (none by default).
 * __format__ - [String] The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).
 * __ticks__ - [Number] A desired number of ticks. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.
 * __values__ - [Array] Explicitly set the visible axis tick values.
