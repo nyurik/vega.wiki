@@ -4,7 +4,7 @@ Marks are the basic visual building block of a visualization. Similar to other m
 
 Each mark supports a set of visual _properties_ which determine the position and appearance of mark instances. Typically one mark instance is generated per input data element; the exceptions are the `line` and `area` mark types, which represent multiple data elements as a contiguous line or area shape. There are three primary property sets: _enter_, _exit_ and _update_. _Enter_ properties are evaluated when data is processed for the first time and a mark instance is newly added to a scene. Similarly, _exit_ properties are evaluated when the data backing a mark is removed, and so the mark is leaving the visual scene. The _update_ properties are evaluated for all existing (non-exiting) mark instances. In addition, an optional _hover_ set determines visual properties when the mouse cursor hovers over a mark instance. Upon mouse out, the _update_ set is applied.
 
-There is also a special group (`group`) mark type that can contain other marks, as well as local scale, axis and legend definitions. Groups can be used to create visualizations consisting of grouped or repeated elements; examples include stacked graphs (each stack is a separate group containing a series of data values) and small multiples displays (each plot is contained in its own group).
+There is also a special group mark type (`group`) that can contain other marks, as well as local scale, axis and legend definitions. Groups can be used to create visualizations consisting of grouped or repeated elements; examples include stacked graphs (each stack is a separate group containing a series of data values) and small multiples displays (each plot is contained in its own group). See the [[Group Marks]] page for more.
 
 A mark definition typically looks something like this:
 ```json
@@ -40,8 +40,9 @@ The rest of this page describes the available mark properties in greater detail.
 A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include the application of a scale transform to either.
 
 * __value__ - [*] A constant value. If _field_ is specified, this value is ignored.
-* __field__ - [String] A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"data.price"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.
-* __scale__ - [String] The name of a scale transform to apply.
+* __field__ - [String | Object] A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"data.price"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`. If the _field_ property is an object, then the field value will be determined _indirectly_. The object must have a "group" property, this references the parent group's data rather than the current marks' data. For example `{"group": "data.f"}` will use the value of the `data.f` field on the group's data as the field name to lookup on the current mark's data.
+* __group__ - [String | Boolean] Similar to _field_, but references a property of the enclosing group's data, not the current mark. If `"width"` or `"height"` are specified, the width or height of the enclosing group mark is returned. Otherwise, the given named property will be retrieved from the the group mark's backing data element. _Advanced Use:_ If both the _group_ and _field_ parameters are specified (or _group_ is set to true), then a double lookup will occur: first the _field_ value will be retrieved, it will then be used as a property name to look up on the data object specified by the _group_ parameter.
+* __scale__ - [String | Object] The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name. For example `{"field": "data.s"}` will use the value of `data.s` on the current mark's data as the scale name, whereas `{"group": "data.t"}` will use the value of `data.t` on the current group's data as the scale name.
 * __mult__ - [Number] A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.
 * __offset__ - [Number] A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.
 * __band__ - [Boolean] If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
@@ -55,6 +56,23 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 * `{"scale": "y", "field": "data.price"}` - The result of running `data.price` for the current datum through the scale named `y`.
 * `{"scale": "x", "band": true}` - The range band width of the ordinal scale `x`. Note that the scale must be ordinal!
 * `{"scale": "x", "band": true, "offset": -1}` - The range band width of the ordinal scale `x`, reduced (negative offset) by one pixel.
+
+### Color References
+
+Typically color values are specified as a single value indicating an RGB color. However, sometimes a designer may wish to target specific color fields or use a different color space. In this case a special Value Reference format can be used. In the following example, we can set the red and blue channels of an RGB color as constants, and determine the green channel from a scale transform.
+```
+"fill": {
+ "r": {"value": 255},
+ "g": {"scale": "green", "field": "data.g"},
+ "b": {"value": 0}
+}
+```
+
+Vega supports the following color spaces:
+* [RGB](http://en.wikipedia.org/wiki/RGB_color_space), with properties `"r"`, `"g"`, and `"b"`.
+* [HSL](http://en.wikipedia.org/wiki/HSL_and_HSV) (hue, saturation, lightness), with properties `"h"`, `"s"`, and `"l"`.
+* [CIE LAB](http://en.wikipedia.org/wiki/Lab_color_space), with properties `"l"`, `"a"`, and `"b"`. A perceptual color space with distances based on human color judgments. The "L" dimension represents luminance, the "A" dimension represents green-red opposition and the "B" dimension represents blue-yellow opposition.
+* HCL (hue, chroma, lightness) with properties `"h"`, `"c"`, and `"l"`. This is a version of LAB which uses polar coordinates for the AB plane.
 
 ## Shared Visual Properties
 
@@ -126,3 +144,7 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 * __fontSize__ [ValueRef -> Number] - The font size, in pixels.
 * __fontWeight__ [ValueRef -> String] - The font weight (e.g., `bold`).
 * __fontStyle__ [ValueRef -> String] - The font style (e.g., `italic`).
+
+## group
+
+Group marks have the same visual properties as __rect__ marks. They can also contain children marks, as well as scales, axes and legends. See the [[Group Marks]] page for more details.
