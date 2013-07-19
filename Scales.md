@@ -38,7 +38,7 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 Scale domains may be defined directly as an array of values, or can be inferred from input data. In the latter case, the scale domain can be defined in Vega as an object we call a "DataRef" (for _data reference_). In most cases, a DataRef is simply an object with up to two properties:
 
 * __data__ - [String] The name of the data set containing domain values.
-* __field__ - [Field | Array&lt;Field&gt;] A reference to the desired data field(s) (e.g., `"data.price"`). An array of fields will include values for all referenced fields.
+* __field__ - [Field | Array&lt;Field&gt; | Object | Array&lt;Object&gt;] A reference to the desired data field(s) (e.g., `"data.price"`). An array of fields will include values for all referenced fields. Typically string values are used to indicate the field to lookup. However, one can specify an indirect lookup of the field name using an object parameter of the form `{"group": "data.f"}`. In this case, the value of the field `data.f` is first retrieved from the enclosing group's data, and then used as the field name for the current data set. In other words, you can determine the field name dynamically from your data.
 
 _Advanced Use_: For scales that are defined within a __group__ mark, one can omit the _data_ property to tell Vega to instead use the data values that are bound to the __group__ mark instance.
 
