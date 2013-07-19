@@ -18,6 +18,8 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 [[Vega and D3]] - On the relationship between Vega and D3.js.
 
+[[Contribute]] - Some project ideas for anyone interested in improving Vega.
+
 ## Related Links
 
 * [Vega Discussion Group / Mailing List](https://groups.google.com/forum/?fromgroups#!forum/vega-js)
