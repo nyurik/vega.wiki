@@ -194,7 +194,7 @@ _Example_
 ```json
 {"type": "fold", "fields": ["data.gold", "data.silver"]}
 ```
-This example folds the `gold` and `silver` properties. Given the following input data:
+This example folds the `data.gold` and `data.silver` properties. Given the following input data:
 ```json
 [
   {"data": {"country": "USA", "gold":10, "silver":20}}, 
@@ -204,10 +204,10 @@ This example folds the `gold` and `silver` properties. Given the following input
 this example will produce the following output:
 ```json
 [
-  {"index": 0, "key":"gold", "value":10, "data": {"country": "USA", ...}},
-  {"index": 1, "key":"silver", "value":20, "data": {"country": "USA", ...}},
-  {"index": 2, "key":"gold", "value":7, "data": {"country": "Canada", ..}},
-  {"index": 3, "key":"silver", "value":26, "data": {"country": "Canada", ..}}
+  {"index": 0, "key":"data.gold", "value":10, "data": {"country": "USA", ...}},
+  {"index": 1, "key":"data.silver", "value":20, "data": {"country": "USA", ...}},
+  {"index": 2, "key":"data.gold", "value":7, "data": {"country": "Canada", ...}},
+  {"index": 3, "key":"data.silver", "value":26, "data": {"country": "Canada", ...}}
 ]
 ```
 
