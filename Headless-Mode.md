@@ -22,17 +22,17 @@ In the top-level Vega directory, you can run the following from the command line
 
 Render the bar chart example to a PNG file:
 ```
-bin/vg2png examples/vega/bar.json bar.png
+bin/vg2png examples/spec/bar.json bar.png
 ```
 
 Render the bar chart example to an SVG file, including XML headers:
 ```
-bin/vg2svg -h examples/vega/bar.json bar.svg
+bin/vg2svg -h examples/spec/bar.json bar.svg
 ```
 
 Render the choropleth example to a PNG file. A base directory is specified for loading data files:
 ```
-bin/vg2png -b examples/ examples/vega/bar.json bar.svg
+bin/vg2png -b examples/ examples/spec/bar.json bar.svg
 ```
 
 Render the arc example to SVG and pipe through svg2pdf (requires svg2pdf):
