@@ -458,7 +458,7 @@ _Properties_
 * __lon__ [Field] - The input longitude values.
 * __lat__ [Field] - The input latitude values.
 * __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
-* __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
+* __translate__ [Array<Number>] - The translation of the projection. The value should be a two-element array of numbers.
 * __scale__ [Number] - The scale of the projection.
 * __rotate__ [Number] - The rotation of the projection.
 * __precision__ [Number] - The desired precision of the projection.
