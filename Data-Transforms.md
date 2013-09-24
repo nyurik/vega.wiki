@@ -580,7 +580,7 @@ Computes angular widths for equal-width pie slices.
 Computes layout values for stacked graphs, as in stacked bar charts or stream graphs.
 
 _Properties_
-* __point__ [Field] - The data field determining the "points" at which to stack. When values are stacked vertically, this corresponds to the x-coorindates.
+* __point__ [Field] - The data field determining the "points" at which to stack. When values are stacked vertically, this corresponds to the x-coordinates.
 * __height__ [Field] - The data field determining the thickness or "height" of a stacks.
 * __offset__ [String] - The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].
 * __order__ [String] - The sort order for stack layers. One of `default` (default), `reverse`, or `inside-out`.
