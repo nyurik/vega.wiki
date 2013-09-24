@@ -394,7 +394,7 @@ _Properties_
 * __with__ - [String] The name of the secondary data set to "zip" with the current, primary data set.
 * __as__ - [String] The name of the field in which to store the secondary data set values.
 * __key__ - [Field] The field in the primary data set to match against the secondary data set.
-* __withKey__ [Field] the field in the secondary data set to match against the primary data set.
+* __withKey__ [Field] The field in the secondary data set to match against the primary data set.
 * __default__ - [*] A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.
 
 _Output_
