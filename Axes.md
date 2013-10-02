@@ -27,7 +27,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 
 ## Custom Axis Styles
 
-Custom mark properties can be set for all axis elements through the axis __properties__ setting. The addressable elements are `ticks` (both major and minor), `majorTicks`, `minorTicks`, `grid` (for gridlines), `labels` and `axis` (for the axis line, including end ticks). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
+Custom mark properties can be set for all axis elements through the axis __properties__ setting. The addressable elements are `ticks` (both major and minor), `majorTicks`, `minorTicks`, `grid` (for gridlines), `labels`, `title` and `axis` (for the axis line, including end ticks). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
 
 The following example shows how to set custom colors, thickness, text angle, and fonts.
 ```
@@ -35,6 +35,7 @@ The following example shows how to set custom colors, thickness, text angle, and
    {
      "type": "x",
      "scale": "x",
+     "title": "X-Axis",
      "properties": {
        "ticks": {
          "stroke": {"value": "steelblue"}
@@ -49,6 +50,9 @@ The following example shows how to set custom colors, thickness, text angle, and
          "align": {"value": "left"},
          "baseline": {"value": "middle"},
          "dx": {"value": 3}
+       },
+       "title": {
+         "fontSize": {"value": 16}
        },
        "axis": {
          "stroke": {"value": "#333"},
