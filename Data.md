@@ -66,14 +66,14 @@ Loads a JavaScript Object Notation (JSON) file. Assumes row-oriented data, where
 -----
 ### ▸ csv
 
-Load a comma-separated values (CSV) file. The `format` parameter should have a `type` property of `"csv"`, and can also accept the following:
+Load a comma-separated values (CSV) file. The properties of the loaded JSON object are taken from the values of the first row of the file. The `format` parameter should have a `type` property of `"csv"`, and can also accept the following:
 
 * __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the CSV file. By default, all attributes are treated as string-typed data. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"`, `"boolean"` or `"date"`). For example, `"parse": {"y":"number"}` ensures that the `y` value in each row of the input data is parsed as a numerical value.
 
 -----
 ### ▸ tsv
 
-Load a tab-separated values (TSV) file. The `format` parameter should have a `type` property of `"tsv"`, and can also accept the following:
+Load a tab-separated values (TSV) file. The properties of the loaded JSON object are taken from the values of the first row of the file. The `format` parameter should have a `type` property of `"tsv"`, and can also accept the following:
 
 * __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of attributes in the TSV file. By default, all attributes are treated as string-typed data. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"`, `"boolean"` or `"date"`). For example, `"parse": {"y":"number"}` ensures that the `y` value in each row of the input data is parsed as a numerical value.
 
