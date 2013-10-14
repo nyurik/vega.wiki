@@ -20,7 +20,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __tickSizeMajor__ - [Number] The size, in pixels, of major ticks.
 * __tickSizeMinor__ - [Number] The size, in pixels, of minor ticks.
 * __tickSizeEnd__ - [Number] The size, in pixels, of end ticks.
-* __offset__ - [Number] The offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle.
+* __offset__ - [Number | Object] If a number, then the value is the offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle. The offset can also be specified as an object with `scale` and `value` properties in which `scale` refers to the name of a scale and `value` is a value in the domain of the scale. The resulting value will be a number in the range of the scale.
 * __layer__ - [String] A string indicating if the axis (and any gridlines) should be placed above or below the data marks. One of `"front"` (default) or `"back"`.
 * __grid__ - [Boolean] A flag indicate if gridlines should be created in addition to ticks.
 * __properties__ - [Object] Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).
