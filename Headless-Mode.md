@@ -37,7 +37,7 @@ bin/vg2png -b examples/ examples/spec/bar.json bar.svg
 
 Render the arc example to SVG and pipe through svg2pdf (requires svg2pdf):
 ```
-bin/vg2svg examples/vega/arc.json | svg2pdf > arc.pdf
+bin/vg2svg examples/spec/arc.json | svg2pdf > arc.pdf
 ```
 
 ## Using Vega in node.js Projects
