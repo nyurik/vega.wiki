@@ -1,4 +1,6 @@
-A number of great tools for web-based visualization already exist. Principal among them is [D3 (Data-Driven Documents)](http://d3js.org), by Mike Bostock and collaborators at the [Stanford Visualization Group](http://vis.stanford.edu). So why create Vega?
+A number of great tools for web-based visualization already exist. Principal among them is [D3 (Data-Driven Documents)](http://d3js.org), by Mike Bostock and collaborators at the [Stanford Visualization Group](http://vis.stanford.edu). Note: This group has moved to [University of Washington](http://idl.cs.washington.edu/). 
+
+So why create Vega?
 
 To get right to the point: Vega is __NOT__ intended as a "replacement" for D3. D3 is intentionally a low-level system. During the early design of D3, we even referred to it as a "visualization kernel" rather than a "toolkit" or "framework". In addition to custom design, D3 is intended as a supporting layer for higher-level visualization tools. Vega is one such tool, and leverages D3 heavily within its implementation.
 
