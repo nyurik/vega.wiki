@@ -264,7 +264,7 @@ Copy the last three elements of the input data.
 ```json
 {"type": "slice", "by": [2,10]}
 ```
-Copy elements two through through of the input data.
+Copy elements two through ten of the input data.
 
 ```json
 {"type": "slice", "by": "min", "field": "data.score"}
