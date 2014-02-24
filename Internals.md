@@ -10,7 +10,7 @@ To get started, it's helpful to be familiar with the overall conventions for how
 
 * IIFE (immediately invoked function evaluation) is used extensively to control function/object visibility. Internal functions look like `function xxx(...) {...}`. External functions are either defined directly, or are the first function in file, and are the object returned by IIFE. Exported methods look like `prototype.xxx = function(...) {...}`.
 
-* `setTimeout(callback, 1)` is a common pattern to ensure asynchronous callback is run on next tick. (Note than node.js has a special function for this: `process.nextTick(callback)`.)
+* `setTimeout(callback, 1)` is a common pattern to ensure asynchronous callback is run on next tick. (Note that node.js has a special function for this: `process.nextTick(callback)`.)
 
 Next, recall that vega plots are usually initiated by code like:
 
