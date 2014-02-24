@@ -37,7 +37,8 @@ or added to marks's `from` property:
     }
   ],
   ...
-`
+```
+(From [the Scatterplot Matrix Example](http://trifacta.github.io/vega/editor/index.html?spec=scatter_matrix))
 
 Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"index"`) or access paths (e.g., `"data.price"`). Data fields can also access array indices: for example `"data.list.0"` is equivalent to `data.list[0]` in normal JavaScript.
 
