@@ -25,6 +25,7 @@ For example, transformations can be added to Vega's data spec:
 
 or added to marks's `from` property:
 ```
+{
   ...
   "marks": [
     {
@@ -37,6 +38,7 @@ or added to marks's `from` property:
     }
   ],
   ...
+}
 ```
 (From [the Scatterplot Matrix Example](http://trifacta.github.io/vega/editor/index.html?spec=scatter_matrix))
 
