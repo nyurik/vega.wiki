@@ -4,7 +4,7 @@ A data transform performs operations on a data set prior to visualization. Commo
 
 In Vega, transformation is described as a [data property](https://github.com/trifacta/vega/wiki/Data#data-properties) or a property of marks's [`from` property](https://github.com/trifacta/vega/wiki/Marks#wiki-top-level-mark-properties). All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.  
 
-For example, transformations can be added to the Vega's data spec:
+For example, transformations can be added to Vega's data spec:
 
 ```
 {
