@@ -7,8 +7,6 @@ In Vega, transformation is described as a [data property](https://github.com/tri
 For example, transformations can be added to Vega's data spec:
 
 ```
-{
-  ...
   "data":[
     {
       "name": "stats",
@@ -17,16 +15,13 @@ For example, transformations can be added to Vega's data spec:
         {"type": "facet", "keys": ["data.x"]},
         {"type": "stats", "value": "data.y"}
       ]
-    }
+    },
+    ...
   ]
-  ...
-}
 ```
 
 or added to marks's `from` property:
 ```
-{
-  ...
   "marks": [
     {
       "type": "group",
@@ -37,8 +32,6 @@ or added to marks's `from` property:
       ...
     }
   ],
-  ...
-}
 ```
 (From [the Scatterplot Matrix Example](http://trifacta.github.io/vega/editor/index.html?spec=scatter_matrix))
 
