@@ -41,6 +41,21 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
+- [array](#-array)
+- [copy](#-copy)
+- [cross](#-cross)
+- [facet](#-facet)
+- [filter](#-filter)
+- [flatten](#-flatten)
+- [fold](#-fold)
+- [formula](#-formula)
+- [slice](#-slice)
+- [sort](#-sort)
+- [stats](#-stats)
+- [truncate](#-truncate)
+- [unique](#-unique)
+- [window](#-window)
+- [zip](#-zip)
 -----
 ### ▸ array
 
