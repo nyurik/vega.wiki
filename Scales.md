@@ -6,7 +6,7 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 
 * __name__ - [String] A unique name for the scale.
 * __type__ - [String] The type of scale. If unspecified, the default value is `linear`. For ordinal scales, the value should be `ordinal`. For dates and times the value should be `time` or `utc` (for UTC time). The supported quantitative scale types  are `linear`, `log`, `pow`, `sqrt`, `quantile`, `quantize`, and `threshold`.
-* __domain__ - [Array | DataRef] The domain of the scale, representing the set of data values. For quantitative data, this can take the form of a two-element array with minimum and maximum values. For ordinal/categorical data, this may be an array of valid input values. The domain may also be specified by a reference to a data source.
+* __domain__ - [Array | [DataRef](https://github.com/trifacta/vega/wiki/Scales#scale-domains)] The domain of the scale, representing the set of data values. For quantitative data, this can take the form of a two-element array with minimum and maximum values. For ordinal/categorical data, this may be an array of valid input values. The domain may also be specified by a reference to a data source.
 * __domainMin__ - [Number | DataRef] For quantitative scales only, sets the minimum value in the scale domain. domainMin can be used to override, or (with domainMax) used in lieu of, the domain property.
 * __domainMax__ - [Number | DataRef] For quantitative scales only, sets the maximum value in the scale domain. domainMax can be used to override, or (with domainMin) used in lieu of, the domain property.
 * __range__ - [Array | String] The range of the scale, representing the set of visual values. For numeric values, the range can take the form of a two-element array with minimum and maximum values. For ordinal or quantized data, the range may by an array of desired output values, which are mapped to elements in the specified domain. See the section on range literals below for more options.
@@ -15,12 +15,6 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 * __reverse__ - [Boolean] If true, flips the scale range.
 * __round__ - [Boolean] If true, rounds numeric output values to integers. This can be helpful for snapping to the pixel grid.
 
-### Data References
-
-A data reference (or DataRef) specifies value for a given scale property.  It contains two properties:
-
-- **data** - [String] - the name of the data set to use
-- **field** - [String] - A field (property) from which to pull a data value. Dot notation (`"data.price"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`. 
 
 ## Ordinal Scale Properties
 
