@@ -15,7 +15,7 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 * __reverse__ - [Boolean] If true, flips the scale range.
 * __round__ - [Boolean] If true, rounds numeric output values to integers. This can be helpful for snapping to the pixel grid.
 
-### Data Reference
+### Data References
 
 A data reference (or DataRef) specifies value for a given scale property.  It contains two properties:
 
