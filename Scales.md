@@ -15,6 +15,13 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 * __reverse__ - [Boolean] If true, flips the scale range.
 * __round__ - [Boolean] If true, rounds numeric output values to integers. This can be helpful for snapping to the pixel grid.
 
+### Data Reference
+
+A data reference (or DataRef) specifies value for a given scale property.  It contains two properties:
+
+- **data** - [String] - the name of the data set to use
+- **field** - [String] - A field (property) from which to pull a data value. Dot notation (`"data.price"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`. 
+
 ## Ordinal Scale Properties
 
 * __points__ - [Boolean] If true, distributes the ordinal values over a quantitative range at uniformly spaced points. The spacing of the points can be adjusted using the _padding_ property. If false, the ordinal scale will construct evenly-spaced bands, rather than points.
