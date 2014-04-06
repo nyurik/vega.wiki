@@ -41,6 +41,7 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
+**Data Manipulation Transforms**:
 [array](#-array), [copy](#-copy), [cross](#-cross), [facet](#-facet), [filter](#-filter), [flatten](#-flatten), [fold](#-fold), [formula](#-formula), [slice](#-slice), [sort](#-sort), [stats](#-stats), [truncate](#-truncate), [unique](#-unique), [window](#-window), [zip](#-zip)
 
 -----
@@ -450,6 +451,9 @@ This example matches records in the input data with records in the data set name
 ## Visual Encoding Transforms
 
 Visual encoding transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
+
+**Visual Encoding Transforms**:
+[force](#-force), [geo](#-geo), [geopath](#-geopath), [link](#-link), [pie](#-pie), [stack](#-stack), [treemap](#-treemap), [wordcloud](#-wordcloud)
 
 -----
 ### ▸ force
