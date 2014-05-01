@@ -4,14 +4,14 @@ The Vega runtime takes a Vega spec as input, parses it, and generates an interac
 
 ## Basic Use
 
-First, you'll need to create an HTML document to house your Vega visualization. Here's a basic scaffolding:
-
+First, you'll need to create an HTML document to house your Vega visualization. Here's a scaffolding:
 ```html
 <html>
   <head>
     <title>Vega Scaffold</title>
     <script src="http://trifacta.github.io/vega/lib/d3.v3.min.js"></script>
     <script src="http://trifacta.github.io/vega/lib/d3.geo.projection.min.js"></script>
+    <script src="http://trifacta.github.io/vega/lib/topojson.js"></script>
     <script src="http://trifacta.github.io/vega/vega.js"></script>
   </head>
   <body>
@@ -27,7 +27,9 @@ parse("uri/to/your/vega/spec.json");
 </html>
 ```
 
-The HTML headers import the necessary libraries: D3 and Vega. The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
+The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.geo.projection.min.js` and `topojson.js` imports are _optional_, and only needed if you wish to use [extended geographic projections](https://github.com/d3/d3-geo-projection/) or [TopoJSON](https://github.com/mbostock/topojson/wiki)-formatted data.
+
+The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
