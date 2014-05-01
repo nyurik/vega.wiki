@@ -1,4 +1,4 @@
-A number of great tools for web-based visualization already exist. Principal among them is [D3 (Data-Driven Documents)](http://d3js.org), by Mike Bostock and collaborators at the [Stanford Visualization Group](http://vis.stanford.edu). Note: This group has moved to the [University of Washington](http://idl.cs.washington.edu/). 
+A number of great tools for web-based visualization already exist. Principal among them is [D3 (Data-Driven Documents)](http://d3js.org), by Mike Bostock and collaborators at the [Stanford Visualization Group](http://vis.stanford.edu) (now the [University of Washington Interactive Data Lab](http://idl.cs.washington.edu/)).
 
 So why create Vega?
 
