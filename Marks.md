@@ -113,8 +113,8 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 
 * __innerRadius__ [ValueRef -> Number] - The inner radius of the arc, in pixels.
 * __outerRadius__ [ValueRef -> Number] - The outer radius of the arc, in pixels.
-* __startAngle__ [ValueRef -> Number] - The start angle of the arc, in radians.
-* __endAngle__ [ValueRef -> Number] - The end angle of the arc, in radians.
+* __startAngle__ [ValueRef -> Number] - The start angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.
+* __endAngle__ [ValueRef -> Number] - The end angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.
 
 ## area
 
