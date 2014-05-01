@@ -139,6 +139,8 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 * __baseline__ [ValueRef -> String] - The vertical alignment of the text. One of `top`, `middle`, `bottom`.
 * __dx__ [ValueRef -> Number] - The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.
 * __dy__ [ValueRef -> Number] - The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.
+* __radius__ [ValueRef -> Number] - Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.
+* __theta__ [ValueRef -> Number] - Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".
 * __angle__ [ValueRef -> Number] - The rotation angle of the text, in degrees.
 * __font__ [ValueRef -> String] - The typeface to set the text in (e.g., `Helvetica Neue`).
 * __fontSize__ [ValueRef -> Number] - The font size, in pixels.
