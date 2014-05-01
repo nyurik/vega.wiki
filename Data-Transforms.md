@@ -595,7 +595,7 @@ _Properties_
 _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
-* __startAngle__, __endAngle__
+* __startAngle__, __endAngle__, __midAngle__
 
 _Examples_
 
