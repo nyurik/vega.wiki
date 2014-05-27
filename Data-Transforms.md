@@ -435,15 +435,16 @@ _Output_
 
 The __zip__ transform extends the primary data set with values from a matching member of the secondary ("`with`") data set, and stores the value from the secondary data in the field specified by the _as_ parameter.
 
-_Example_
+_Example_  (from [Choropleth Example](http://trifacta.github.io/vega/editor/index.html?spec=choropleth))
 
 ```json
 {
   "type": "zip",
   "key": "data.id",
-  "with": "unemployment",
-  "withKey": "data.key",
-  "as": "value"
+  "with": "unemp",
+  "withKey": "data.id",
+  "as": “value"
+  “default”: null
 }
 ```
 This example matches records in the input data with records in the data set named "unemployment", where the values of `data.id` (primary data) and `data.key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
