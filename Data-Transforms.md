@@ -422,7 +422,7 @@ Returns triples (three consecutive elements) in the data set, such that the last
 -----
 ### ▸ zip
 
-Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values when matching by index.
+Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
 _Properties_
 * __with__ - [String] The name of the secondary data set to "zip" with the current, primary data set.
