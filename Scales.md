@@ -65,16 +65,16 @@ The following string values can be used to automatically set a scale range.
 * `height` - Set the scale range to `[0, height]`, where the height value is defined by the enclosing group or data rectangle.
 * `shapes` - Set the scale range to the symbol type names: `["circle", "cross", "diamond", "square", "triangle-down", "triangle-up"]`
 * `category10` - Set the scale range to a 10-color categorical palette:
-<b><font color="#1f77b4">#1f77b4</font>
-<font color="#ff7f0e">#ff7f0e</font>
-<font color="#2ca02c">#2ca02c</font>
-<font color="#d62728">#d62728</font>
-<font color="#9467bd">#9467bd</font>
-<font color="#8c564b">#8c564b</font>
-<font color="#e377c2">#e377c2</font>
-<font color="#7f7f7f">#7f7f7f</font>
-<font color="#bcbd22">#bcbd22</font>
-<font color="#17becf">#17becf</font></b>
+<b><span style='color:#1f77b4'>#1f77b4</span>
+<span style='color:#ff7f0e'>#ff7f0e</span>
+<span style='color:#2ca02c'>#2ca02c</span>
+<span style='color:#d62728'>#d62728</span>
+<span style='color:#9467bd'>#9467bd</span>
+<span style='color:#8c564b'>#8c564b</span>
+<span style='color:#e377c2'>#e377c2</span>
+<span style='color:#7f7f7f'>#7f7f7f</span>
+<span style='color:#bcbd22'>#bcbd22</span>
+<span style='color:#17becf'>#17becf</span></b>
 * `category20` - Set the scale range to a 20-color categorical palette: <b><font color="#1f77b4">#1f77b4</font>
 <font color="#aec7e8">#aec7e8</font>
 <font color="#ff7f0e">#ff7f0e</font>
