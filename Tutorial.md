@@ -128,7 +128,7 @@ Axes visualize scales using ticks and labels that can help viewers interpret a c
   ],
 ```
 
-Vega supports standard `x` and `y` scale types for horizontal and vertical axes, respectively. At minimum, an axis definition must specify the axis type and the scale to visualize. Based on their type, axes are automatically positioned on the edges of a visualization (or enclosing `group` mark, in more advanced situations). To ensure axes are visible, you may need to appropriately set the `padding` values for the visualization.
+Vega supports standard `x` and `y` axis types for horizontal and vertical axes, respectively. At minimum, an axis definition must specify the axis type and the scale to visualize. Based on their type, axes are automatically positioned on the edges of a visualization (or enclosing `group` mark, in more advanced situations). To ensure axes are visible, you may need to appropriately set the `padding` values for the visualization.
 
 Now let's look at how we might further customize the axes:
 
