@@ -443,8 +443,8 @@ _Example_  (from [Choropleth Example](http://trifacta.github.io/vega/editor/inde
   "key": "data.id",
   "with": "unemp",
   "withKey": "data.id",
-  "as": “value"
-  “default”: null
+  "as": "value",
+  "default": null
 }
 ```
 This example matches records in the input data with records in the data set named "unemployment", where the values of `data.id` (primary data) and `data.key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
