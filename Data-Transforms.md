@@ -6,7 +6,7 @@ In Vega, transformation is described as a [data property](https://github.com/tri
 
 For example, transformations can be added to Vega's data spec:
 
-```
+```json
   "data":[
     {
       "name": "stats",
@@ -21,7 +21,7 @@ For example, transformations can be added to Vega's data spec:
 ```
 
 or added to marks's `from` property:
-```
+```json
   "marks": [
     {
       "type": "group",
@@ -134,7 +134,7 @@ _Example_
 ```
 Facets the data according to the values of the `data.category` attribute. Given the following input data:
 
-```
+```json
 [
   {"category":"A", "value":0},
   {"category":"B", "value":1},
@@ -144,7 +144,7 @@ Facets the data according to the values of the `data.category` attribute. Given 
 ```
 
 The facet transform produces a hierarchical collection of data arrays:
-```
+```json
 {
   "values": [
     {
