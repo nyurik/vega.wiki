@@ -32,7 +32,7 @@ Custom mark properties can be set for all axis elements through the axis __prope
 Note that enclosing ticks at the start and end of the axis are drawn as part of the axis baseline. Custom styling properties for `axis` will thus affect both the axis line and the end ticks, if shown.
 
 The following example shows how to set custom colors, thickness, text angle, and fonts.
-```
+```json
 "axes": [
    {
      "type": "x",
