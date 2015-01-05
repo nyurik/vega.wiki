@@ -21,7 +21,7 @@ Legends take one or more scales as their primary input. At least one of the __si
 Custom mark properties can be set for all legend elements through the legend __properties__ setting. The addressable elements are the `title`, `labels`, `symbols` (for discrete legend items), `gradient` (for a continuous color gradient) and `legend` (for the overall legend group). Each element can be styled using standard Vega _Value References_, as described in the [[Marks]] documentation.
 
 The following example shows how to set custom fonts and a border on a legend for a fill color encoding.
-```
+```json
 "legends": [
    {
      "fill": "color",
