@@ -56,7 +56,7 @@ Here is the Vega specification that defines this bar chart. First take a look ov
 
 The first set of properties determine the size of the visualization. The total size is the sum of the `width`, `height`, and individual `padding` values. The `padding` property provides internal margins for the visualization view. If the `padding` property is omitted, Vega will automatically compute the padding necessary to include all marks and labels.
 
-```
+```json
   "width": 400,
   "height": 200,
   "padding": {"top": 10, "left": 30, "bottom": 20, "right": 10},
@@ -68,7 +68,7 @@ Though not shown here, one can use the `viewport` property to determine the visi
 
 The `data` property is an array of data definitions. Each entry in the data array must be an object with a unique `name` for the data set. As shown here, data can be directly defined inline using the `values` property. In this example, we have an array of data objects with `x` (a string label) and `y` (a number) fields.
 
-```
+```json
   "data": [
     {
       "name": "table",
@@ -98,7 +98,7 @@ For more details see the [[Data]] and [[Data Transforms]] documentation.
 
 Scale functions map data values to visual values, such as pixel positions or colors:
 
-```
+```json
   "scales": [
     {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"data.x"}},
     {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"data.y"}}
@@ -121,7 +121,7 @@ For more details, see the [[Scales]] documentation.
 
 Axes visualize scales using ticks and labels that can help viewers interpret a chart.
 
-```
+```json
   "axes": [
     {"type":"x", "scale":"x"},
     {"type":"y", "scale":"y"}
@@ -132,7 +132,7 @@ Vega supports standard `x` and `y` axis types for horizontal and vertical axes, 
 
 Now let's look at how we might further customize the axes:
 
-```
+```json
   "axes": [
     {"type":"x", "scale":"x"},
     {"type":"y", "scale":"y", "ticks":5, "orient":"right", "offset":6}
@@ -151,7 +151,7 @@ Marks are the primary elements of a visualization: they are graphical primitives
 
 Every mark must have a `type` property, which determines which kind of mark (rectangle, line, area, etc) to use. Next, we must specify the data to be visualized using the `from` property. In many cases, one simply needs to reference a named data set defined in the earlier top-level `data` property. In addition, `from` specifications can include a `transform` definition to further manipulate the data (see the [[Data]] documentation for more details about that).
 
-```
+```json
   "marks": [
     {
       "type": "rect",
@@ -173,7 +173,7 @@ Every mark must have a `type` property, which determines which kind of mark (rec
 Visual mark properties, such as position and color, are specified using named _property sets_ defined within the `properties` property. The standard property sets are the `enter` set (for properties that should be set when the mark is first created), the `exit` set (for property settings when a mark is about to be removed), the `update` set (to update settings upon changes), and the `hover` set (to set properties upon mouse hover). In the example above, the `enter` set is first evaluated, followed by the `update` set, to create the bar chart. Upon mouse over, the `hover` set is evaluated to color the hovered bar in red. When the mouse leaves a bar, the `update` set is evaluated again to return the bar to its original color. Note that if we omit the `update` set, a mouse hover would cause the bar to turn permanently red!
 
 Now let's take a closer look at the specific mark definitions in the `enter` set:
-```
+```json
           "x": {"scale":"x", "field":"data.x"},
           "width": {"scale":"x", "band":true, "offset":-1},
           "y": {"scale":"y", "field":"data.y"},
