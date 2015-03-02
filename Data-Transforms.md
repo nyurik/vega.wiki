@@ -261,12 +261,12 @@ The __formula__ transform returns the input data set, with each element extended
 _Examples_
 
 ```json
-{"type": "formula", "field": "data.logx", "expr": "log(d.data.x)/LN10"}
+{"type": "formula", "field": "logx", "expr": "log(d.data.x)/LN10"}
 ```
 This example computes the base-10 logarithm of `data.x` and stores the result on each datum as the `"logx"` property.
 
 ```json
-{"type": "formula", "field": "data.xy", "expr": "abs(d.data.x * d.data.y)"}
+{"type": "formula", "field": "xy", "expr": "abs(d.data.x * d.data.y)"}
 ```
 This example computes the absolute value of `data.x` times `data.y`, and stores the result on each datum as the `"xy"` property.
 
