@@ -16,7 +16,7 @@ Next, recall that vega plots are usually initiated by code like:
 
 ```js
 function parse(uri) {
-  vg.parse.spec(uri, function(chart) { chart({el:"#vis"}).update(); });
+  vg.parse.spec(uri, function(chart) { view = chart({el:"#vis"}).update(); });
 }
 parse("uri/to/your/vega/spec.json");
 ```
