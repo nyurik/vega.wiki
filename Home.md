@@ -20,6 +20,8 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 [[Internals]] - A tour of how Vega works. Read this if you intend to dig into the source code.
 
+[[Upgrading to 2.0]] - Lists the changes made to the specification language in v2.0
+
 [[Contribute]] - Some project ideas for anyone interested in improving Vega.
 
 ## Related Links
