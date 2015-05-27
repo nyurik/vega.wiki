@@ -1,0 +1,155 @@
+*This document is a work-in-progress until the final Vega 2.0 release*
+
+Vega 2.0 is the first [major release](http://semver.org/) since 1.0 was released in April 2013. Specifications created for previous versions of Vega are largely compatibility with v2. However, changes to the specification language have been introduced in order to clarify confusing functionality and support significant new features, such as streaming data and interaction design. This document guides you through the process of upgrading your Vega 1.x specifications to 2.0.
+
+## Loading Input Data Values
+
+### `data.` prefix no longer required
+
+Vega 2.0 no longer stores original data values under the `data` property. As a result, the `data.` prefix is no longer required, and raw data values can be accessed directly like so:
+
+```json
+"data": [{
+  "name": "table",
+  "values": [{"x":1, "y": "red"}, {"x":2, "y": "green"}],
+  "transform": [{"type": "filter", "test": "d.x > 1"}]
+}],
+
+"marks": [{
+  "from": {"data": "table"},
+  "properties": {
+    "enter": {
+      "fill": {"field": "y"}
+    }
+  }
+}]
+```
+
+Raw data values remain sandboxed from the outside environment. For example, if data values are specified at runtime, any additional properties dervied within Vega (e.g., using data transforms) will not pollute the original data objects. 
+
+### `index` replaced with `_id`
+
+The `index` field has been removed in favour of an `_id` field, to better support streaming data values. IDs are automatically assigned by Vega to uniquely identify data values, but may not run consecutively.
+
+## Data Transforms
+
+### `stats` replaced with `aggregate`
+
+The old `stats` transform has been replaced with the new, more powerful [`aggregate` transform](Data-Transforms#-aggregate):
+
+```js
+"data": [{
+  "name": "barley",
+  "url":  "data/barley.json",
+  "transform": [
+    {
+      "type": "aggregate",
+      "groupby": ["variety"],
+      "summarize": [{
+        "name": "yield",  
+        "ops": ["min", "max", median"], // Aggregate statistics are stored in
+        "as":  ["ymin", "ymax", "ymed"] // stat_field by default, e.g., min_yield
+      }]
+    },
+    {"type": "sort", "by": "-ymed"}
+  ]
+}]
+```
+
+### Syntax Changes
+
+### Facet
+
+* The `keys` property has been renamed to `groupby`.
+* The `sort` property has been removed. 
+* An additional `summarize` property is available, akin to that found with the `aggregate` transform. It calculates summary statistics over the values *within* each facet, and stores the result on the corresponding facet. 
+* Any/all transforms can now follow a `facet` transform, and will operate over data values representing each facet (i.e., one record per facet).
+* A new `transform` property allows you to specify a pipeline of transformations to be applied to the values *within* each facet.
+
+### Stack
+
+* A `facet` transform is no longer *required* before a `stack` transform. But, it may still be necessary to create series (as in the `stacked_area` example).
+* For clarity, the `point` property has been renamed to `groupby`.
+* Similarly, the `height` property is now `value`.
+* The `order` property has been removed.
+
+### Visual Encoding Transforms
+
+The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values. 
+
+* `force`
+  * `x` &rarr; `layout_x`
+  * `y` &rarr; `layout_y`
+* `geo`
+  * `x` &rarr; `layout_x`
+  * `y` &rarr; `layout_y`
+* `geopath`
+  * `path` &rarr; `layout_path`
+* `link`
+  * `path` &rarr; `layout_path`
+* `pie`
+  * `startAngle` &rarr; `layout_start`
+  * `endAngle` &rarr; `layout_end`
+  * `midAngle` &rarr; `layout_mid`
+* `stack`
+  * `y` &rarr; `layout_start`
+  * `y2` &rarr; `layout_end`
+  * New `layout_mid` output value
+* `treemap`
+  * `x` &rarr; `layout_x`
+  * `y` &rarr; `layout_y`
+  * `width` &rarr; `layout_width`
+  * `height` &rarr; `layout_height`
+
+The names of these output values can still be changed using the `output` property on each transform. 
+
+### Removed Transforms
+
+The following transforms have been removed: `array`, `copy`, `flatten`, `slice`, `truncate`, `unique`.
+
+## Value References
+
+The `group` property of a value reference has been removed. Instead, all data and group lookups occur through the `field` property entirely, including indirect lookups. For example:
+
+* `"field": "price"` continues to pull the value of the `price` field from the current mark's data. 
+* It is a shorthand for `"field": {"datum": "price"}`.
+* To use a property of the enclosing group *mark*, use `"field": {"group": "width"}`.
+* To use a property of the enclosing group mark's *data*, use `"field": {"parent": "f"}`.
+* To perform indirect lookups, combine these properties. For example, `"field": {"datum": {"parent": "f"}}` will first retrieve the value of the `f` field on the group mark's data. This is then used as the property name on the current mark's data object.
+* `group` and `parent` properties can be given an optional `level` to access grandparents and higher ancestors. By default, `level = 1` (i.e. parents). 
+
+Scale lookups follow suit:
+
+* `"scale": "x"` uses the scale named `x`.
+* `"scale": {"datum": "s"}` uses the value of the current mark's `s` data field as the scale name.
+* `"scale": {"parent": "t"}` uses the value of the `t` data field on the current group's data as the scale name.
+* `"scale": {"datum": {"parent": "t"}}` first retrieves the `t` data field on the enclosing group's data, and uses that as the property name on the current mark's data object. The value of this property is used as the scale name. 
+
+## Runtime View API
+
+The runtime view API has been modified to support [streaming data values](Runtime#view-component-api). The follow code block demonstrates how to convert a call to Vega 1's `view.data` to Vega 2:
+
+```js
+var values = [
+  {"x": 1,  "y": 28}, {"x": 2,  "y": 55},
+  {"x": 3,  "y": 43}, {"x": 4,  "y": 91},
+  {"x": 5,  "y": 81}, {"x": 6,  "y": 53},
+  {"x": 7,  "y": 19}, {"x": 8,  "y": 87}
+];
+
+// Vega 1
+view.data({ table: values });
+
+// Vega 2
+view.data("table")
+  .remove(function(d) { return true; }) // Remove all current values in "table"
+  .insert(values);                      // Insert new values
+
+// Vega 2 Batch Alternative
+view.data({
+  table: function(data) {
+    data.remove(function(d) { return true; })
+      .insert(values);
+  }
+});
+```
