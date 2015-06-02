@@ -85,7 +85,7 @@ The output values of visual encoding transforms have been changed to more clearl
   * `y` &rarr; `layout_y`
 * `geopath`
   * `path` &rarr; `layout_path`
-* `link`
+* `link` &rarr; `linkpath`
   * `path` &rarr; `layout_path`
 * `pie`
   * `startAngle` &rarr; `layout_start`
