@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Data**
 
-The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object. Raw input data (the original rows) are stored in the `data` property of this container object. Derived values (from statistical or visual encoding transforms) are then stored directly as properties of the container object.
+The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object and assigns it a unique `_id`. 
 
 For example, if a Vega spec loads input JSON data like this:
 ```json
@@ -8,7 +8,7 @@ For example, if a Vega spec loads input JSON data like this:
 ```
 the input data is then loaded into data objects like this:
 ```json
-[{"index":0, "data":{"x":0, "y":3}}, {"index":1, "data":{"x":1, "y":5}}]
+[{"_id":0, "x":0, "y":3}, {"_id":1, "x":1, "y":5}]
 ```
 
 Data sets can be specified directly (either through including the data inline or providing a URL from which to load the data), or bound dynamically at runtime (by providing data at chart instantiation time). Note that loading data from a URL will be subject to the policies of your runtime environment (e.g., cross-domain request rules).
@@ -36,8 +36,11 @@ Finally, one might copy an existing data set and/or apply data transforms. In th
   "name": "stats",
   "source": "table",
   "transform": [
-    {"type": "facet", "keys": ["data.x"]},
-    {"type": "stats", "value": "data.y"}
+    {
+      "type": "facet", 
+      "groupby": ["x"], 
+      "summarize": {"y": ["average", "sum", "min", "max"]}
+    }
   ]
 }
 ```
