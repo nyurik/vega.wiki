@@ -70,12 +70,12 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 
 * A `facet` transform is no longer *required* before a `stack` transform. But, it may still be necessary to create series (as in the `stacked_area` example).
 * For clarity, the `point` property has been renamed to `groupby`.
-* Similarly, the `height` property is now `value`.
+* Similarly, the `height` property is now `field`.
 * The `order` property has been removed.
 
 ### Visual Encoding Transforms
 
-The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values. 
+For consistency, the `value` property of the `geopath`, `pie`, and `treemap` layouts has been renamed to `field`. The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values.
 
 * `force`
   * `x` &rarr; `layout_x`
