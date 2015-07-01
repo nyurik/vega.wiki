@@ -60,7 +60,7 @@ _Properties_
   * _ops_ [Array] - An array of aggregate operations. See below for supported aggregates.
   * _as_ [Array] - An optional array of names to use for the output properties. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.
 
-  The supported **aggregation functions** are:
+  The supported **aggregation operations** are:
   - _values_: Builds up an array of all input objects in the group.
   - _count_: Count the total number of elements in the group.
   - _valid_: Count values that are not `null`, `undefined` or `NaN`.
