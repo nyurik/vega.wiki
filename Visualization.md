@@ -16,3 +16,4 @@ The other major components of a visualization are:
 * __axes__ - [Array&lt;Axis&gt;] Axis definitions (optional). See the [[Axes]] page.
 * __legends__ - [Array&lt;Legend&gt;] Legend definitions (optional). See the [[Legends]] page.
 * __marks__ - [Array&lt;Mark&gt;] Graphical mark definitions. See the [[Marks]] page.
+* __signals__ - [Array&lt;Signal&gt;] Definitions of dynamic variables called "signals". See the [[Signals]] page.
