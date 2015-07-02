@@ -161,7 +161,7 @@ Once defined, signals can be used throughout a specification. They are available
     }
   ]
 }
-
+```
 Dot notation can also be used to access nested signal values. For example,
 
 ```json
