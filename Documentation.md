@@ -26,5 +26,6 @@ Documentation for each major component of a Vega specification can be found on t
 * [[Legends]] - Legends visualize scales for color, shape and size encodings.
 * [[Marks]] - Visualize data using various graphical marks.
   * [[Group Marks]] - A special kind of mark that can contain other marks.
+* [[Signals]] - Dynamic variables to drive interactive behaviours.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
