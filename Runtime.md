@@ -56,6 +56,8 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
 * __data__ - [String | Object] Updates the current data bindings. For more information, see [[Streaming Data]].
 
+* __signal__ - [String, _String_] A getter/setter for signal values. The first argument is a signal name. If no second argument is specified, returns the signal's current value. If a second argument is specified, sets the signal value. The _update_ method must be called to reflect new signal values on the visualization. 
+
 * __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. Clients should rarely if ever invoke this method, as it is invoked by the chart view constructor.
 
 * __render__ - [Array&lt;SceneItems&gt;] Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.
@@ -89,7 +91,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
     `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix to aid targeted removal of the listener later on.
 
-* __off__ - [String, Function] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
+* __off__ - [String, _Function_] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
 
     _Examples_
 
@@ -98,3 +100,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
     `view.off("mouseover.custom")` - Removes all event listeners registered for the "mouseover.custom" event. Listeners registered with no suffix ("mouseover") or a different suffix ("mouseover.mine") will not be removed.
 
     `view.off("mouseout", func)` - Removes the specific event listener function `func` registered on "mouseout" events.
+
+* __onSignal__ - [String, Function] Adds a signal listener. The first argument should be the name of the signal to listen to. The second argument should be a callback function that accepts two arguments: the name of the signal, and its current value. 
+
+* __offSignal__ - [String, _Function_] Removes one or more signal listeners. The first argument should be the name of the signal for which to remove listeners. If only one argument is provided, all listeners registered on the specified signal will be removed. The second (optional) argument should be a specific signal listener callback to remove.
