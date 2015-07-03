@@ -61,7 +61,7 @@ The components of the spec are parsed as follows:
 
 The callback passed to `vg.spec.parse` is invoked with a single argument, a View object constructor. This is a function for instantiating actual visualizations, which are instances of the `vg.View` class. 
 
-The View constructor is created by combining the parsed spec object (now called the plot definition) with [run-time options](https://github.com/trifacta/vega/wiki/Runtime#view-component-api). The constructor function is created by a ViewFactory, which is either supplied as an argument to `vg.parse.spec` or defaults to `vg.ViewFactory` (as defined in `core/View.js` and `headless/View.js`). The resulting constructor is a function that accepts one argument: a hash of run-time options (`opt`).
+The View constructor is created by combining the parsed spec object (now called the plot definition) with [run-time options](https://github.com/vega/vega/wiki/Runtime#view-component-api). The constructor function is created by a ViewFactory, which is either supplied as an argument to `vg.parse.spec` or defaults to `vg.ViewFactory` (as defined in `core/View.js` and `headless/View.js`). The resulting constructor is a function that accepts one argument: a hash of run-time options (`opt`).
 
 The View constructor:
 
