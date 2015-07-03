@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Streaming Data**
 
-Vega 2.0 supports streaming data through a set of operators that can be used within the specification, and API endpoints on the [View component](Runtime#view-component-api). 
+Vega 2.0 supports streaming data through a set of operators that can be used within the specification, and API endpoints on the [View component](#view-component-streaming-api). 
 
 ## Streaming Operators
 
