@@ -88,7 +88,7 @@ Load a JavaScript Object Notation (JSON) file using the [TopoJSON](https://githu
 -----
 ### ▸ treejson
 
-Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) data. This format consists of a top-level JSON object (the root) that includes a named array of child objects. Each child may then have its own children in turn. For an example of this format, see [flare.json](http://trifacta.github.io/vega/data/flare.json). The treejson reader accepts the following properties:
+Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) data. This format consists of a top-level JSON object (the root) that includes a named array of child objects. Each child may then have its own children in turn. For an example of this format, see [flare.json](http://vega.github.io/vega/data/flare.json). The treejson reader accepts the following properties:
 
 * __children__ [String] - The JSON property that contains an array of children nodes for each intermediate node. This parameter defaults to `"children"`.
 * __parse__ [Object] - A collection of parsing instructions that can be used to define the data types of string-valued attributes in the JSON file. Each instruction is a name-value pair, where the name is the name of the attribute, and the value is the desired data type (one of `"number"`, `"boolean"` or `"date"`). For example, `"parse": {"modified_on":"date"}` ensures that the `modified_on` value in each row of the input data is parsed as a Date value.
