@@ -54,7 +54,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
 * __renderer__ - [String] Sets which renderer to use to draw the Vega visualization. The legal values are `"canvas"` for HTML5 2D canvas drawing (the default) and `"svg"` for Scalable Vector Graphics.
 
-* __data__ - [Object] Updates the current data bindings. The input argument must be an object containing named data sets. The input object can be used to bind or update data sets at runtime. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* __data__ - [String | Object] Updates the current data bindings. For more information, see [[Streaming Data]].
 
 * __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. Clients should rarely if ever invoke this method, as it is invoked by the chart view constructor.
 
