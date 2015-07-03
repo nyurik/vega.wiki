@@ -2,7 +2,7 @@
 
 A data transform performs operations on a data set prior to visualization. Common examples include filtering and grouping (e.g., group data points with the same stock ticker for plotting as separate lines). Other examples include layout functions (e.g., stream graphs, treemaps, graph layout) that are run prior to mark encoding.
 
-In Vega, transformation is described as a [data property](https://github.com/trifacta/vega/wiki/Data#data-properties) or a property of marks's [`from` property](https://github.com/trifacta/vega/wiki/Marks#wiki-top-level-mark-properties). All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.  
+In Vega, transformation is described as a [data property](https://github.com/vega/vega/wiki/Data#data-properties) or a property of marks's [`from` property](https://github.com/vega/vega/wiki/Marks#wiki-top-level-mark-properties). All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.  
 
 For example, transformations can be added to Vega's data spec:
 
@@ -33,7 +33,7 @@ or added to marks's `from` property:
     }
   ],
 ```
-(From [the Scatterplot Matrix Example](http://trifacta.github.io/vega/editor/index.html?spec=scatter_matrix))
+(From [the Scatterplot Matrix Example](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix))
 
 Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"index"`) or access paths (e.g., `"data.price"`). Data fields can also access array indices: for example `"data.list.0"` is equivalent to `data.list[0]` in normal JavaScript.
 
