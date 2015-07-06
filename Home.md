@@ -1,4 +1,4 @@
-__Vega__ is a _visualization grammar_, a declarative format for creating, saving and sharing visualization designs. This wiki contains documentation and learning materials for getting up and running with Vega.
+__Vega__ is a _visualization grammar_, a declarative format for creating, saving and sharing interactive visualization designs. This wiki contains documentation and learning materials for getting up and running with Vega.
 
 ## Documentation and Tutorials
 
@@ -11,14 +11,14 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 * [[Legends]] - Legends visualize scales for color, shape and size encodings.
 * [[Marks]] - Visualize data using various graphical marks.
   * [[Group Marks]] - A special kind of mark that can contain other marks.
+* [[Signals]] - Dynamic variables to drive interactive behaviours.
+* [[Predicates]] - Conditions (or "selections") to modify mark properties.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
 
 [[Tutorial]] - A Vega Bar Chart, Deconstructed.
 
 [[Vega and D3]] - On the relationship between Vega and D3.js.
-
-[[Internals]] - A tour of how Vega works. Read this if you intend to dig into the source code.
 
 [[Upgrading to 2.0]] - Lists the changes made to the specification language in v2.0
 
