@@ -35,7 +35,7 @@ A mark definition typically looks something like this:
 
 ## Mark Property Sets
 
-The rest of this page describes the available mark properties in greater detail. All visual mark property definitions are specified as name-value pairs in a property set (such as `update`, `enter`, or `exit`). The name is simply the name of the visual property. The value should be a _ValueRef_, as defined below.
+The rest of this page describes the available mark properties in greater detail. All visual mark property definitions are specified as name-value pairs in a property set (such as `update`, `enter`, or `exit`). The name is simply the name of the visual property. The value should be a _ValueRef_ or _Production Rule_, as defined below.
 
 ## Value References
 
@@ -110,6 +110,31 @@ For example,
   "template": "{{datum.name}} was bought on {{parent.stamp|time:'%A'}}."
 } 
 ```
+
+## Production Rules
+
+Visual properties can also be set by evaluating an `if-then-else` style chain of _production rules_. A single `rule` property is specified as an array of _ValueRef_ objects, each of which must contain an additional `predicate` property. This is used to invoke a [predicate](Predicates) definition and supply any necessary arguments. A single ValueRef without a predicate may be specified as the final element within the rule to serve as the `else` condition. 
+
+The visual property is set to the ValueRef corresponding to the first predicate that evaluates to `true` within the rule. If none do, the property is set to the final, predicate-less, ValueRef if one is specified. For example, the following specification sets a mark's fill colour using a production rule:
+
+```json
+"fill": {
+  "rule": [
+    {
+      "predicate": {
+        "name": "isSelected",
+        "id": {"field": "_id"}
+      },
+
+      "scale": "c", 
+      "field": "species"
+    },
+    {"value": "grey"}
+  ]
+}
+```
+
+Here, the `isSelected` predicate is invoked with an `id` argument (argument values are ValueRefs too!) and, if it evaluates to true, the fill colour is determined by a scale transform. Otherwise, the mark is filled grey. 
 
 ## Shared Visual Properties
 
