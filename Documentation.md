@@ -27,6 +27,6 @@ Documentation for each major component of a Vega specification can be found on t
 * [[Marks]] - Visualize data using various graphical marks.
   * [[Group Marks]] - A special kind of mark that can contain other marks.
 * [[Signals]] - Dynamic variables to drive interactive behaviours.
-* [[Predicates]] - Conditions (or "selections") to modify
+* [[Predicates]] - Conditions (or "selections") to modify mark properties.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
