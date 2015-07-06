@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Predicates**
 
-Predicates define conditions, and are used with [production rules](Marks#rules) to describe the visual properties of marks. They are particularly useful for allowing users to select and manipulate data and marks interactively. 
+Predicates define conditions, and are used with [production rules](Marks#production-rules) to describe the visual properties of marks. They are particularly useful for allowing users to select and manipulate data and marks interactively. 
 
 ## Common Predicate Properties
 
