@@ -105,7 +105,7 @@ The names of these output values can still be changed using the `output` propert
 
 ### Removed Transforms
 
-The following transforms have been removed: `array`, `copy`, `flatten`, `slice`, `truncate`, `unique`.
+The following transforms have been removed: `array`, `copy`, `flatten`, `slice`, `truncate`, `unique`, `window`.
 
 ## Value References
 
