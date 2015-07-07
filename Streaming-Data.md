@@ -65,7 +65,7 @@ Once a dataset has been modified, a __view.update__ call must be executed in ord
 ```js
 view.data('table')
   .insert([{"x": 1}, {"x": 2}])
-  .modify(function(d) { return d.x > 5; }, 'y', function(d) { return d.y + 5; });
+  .update(function(d) { return d.x > 5; }, 'y', function(d) { return d.y + 5; });
 
 view.data({
   table2: function(data) {
