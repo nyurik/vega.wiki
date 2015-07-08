@@ -12,7 +12,7 @@ A Vega __specification__ is simply a [JSON](http://en.wikipedia.org/wiki/JSON) o
 
 To start learning Vega, we recommend first working through the introductory __[Bar Chart Tutorial](Tutorial)__.
 
-Next, you can explore the online examples in the __[Vega Editor](http://vega.github.com/vega-editor/)__ and read the more detailed documentation below.
+Next, you can explore the online examples in the __[Vega Editor](http://vega.github.io/vega-editor/)__ and read the more detailed documentation below.
 
 ## Specification Components
 
