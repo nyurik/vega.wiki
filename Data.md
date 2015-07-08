@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Data**
 
-The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object. Raw input data (the original rows) are stored in the `data` property of this container object. Derived values (from statistical or visual encoding transforms) are then stored directly as properties of the container object.
+The basic data model used by Vega is _tabular_ data, similar to a spreadsheet or database table. Individual data sets are assumed to contain a collection of records (or "rows"), which may contain any number of named data attributes (fields, or "columns"). Upon load, Vega maps each data record into a data object and assigns it a unique `_id`. 
 
 For example, if a Vega spec loads input JSON data like this:
 ```json
@@ -8,7 +8,7 @@ For example, if a Vega spec loads input JSON data like this:
 ```
 the input data is then loaded into data objects like this:
 ```json
-[{"index":0, "data":{"x":0, "y":3}}, {"index":1, "data":{"x":1, "y":5}}]
+[{"_id":0, "x":0, "y":3}, {"_id":1, "x":1, "y":5}]
 ```
 
 Data sets can be specified directly (either through including the data inline or providing a URL from which to load the data), or bound dynamically at runtime (by providing data at chart instantiation time). Note that loading data from a URL will be subject to the policies of your runtime environment (e.g., cross-domain request rules).
@@ -36,20 +36,24 @@ Finally, one might copy an existing data set and/or apply data transforms. In th
   "name": "stats",
   "source": "table",
   "transform": [
-    {"type": "facet", "keys": ["data.x"]},
-    {"type": "stats", "value": "data.y"}
+    {
+      "type": "facet", 
+      "groupby": ["x"], 
+      "summarize": {"y": ["average", "sum", "min", "max"]}
+    }
   ]
 }
 ```
 
 ## Data Properties
 
-* __name__ - [String] A unique name for the data set.
-* __format__ - [Object] An object that specifies the format for the data file, if loaded from a URL. The currently supported formats are `json` (JavaScript Object Notation), `csv` (comma-separated values), `tsv` (tab-separated values), `topojson`, and `treejson`. These options are specified by the `type` property of the _format_ object. For other parameters, see the Formats documentation below.
-* __values__ - [JSON] The actual data set to use. The _values_ property allows data to be inlined directly within the specification itself.
-* __source__ - [String] The name of another data set to use as the source for this data set. The _source_ property is particularly useful in combination with a transform pipeline to derive new data.
-* __url__ - [String] A URL from which to load the data set. Use the _format_ property to ensure the loaded data is correctly parsed. If the _format_ property is not specified, the data is assumed to be in a row-oriented JSON format.
-* __transform__ - [Array&lt;Transform&gt;] An array of transforms to perform on the data. Transform operators will be run on the default data, as provided by late-binding or as specified by the _source_, _values_, or _url_ properties. See the [[Data Transforms]] documentation for more details.
+* __name__ [String] - A unique name for the data set.
+* __format__ [Object] - An object that specifies the format for the data file, if loaded from a URL. The currently supported formats are `json` (JavaScript Object Notation), `csv` (comma-separated values), `tsv` (tab-separated values), `topojson`, and `treejson`. These options are specified by the `type` property of the _format_ object. For other parameters, see the Formats documentation below.
+* __values__ [JSON] - The actual data set to use. The _values_ property allows data to be inlined directly within the specification itself.
+* __source__ [String] - The name of another data set to use as the source for this data set. The _source_ property is particularly useful in combination with a transform pipeline to derive new data.
+* __url__ [String] - A URL from which to load the data set. Use the _format_ property to ensure the loaded data is correctly parsed. If the _format_ property is not specified, the data is assumed to be in a row-oriented JSON format.
+* __transform__ [Array&lt;Transform&gt;] - An array of transforms to perform on the data. Transform operators will be run on the default data, as provided by late-binding or as specified by the _source_, _values_, or _url_ properties. See the [[Data Transforms]] documentation for more details.
+* __modify__ [Array&lt;StreamingOps&gt;] - An array of streaming operators to insert, remove, &amp; toggle data values, or clear the data set entirely. These operators are run _after_ data transforms. See the [[Streaming Data]] documentation for more details.
 
 ## Formats
 
@@ -96,3 +100,7 @@ Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) 
 ## Transforms
 
 Data sets can also be manipulated by a number of transforms. Transformations are specified as an array of transform definitions. See the [[Data Transforms]] documentation for more details.
+
+## Streaming Data
+
+Vega 2.0 supports streaming inserts, updates, and removals of data values. Streaming operations can be specified directly within the specification, or can be executed via an API for external updates. See the [[Streaming Data]] documentation for more details.

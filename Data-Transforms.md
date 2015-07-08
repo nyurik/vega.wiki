@@ -2,9 +2,9 @@
 
 A data transform performs operations on a data set prior to visualization. Common examples include filtering and grouping (e.g., group data points with the same stock ticker for plotting as separate lines). Other examples include layout functions (e.g., stream graphs, treemaps, graph layout) that are run prior to mark encoding.
 
-In Vega, transformation is described as a [data property](https://github.com/vega/vega/wiki/Data#data-properties) or a property of marks's [`from` property](https://github.com/vega/vega/wiki/Marks#wiki-top-level-mark-properties). All transform definitions must include a `"type"` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order.  
+All transform definitions must include a `type` parameter, which specifies the transform to apply. Each transform then has a set of transform-specific parameters. Transformation workflows are defined as an array of transforms; each transform is then evaluated in the specified order. 
 
-For example, transformations can be added to Vega's data spec:
+These workflows can be specified as part of either a dataset definition:
 
 ```json
   "data":[
@@ -12,15 +12,13 @@ For example, transformations can be added to Vega's data spec:
       "name": "stats",
       "source": "table",
       "transform": [
-        {"type": "facet", "keys": ["data.x"]},
-        {"type": "stats", "value": "data.y"}
+        {"type": "facet", "groupby": ["x"]}
       ]
-    },
-    ...
+    }
   ]
 ```
 
-or added to marks's `from` property:
+or added to a mark's `from` property:
 ```json
   "marks": [
     {
@@ -33,56 +31,144 @@ or added to marks's `from` property:
     }
   ],
 ```
-(From [the Scatterplot Matrix Example](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix))
 
-Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"index"`) or access paths (e.g., `"data.price"`). Data fields can also access array indices: for example `"data.list.0"` is equivalent to `data.list[0]` in normal JavaScript.
+Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"price"`) or access paths (e.g., `"price.min"`). Data fields can also access array indices: for example `"list.0"` is equivalent to `list[0]` in normal JavaScript.
 
 ## Data Manipulation Transforms
 
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[array](#-array), [copy](#-copy), [cross](#-cross), [facet](#-facet), [filter](#-filter), [flatten](#-flatten), [fold](#-fold), [formula](#-formula), [slice](#-slice), [sort](#-sort), [stats](#-stats), [truncate](#-truncate), [unique](#-unique), [window](#-window), [zip](#-zip)
+[aggregate](#-aggregate), [bin](#-bin), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [sort](#-sort), [zip](#-zip)
 
 -----
-### ▸ array
+### ▸ aggregate
 
-Map a data object to an array of selected values.
+Computes aggregate summary statistics (e.g., median, min, max) over groups of data.
 
 _Properties_
-* __fields__ - [Array&lt;Field&gt;] An array of field references to copy into an array, preserving the order specified.
+* __groupby__ [Array&lt;String&gt;] - An optional array of fields by which to group data values by.
+* __summarize__ [JSON] - Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format. 
+
+  The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
+
+  The long format uses an array of aggregate specification objects. The previous short format example translates to the following long format: `[{"field": "foo", "ops": ["valid"]}, {"field": "bar", "ops": ["sum", "median"]}]`
+
+  An __aggregate specification__ supports the following properties:
+
+  * _field_ [String] - The name of the field to aggregate. This name will be used to generate output field names, unless a custom name is specified (below).
+  * _ops_ [Array] - An array of aggregate operations. See below for supported aggregates.
+  * _as_ [Array] - An optional array of names to use for the output properties. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.
+
+  The supported **aggregation operations** are:
+  - _values_: Builds up an array of all input objects in the group.
+  - _count_: Count the total number of elements in the group.
+  - _valid_: Count values that are not `null`, `undefined` or `NaN`.
+  - _missing_: Count the number of `null` or `undefined` values. 
+  - _distinct_: Count the number distinct values. 
+  - _sum_: Compute the sum of values in a group. 
+  - _mean_: Compute the mean (average) of values in a group.
+  - _average_: Compute the mean (average) of values in a group. Identical to _mean_.
+  - _variance_: Compute the sample variance of values in a group.
+  - _variancep_: Compute the population variance of values in a group.
+  - _stdev_: Compute the sample standard deviation of values in a group.
+  - _stdevp_: Compute the population standard deviation of values in a group.
+  - _median_: Compute the median of values in a group.
+  - _q1_: Compute the lower quartile boundary of values in a group.
+  - _q3_: Compute the upper quartile boundary of values in a group.
+  - _modeskew_: Compute the mode skewness of values in a group.
+  - _min_: Compute the minimum value in a group.
+  - _max_: Compute the maximum value in a group.
+  - _argmin_: Find the input object that minimizes the value in a group.
+  - _argmax_: Find the input object that maximizes the value in a group.
+
+  Many of the aggregation functions above are straightforward, but a few deserve additional discussion. 
+
+  The _'values'_ and _'count'_ functions operate directly on the input objects and return the same value regardless of the provided field name. Similar to SQL's `count(*)`, these can be specified with the special name `"*"`, as in `"summarize": {"*": "count"}`.
+
+  The _'argmin'_ and _'argmax'_ functions are a bit unusual: instead of returning the minimum or maximum value of a field, they return the original input object that contains the minimum or maximum value. This can be useful for retrieving another field associated with the minimum or maximum value (e.g., for each region, in which year did I have the maximum revenue?). If multiple entries share the minimum or maximum value, the first observed input object will be returned.
 
 _Output_
 
-The __array__ transform outputs a new array instance for each datum.
+The __aggregate__ transform outputs a new array of data objects, one for each group, with the computed aggregate statistics. 
+
+_Example_
+
+For the following input data:
+```json
+[{"foo": 1, "bar": 1}, {"foo": 1, "bar": 2}, {"foo": null, "bar": 3}]
+```
+
+This short format aggregate transform
+```json
+{"type": "aggregate", "summarize": {"foo": "valid", "bar": ["sum", "median"]}}
+```
+would produce the following output:
+```json
+[{"valid_foo": 2, "sum_bar": 6, "median_bar": 2}]
+```
+
+Similarly, this long format aggregate transform:
+```json
+{
+  "type": "aggregate",
+  "summarize": [
+    {"field": "foo", "ops": ["valid"]},
+    {"field": "bar", "ops": ["sum", "media"], "as": ["s", "m"]}
+  ]
+}
+```
+would produce the following output:
+```json
+[{"valid_foo": 2, "s": 6, "m": 2}]
+```
+
+-----
+### ▸ bin
+
+Bins raw data values into quantitative bins (e.g., for a histogram).
+
+_Properties_
+* __field__ [String] - The name of the field to bin values from.
+* __min__ [Number] - The minimum bin value to consider.
+* __max__ [Number] - The maximum bin value to consider.
+* __base__ [Number] - The number base to use for automatic bin determination (default is base 10).
+* __maxbins__- [Number] The maximum number of allowable bins.
+* __step__ [Number] - An exact step size to use between bins. If provided, options such as maxbins will be ignored.
+* __steps__ [Array] - An array of allowable step sizes to choose from.
+* __minstep__ [Number] - A minimum allowable step size (particularly useful for integer values).
+* __div__ [Array] - Scale factors indicating allowable subdivisions. The default value is [5, 2], which indicates that for base 10 numbers (the default base), the method may consider dividing bin sizes by 5 and/or 2. For example, for an initial step size of 10, the method can check if bin sizes of 2 (= 10/5), 5 (= 10/2), or 1 (= 10/(5*2)) might also satisfy the given constraints.
+
+_Output_
+
+The __bin__ transform returns the input data set, with an additional property, `bin`, that contains the binned value for the specified `field`. This property may be renamed by specifying an `output` parameter like so: `"output": {"bin": "b"}`.
 
 _Example_
 
 ```json
-{"type": "array", "fields": ["data.x", "data.y"]}
+{"type": "bin", "field": "amount", "min": 0, "max": 10, "maxbins": 5}
 ```
-This example generates new 2-element arrays containing the `data.x` and `data.y` values, in that order.
 
------
-### ▸ copy
-
-Copies values within a sub-element to the top-level data object. This can be useful for "promoting" raw input values to fields on the wrapping data object.
-
-_Properties_
-* __from__ - [Field] The name of the object to copy values from.
-* __fields__ - [Array&lt;String&gt;] The individual field values to copy.
-* __as__ - [Array&lt;String&gt;] The name field names to copy the values to. This array must be identical in length to the _fields_ parameter.
-
-_Output_
-
-The __copy__ transform will populate the requested _fields_ in the top-level of the datum.
-
-_Example_
-
+This example will bin values in the `amount` field into one of 5 bins between 0 and 10.
+Given the following input data:
 ```json
-{"type": "copy", "from": "data", "fields": ["source", "target"]}
+[
+  {"amount": 3.7},
+  {"amount": 6.2},
+  {"amount": 5.9},
+  {"amount": 8},
+]
 ```
-This example copies the fields `data.source` and `data.target` to the top-level datum. This particular example can be useful for defining source and target fields on network edges.
+
+The bin transform produces the following output:
+```json
+[
+  {"amount": 3.7, "bin": 2},
+  {"amount": 6.2, "bin": 6},
+  {"amount": 5.9, "bin": 4},
+  {"amount": 8, "bin": 8},
+]
+```
 
 -----
 ### ▸ cross
@@ -90,12 +176,12 @@ This example copies the fields `data.source` and `data.target` to the top-level 
 Compute the cross-product of two data sets.
 
 _Properties_
-* __with__ - [String] The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.
-* __diagonal__ [Boolean] If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.
+* __with__ [String] - The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.
+* __diagonal__ [Boolean] - If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.
 
 _Output_
 
-The __cross__ transform outputs an array of data objects with two properties: one containing an item from the primary data set (named `a` by default), and an item from the secondary data set (named `b` by default). These names can be changed by setting the transforms output map. For example, the parameter `"output": {"left":"thing1", "right":"thing2"}`, causes the properties `thing1` and `thing2` to be used instead of `a` and `b`.
+The __cross__ transform outputs an array of data objects with two properties: one containing an item from the primary data set (named `a` by default), and an item from the secondary data set (named `b` by default). These names can be changed by setting the transform's output map. For example, the parameter `"output": {"left":"thing1", "right":"thing2"}`, causes the properties `thing1` and `thing2` to be used instead of `a` and `b`.
 
 _Example_
 
@@ -117,11 +203,12 @@ This example crosses a data set with itself, ignoring entries with the same indi
 -----
 ### ▸ facet
 
-Organizes a data set into groups or "facets". The __facet__ transform is useful for creating collections of data that are then passed along to group marks to create hierarchical structure in a visualization. It can also be used (in conjunction with the __stats__ transform) to compute descriptive statistics over subgroups of data. In this sense, it is similar to a "group by" operation in SQL.
+Organizes a data set into groups or "facets". The __facet__ transform is useful for creating collections of data that are then passed along to group marks to create hierarchical structure in a visualization. It can also be used (like the __aggregate__ transform) to compute descriptive statistics over subgroups of data. In this sense, it is similar to a "group by" operation in SQL.
 
 _Properties_
-* __keys__ - [Array&lt;Field&gt;] The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
-* __sort__ - [String | Array&lt;String&gt;] Optional sort criteria to use for sorting values within each facet.
+* __groupby__ [Array&lt;Field&gt;] - The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
+* __summarize__ [JSON] - The summary aggregates to compute for each subgroup. See the [aggregate transform](#-aggregate) for more information.
+* __transform__ [Array&lt;Transform&gt;] - A workflow of data transformations to apply to each subgroup. 
 
 _Output_
 
@@ -130,9 +217,9 @@ The __facet__ transform returns a transformed data set organized into facets. Ve
 _Example_
 
 ```json
-{"type": "facet", "keys": ["data.category"]}
+{"type": "facet", "keys": ["category"]}
 ```
-Facets the data according to the values of the `data.category` attribute. Given the following input data:
+Facets the data according to the values of the `category` attribute. Given the following input data:
 
 ```json
 [
@@ -145,25 +232,23 @@ Facets the data according to the values of the `data.category` attribute. Given 
 
 The facet transform produces a hierarchical collection of data arrays:
 ```json
-{
-  "values": [
-    {
-       "key": "A",
-       "keys": ["A"],
-       "values": [{"category":"A", "value":0}, {"category":"A", "value":2}]
-    },
-    {
-      "key": "B",
-      "keys": ["B"],
-      "values": [{"category":"B", "value":1}, {"category":"B", "value":3}]
-    }
-  ]
-}
+[
+  {
+    "category": "A",
+    "key": "A",
+    "values": [{"category":"A", "value":0}, {"category":"A", "value":2}]
+  },
+  {
+    "category": "B",
+    "key": "B",
+    "values": [{"category":"B", "value":1}, {"category":"B", "value":3}]
+  }
+]
 ```
 
 Each facet (group) is bundled into a "sentinel" object that includes:
+* The original key properties and values (`category` in this example).
 * A string concatenating all key values (`key`). This can be useful in conjunction with ordinal scales.
-* An ordered array of individual key values (`keys`).
 * The array of grouped data objects (`values`).
 
 When a faceted data set is the input data for a group mark, Vega will automatically lookup the `values` array and pass it down as the data source for any marks contained within each enclosing group mark instance.
@@ -174,7 +259,7 @@ When a faceted data set is the input data for a group mark, Vega will automatica
 Filters elements from a data set to remove unwanted items.
 
 _Properties_
-* __test__ - [String] A string containing an expression (in JavaScript syntax) for the filter predicate. The expression language includes the variable `d`, corresponding to the current data object. All methods and constants of the JavaScript `Math` object are also supported (no prefix required).
+* __test__ [[[Expression|Expressions]]] - A string containing an expression (in JavaScript syntax) for the filter predicate. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object.
 
 _Output_
 
@@ -183,33 +268,14 @@ The __filter__ transform returns a new data set containing only elements that ma
 _Examples_
 
 ```json
-{"type": "filter", "test": "d.data.x > 10"}
+{"type": "filter", "test": "datum.x > 10"}
 ```
-This example retains only data elements for which the field `data.x` is greater than 10.
+This example retains only data elements for which the field `x` is greater than 10.
 
 ```json
-{"type": "filter", "test": "log(d.data.y)/LN10 > 2"}
+{"type": "filter", "test": "log(datum.y)/LN10 > 2"}
 ```
-This example retains only data elements for which the base-10 logarithm of `data.y` is greater than 2.
-
------
-### ▸ flatten
-
-Converts a faceted or hierarchical data set back into a flat, tabular structure.
-
-_Properties_
-_None_
-
-_Output_
-
-The __flatten__ transform returns an array of flattened data values.
-
-_Example_
-
-```json
-{"type": "flatten"}
-```
-Flattens a faceted or tree data set.
+This example retains only data elements for which the base-10 logarithm of `y` is greater than 2.
 
 -----
 ### ▸ fold
@@ -217,31 +283,31 @@ Flattens a faceted or tree data set.
 Collapse ("fold") one or more data properties into two properties: a key property (containing the original data property name) and a value property (containing the data value). The __fold__ transform is useful for mapping matrix or cross-tabulation data into a standardized format.
 
 _Properties_
-* __fields__ - [Array&lt;Field&gt;] An array of field references indicating the data properties to fold.
+* __fields__ [Array&lt;Field&gt;] - An array of field references indicating the data properties to fold.
 
 _Output_
 
-The __fold__ transform outputs a new array of data objects, each with four properties: `index` (a counter from 0 up), `data` (an original input data object), `key` (an extracted property name), and `value` (an extracted data value).
+The __fold__ transform returns a new array of data objects, with two additional properties: `key` (an extracted property name), and `value` (an extracted data value). The names of these new properties can be changed by setting the transform's output map. For example, the parameter `"output": {"key": "k", "value": "v"}` causes the properties `k` and `v` to be used instead of `key` and `value`.
 
 _Example_
 
 ```json
-{"type": "fold", "fields": ["data.gold", "data.silver"]}
+{"type": "fold", "fields": ["gold", "silver"]}
 ```
-This example folds the `data.gold` and `data.silver` properties. Given the following input data:
+This example folds the `gold` and `silver` properties. Given the following input data:
 ```json
 [
-  {"data": {"country": "USA", "gold":10, "silver":20}}, 
-  {"data": {"country": "Canada", "gold":7, "silver":26}}
+  {"country": "USA", "gold": 10, "silver": 20}, 
+  {"country": "Canada", "gold": 7, "silver": 26}
 ]
 ```
 this example will produce the following output:
 ```json
 [
-  {"index": 0, "key":"data.gold", "value":10, "data": {"country": "USA", "gold":10, "silver":20}},
-  {"index": 1, "key":"data.silver", "value":20, "data": {"country": "USA", ...}},
-  {"index": 2, "key":"data.gold", "value":7, "data": {"country": "Canada", ...}},
-  {"index": 3, "key":"data.silver", "value":26, "data": {"country": "Canada", ...}}
+  {"key": "gold", "value": 10, "country": "USA", "gold": 10, "silver": 20},
+  {"key": "silver", "value": 20, "country": "USA", "gold": 10, "silver": 20},
+  {"key": "gold", "value": 7, "country": "Canada", "gold": 7, "silver": 26},
+  {"key": "silver", "value": 26, "country": "Canada", "gold": 7, "silver": 26}
 ]
 ```
 
@@ -251,8 +317,8 @@ this example will produce the following output:
 Extends data elements with new values according to a calculation formula.
 
 _Properties_
-* __field__ - [String] The property name in which to store the computed formula value.
-* __expr__ - [String] A string containing an expression (in JavaScript syntax) for the formula. The expression language includes the variable `d`, corresponding to the current data object. All methods and constants of the JavaScript `Math` object are also supported (no prefix required).
+* __field__ [String] - The property name in which to store the computed formula value.
+* __expr__ [[[Expression|Expressions]]] - A string containing an expression (in JavaScript syntax) for the formula. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object. 
 
 _Output_
 
@@ -261,49 +327,14 @@ The __formula__ transform returns the input data set, with each element extended
 _Examples_
 
 ```json
-{"type": "formula", "field": "logx", "expr": "log(d.data.x)/LN10"}
+{"type": "formula", "field": "logx", "expr": "log(datum.x)/LN10"}
 ```
-This example computes the base-10 logarithm of `data.x` and stores the result on each datum as the `"logx"` property.
+This example computes the base-10 logarithm of `x` and stores the result on each datum as the `"logx"` property.
 
 ```json
-{"type": "formula", "field": "xy", "expr": "abs(d.data.x * d.data.y)"}
+{"type": "formula", "field": "hr", "expr": "hours(datum.date)"}
 ```
-This example computes the absolute value of `data.x` times `data.y`, and stores the result on each datum as the `"xy"` property.
-
------
-### ▸ slice
-
-"Slices" an array to produce a subset of the input data.
-
-_Properties_
-* __by__ - [Number | Array[Number] | String] Indicates the sub-array of data to copy. For example, `3` will copy everything from the third element onwards, `-2` will copy the last two elements, `[3, 7]` will copy elements three through seven, exclusive. There are also three special options: `"max"`, `"min"`, and `"median"`, which extract a single element (either the max, min or median value) according to the __field__ parameter.
-* __field__ - [Field] The data field for which to copy the maximum, minimum or median value, as specified by the __by__ parameter. This parameter has no effect if the __by__ parameter is not one of `"max"`, `"min"`, or `"median"`.
-
-_Output_
-
-The __slice__ transform outputs a new array instance containing a subset of the input array.
-
-_Examples_
-
-```json
-{"type": "slice", "by": 3}
-```
-Copy the data, except for the first three elements.
-
-```json
-{"type": "slice", "by": -3}
-```
-Copy the last three elements of the input data.
-
-```json
-{"type": "slice", "by": [2,10]}
-```
-Copy elements two through ten of the input data.
-
-```json
-{"type": "slice", "by": "min", "field": "data.score"}
-```
-Copies only the element with the minimum value of `data.score`.
+This example extracts the hour of the `date` field, and stores the result on each datum as the `hr` property.
 
 -----
 ### ▸ sort
@@ -311,7 +342,7 @@ Copies only the element with the minimum value of `data.score`.
 Sorts the values of a data set (whether it be flat or faceted).
 
 _Properties_
-* __by__ - [Field | Array&lt;Field&gt;] A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
+* __by__ [Field | Array&lt;Field&gt;] - A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
 
 _Output_
 
@@ -320,104 +351,9 @@ The __sort__ transform returns the input data set with elements sorted in place.
 _Example_
 
 ```json
-{"type": "sort", "by": "-index"}
+{"type": "sort", "by": "-_id"}
 ```
-This example sorts a data set in descending order by the value of the `index` field.
-
------
-### ▸ stats
-
-Computes descriptive statistics for a data set. If the data set is faceted, this transform will compute stats separately for each facet. By default, the __stats__ operator computes minimum, maximum, sum, mean (average), sample variance and sample standard deviation statistics.
-
-_Properties_
-* __value__ - [Field] The field for which to compute the statistics. This field should contain quantitative values.
-* __median__ - [Boolean] If true, the median statistic will also be computed.
-* __assign__ - [Boolean] If true, a `stats` property will be added to each individual data element. This property references an object containing all the computed statistics. This option is useful if you want construct downstream formulas that reference both individual values and aggregate statistics.
-
-_Output_
-
-By default, the __stats__ transform sets the following values on each datum:
-* __count__, __min__, __max__, __sum__, __mean__, __variance__, __stdev__
-
-In addition, a __median__ property may be included if requested.
-
-If the data set is faceted, the statistics will be stored on each facet's root element. If the input data is flat, the __stats__ transform will return a new object with the statistics values.
-
-_Example_
-
-```json
-{"type": "stats", "median": true}
-```
-This example computes descriptive statistics, including the median.
-
------
-### ▸ truncate
-
-Truncates (shortens) a string to specified length.
-
-_Properties_
-* __value__ - [Field] The field containing the string value to truncate.
-* __output__ - [String] The name of the field in which to store the truncated value. Defaults to `"truncate"`.
-* __limit__ - [Number] The maximum length of the truncated string.
-* __position__ - [String] The position in the string from which to remove text. One of `"left"`, `"middle"` or `"right"` (the default).
-* __ellipsis__ - [String] The text to use as an ellipsis for truncated text. Defaults to `"..."`.
-* __wordbreak__ - [Boolean] If true, the truncation algorithm will truncate along word boundaries.
-
-_Output_
-
-The __truncate__ transform adds a new property to the input data, whose name is determined by the __output__ parameter.
-
-_Example_
-
-```json
-{"type": "truncate", "value": "data.text", "output": "text", "limit": 50, "wordbreak": true}
-```
-Truncates the text in the field `data.text` to 50 characters, respecting word breaks, and stores the result in the `text` field of the data element.
-
------
-### ▸ unique
-
-Given an input data set, constructs a new data set containing the unique values for a requested field.
-
-_Properties_
-* __field__ - [Field] The data field for which to compute unique values.
-* __as__ - [String] The field name under which to store the unique values in the new data set.
-
-_Output_
-
-The __unique__ transform produces a new data set consisting of objects with a single defined property, named according to the _as_ parameter.
-
-_Example_
-
-```json
-{"type": "unique", "field": "data.category", "as": "value"}
-```
-This example extracts all unique values of `data.category` in the input data, and produces a new data set in which each object contains a unique value in the `value` property.
-
------
-### ▸ window
-
-Performs a "sliding window" over a data array and outputs each window frame.
-
-_Properties_
-* __size__ - [Number] The size (in number of elements) of the sliding window. Defaults to `2`.
-* __step__ - [Number] The step size (in number of elements) by which to advance the window per frame. Defaults to `1`.
-
-_Output_
-
-The __window__ transform outputs a faceted data set, where each facet contains one frame of the sliding window.
-
-_Example_
-
-```json
-{"type": "window", "size": 2, "step": 1}
-```
-Returns all consecutive pairs of elements in the data set.
-
-```json
-{"type": "window", "size": 3, "step": 2}
-```
-Returns triples (three consecutive elements) in the data set, such that the last value of the previous triple is first value in the next triple (because the step size is 2).
+This example sorts a data set in descending order by the value of the `_id` field.
 
 -----
 ### ▸ zip
@@ -425,11 +361,11 @@ Returns triples (three consecutive elements) in the data set, such that the last
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
 _Properties_
-* __with__ - [String] The name of the secondary data set to "zip" with the current, primary data set.
-* __as__ - [String] The name of the field in which to store the secondary data set values.
-* __key__ - [Field] The field in the primary data set to match against the secondary data set.
+* __with__ [String] - The name of the secondary data set to "zip" with the current, primary data set.
+* __as__ [String] - The name of the field in which to store the secondary data set values.
+* __key__ [Field] - The field in the primary data set to match against the secondary data set.
 * __withKey__ [Field] The field in the secondary data set to match against the primary data set.
-* __default__ - [*] A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.
+* __default__ [*] - A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.
 
 _Output_
 
@@ -440,21 +376,21 @@ _Example_
 ```json
 {
   "type": "zip",
-  "key": "data.id",
+  "key": "id",
   "with": "unemployment",
-  "withKey": "data.key",
+  "withKey": "key",
   "as": "value",
   "default": null
 }
 ```
-This example matches records in the input data with records in the data set named "unemployment", where the values of `data.id` (primary data) and `data.key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
+This example matches records in the input data with records in the data set named "unemployment", where the values of `id` (primary data) and `key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
 
 ## Visual Encoding Transforms
 
 Visual encoding transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
 **Visual Encoding Transforms**:
-[force](#-force), [geo](#-geo), [geopath](#-geopath), [link](#-link), [pie](#-pie), [stack](#-stack), [treemap](#-treemap), [wordcloud](#-wordcloud)
+[force](#-force), [geo](#-geo), [geopath](#-geopath), [link](#-link), [pie](#-pie), [stack](#-stack), [treemap](#-treemap)
 
 -----
 ### ▸ force
@@ -476,7 +412,13 @@ _Properties_
 _Output_
 
 By default, the __force__ transform sets the following values on each node datum:
-* __x__, __y__, __px__, __py__, __fixed__, __weight__, __index__
+  * **layout_x** - the *x*-coordinate of the current node position.
+  * **layout_y** - the *y*-coordinate of the current node position.
+  * **layout_px** - the *x*-coordinate of the previous node position.
+  * **layout_py** - the *y*-coordinate of the previous node position.
+  * **layout_fixed** - a boolean indicating whether node position is locked.
+  * **layout_weight** - the node weight; the number of associated links.
+These properties may be renamed by specifying an `output` map. For example, `"output": {"fixed": "f", weight": "w"}`.
 
 _Example_
 
@@ -505,22 +447,22 @@ _Properties_
 _Output_
 
 By default, the __geo__ transform sets the following values on each datum:
-* __x__, __y__
+* __layout_x__, __layout_y__
 
 _Example_
 
 ```json
 {
   "type": "geo",
-  "lat": "data.latitude",
-  "lon": "data.longitude",
+  "lat": "latitude",
+  "lon": "longitude",
   "projection": "winkel3",
   "scale": 300,
   "translate": [960, 500]
 }
 ```
 
-This example computes a Winkel3 projection for lat/lon pairs stored in the `data.latitude` and `data.longitude` attributes.
+This example computes a Winkel3 projection for lat/lon pairs stored in the `latitude` and `longitude` attributes.
 
 -----
 ### ▸ geopath
@@ -528,7 +470,7 @@ This example computes a Winkel3 projection for lat/lon pairs stored in the `data
 Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
 
 _Properties_
-* __value__ [Field] - The data field containing GeoJSON Feature data.
+* __field__ [Field] - The data field containing GeoJSON Feature data.
 * __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
 * __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
 * __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
@@ -540,14 +482,14 @@ _Properties_
 _Output_
 
 By default, the __geopath__ transform sets the following values on each datum:
-* __path__
+* __layout_path__
 
 _Example_
 
 ```json
 {
   "type": "geopath",
-  "value": "data",
+  "field": "data",
   "projection": "winkel3",
   "scale": 300,
   "translate": [960, 500]
@@ -570,7 +512,7 @@ _Properties_
 _Output_
 
 By default, the __link__ transform sets the following values on each datum:
-* __path__
+* __layout_path__
 
 _Example_
 
@@ -590,13 +532,16 @@ Creates curved links with a limited amount of curvature (tension = 0.15).
 Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
 
 _Properties_
+* __field__ [Field] - The data values from this field will be encoded as angular spans. If this property is omitted, all pie slices will have equal spans.
+* __startAngle__ [Number] - A starting angle, in radians, for angular span calculations (default 0).
+* __endAngle__ [Number] - An ending angle, in radians, for angular span calculations (default 2&pi;).
 * __sort__ [Boolean] - If true, will sort the data prior to computing angles.
-* __value__ [Field] - The data values to encode as angular spans. If this property is omitted, all pie slices will have equal spans.
+
 
 _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
-* __startAngle__, __endAngle__, __midAngle__
+* __layout_start__, __layout_end__, __layout_mid__
 
 _Examples_
 
@@ -618,24 +563,21 @@ Computes angular widths for equal-width pie slices.
 Computes layout values for stacked graphs, as in stacked bar charts or stream graphs.
 
 _Properties_
-* __point__ [Field] - The data field determining the "points" at which to stack. When values are stacked vertically, this corresponds to the x-coordinates.
-* __height__ [Field] - The data field determining the thickness or "height" of a stacks.
-* __offset__ [String] - The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].
-* __order__ [String] - The sort order for stack layers. One of `default` (default), `reverse`, or `inside-out`.
+* __groupby__ [Array&lt;Field&gt;] - A list of fields to partition the data into groups (stacks). When values are stacked vertically, this corresponds to the x-coordinates. 
+* __field__ [Field] - The data field that determines the thickness or height of each stack.
+* __sortby__ [Array&lt;Field&gt;] - A list of fields to determine the order of stack layers. 
+* __offset__ [String] The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].
 
 _Output_
 
 By default, the __stack__ transform sets the following values on each datum:
-* __y__,  __y2__
+* __layout_start__,  __layout_end__, __layout_mid__
 
 _Example_
 
 ```json
-{"type": "facet", "keys": ["data.group"]}
-{"type": "stack", "point": "data.x", "height": "data.y"}
+{"type": "stack", "groupby": ["x"], "sortby": ["c"], "field": "y"}
 ```
-
-This example first applies a __facet__ transform to split the data into groups (stacks) according to the field `data.group`. Next, it applies a __stack__ transform to determine a stacked graph layout.
 
 -----
 ### ▸ treemap
@@ -643,56 +585,24 @@ This example first applies a __facet__ transform to split the data into groups (
 Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout. The __treemap__ transform is intended for visualizing hierarchical or faceted data with the __rect__ mark type.
 
 _Properties_
+* __field__ [Field] - The values to use to determine the area of each leaf-level treemap cell.
 * __padding__ [Number | Array<Number>] - The padding (in pixels) to provide around internal nodes in the treemap. For example, this might be used to create space to label the internal nodes. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
 * __ratio__ [Number] - The target aspect ratio for the layout to optimize. The default value is the golden ratio, (1 + sqrt(5))/2 =~ 1.618.
 * __round__ [Boolean] - If true, treemap cell dimensions will be rounded to integer pixels.
 * __size__ [Array<Number>] - The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.
 * __sticky__ [Boolean] - If true, repeated runs of the treemap will use cached partition boundaries. This results in smoother transition animations, at the cost of unoptimized aspect ratios. If _sticky_ is used, _do not_ reuse the same treemap encoder instance across data sets.
-* __value__ [Field] - The values to use to determine the area of each leaf-level treemap cell.
+* __children__ [Field] - A data field that represents the children array, `children` by default. 
+* __sort__ [Array&lt;Field&gt;] - A list of fields to use as sort criteria for sibling nodes. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
 
 _Output_
 
 By default, the treemap transform sets the following values on each datum:
-* __x__, __y__, __width__, __height__
+* __layout_x__, __layout_y__, __layout_width__, __layout_height__, __layout_depth__
 
 _Example_
 
 ```json
-{"type": "treemap", "value": "data.price"}
+{"type": "treemap", "field": "price"}
 ```
 
-Computes a treemap layout where elements are sized according to the field `data.price`. This example assumes the input data is hierarchical or has already been suitably faceted.
-
------
-### ▸ wordcloud
-
-Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The __wordcloud__ transform is intended for visualizing words or phrases with the __text__ mark type.
-
-_Properties_
-* __font__ [String] - The font face to use within the word cloud.
-* __fontSize__ [Field] - The font size for a word, in pixels.
-* __fontStyle__ [String] - The font style (e.g., `"italic"`) to use.
-* __fontWeight__ [String] - The font weight (e.g., `"bold"`) to use.
-* __padding__ [Number | Array<Number>] - The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
-* __rotate__ [Field | Object] - The rotation angle for a word. The input value can either be a data field reference, or an object describing an assignment policy. For example, the object `{"random": [0, 30, 60]}` will randomly assign one of 0, 30  or 60 degrees, while `{"alternate": [0, 30, 60]}` will repeatedly assign the angles 0, 30 and 60 degrees in order.
-* __size__ [Array<Number>] - The dimensions [width, height] of the wordcloud layout. Defaults to the width and height of the enclosing data rectangle or group.
-* __text__ [Field] - The data field containing the text to visualize for each datum.
-
-_Output_
-
-By default, the wordcloud transform sets the following values on each datum:
-* __x__, __y__, __font__, __fontSize__, __angle__
-
-_Example_
-
-```json
-{
-  "type": "wordcloud",
-  "text": "data.text",
-  "font": "Helvetica Neue",
-  "fontSize": "data.value",
-  "rotate": {"random": [-60,-30,0,30,60]}
-}
-```
-
-Computes a word cloud layout using random angles in the set [-60,-30,0,30,60].
+Computes a treemap layout where elements are sized according to the field `price`. This example assumes the input data is hierarchical or has already been suitably faceted.

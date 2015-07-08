@@ -31,6 +31,8 @@ The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.
 
 The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
+_Advanced Use:_ An optional _config_ object can be passed as the third parameter to `vg.parse.spec` in order to override the [default configuration options](https://github.com/vega/vega/blob/master/src/core/config.js) for the current specification.
+
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
 * _el_ - [DOMElement | String] _(required)_ The DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
@@ -54,7 +56,9 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
 * __renderer__ - [String] Sets which renderer to use to draw the Vega visualization. The legal values are `"canvas"` for HTML5 2D canvas drawing (the default) and `"svg"` for Scalable Vector Graphics.
 
-* __data__ - [Object] Updates the current data bindings. The input argument must be an object containing named data sets. The input object can be used to bind or update data sets at runtime. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
+* __data__ - [String | Object] Updates the current data bindings. For more information, see [[Streaming Data]].
+
+* __signal__ - [String, _String_] A getter/setter for signal values. The first argument is a signal name. If no second argument is specified, returns the signal's current value. If a second argument is specified, sets the signal value. The _update_ method must be called to reflect new signal values on the visualization. 
 
 * __initialize__ - [String | DOMElement] Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. Clients should rarely if ever invoke this method, as it is invoked by the chart view constructor.
 
@@ -89,7 +93,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 
     `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix to aid targeted removal of the listener later on.
 
-* __off__ - [String, Function] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
+* __off__ - [String, _Function_] Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.
 
     _Examples_
 
@@ -98,3 +102,7 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
     `view.off("mouseover.custom")` - Removes all event listeners registered for the "mouseover.custom" event. Listeners registered with no suffix ("mouseover") or a different suffix ("mouseover.mine") will not be removed.
 
     `view.off("mouseout", func)` - Removes the specific event listener function `func` registered on "mouseout" events.
+
+* __onSignal__ - [String, Function] Adds a signal listener. The first argument should be the name of the signal to listen to. The second argument should be a callback function that accepts two arguments: the name of the signal, and its current value. 
+
+* __offSignal__ - [String, _Function_] Removes one or more signal listeners. The first argument should be the name of the signal for which to remove listeners. If only one argument is provided, all listeners registered on the specified signal will be removed. The second (optional) argument should be a specific signal listener callback to remove.
