@@ -35,7 +35,7 @@ _Advanced Use:_ An optional _config_ object can be passed as the third parameter
 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
-* _el_ - [DOMElement | String] _(required)_ The DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element.
+* _el_ - [DOMElement | String] The DOM element in which the chart should reside. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. If no element is specified, Vega will render in [[Headless Mode]].
 * _data_ - [Object] _(optional)_ An object containing named data sets. The data argument can be used to bind data sets at runtime for dynamic, reusable chart components. Data sets whose names do not match any data definitions in the Vega specification will be ignored.
 * _hover_ - [Boolean] _(optional)_ Determines if the chart should use the default hover behavior, which is to invoke the `"hover"` property set upon mouseover and the `"update"` property set upon mouseout. This option defaults to true if undefined. If set to `false`, the returned chart view instance will have no registered event listeners.
 * _renderer_ - [String] _(optional)_ Specifies what rendering system to use. A value of `"canvas"` (the default) tells Vega to use the HTML5 canvas tag to render visualizations. A value of `"svg"` causes Scalable Vector Graphics (SVG) to be used instead.
