@@ -46,39 +46,16 @@ To include Vega in a node project, first install it from the command line using 
 
 ### Headless Rendering
 
-To render visualizations within node.js, you can simply use the convenience method `vg.headless.render`.
-
-* __vg.headless.render__(opt, callback) Given an options hash that includes a Vega specification, render a visualization and return the results through the provided callback function. The `opt` hash supports the following options:
-
-    * _spec_ - [Object] _(required)_ A valid Vega JSON specification.
-    * _renderer_ - [String] _(optional)_ The renderer to use. One of
-      `"canvas"` or `"svg"`.
-    * _data_ - [Object] _(optional)_ A hash of named data sets to use within
-      the visualization. Useful for dynamic data binding at runtime.
-    
-    The callback function should have the signature `function(err, result)`.
-    The result parameter is an object containing the rendered result;
-    reference the property `canvas` to get the resulting node-canvas instance,
-    or `svg` to get the resulting SVG text.
+To render visualizations within node.js, call `vg.parse.spec` but do not specify an `el` when invoking the [chart constructor](https://github.com/vega/vega/wiki/Runtime). The [view component](https://github.com/vega/vega/wiki/Runtime#view-component-api) will have two additional API methods: `canvas` to get the resulting node-canvas instance, or `svg` to get the resulting SVG text as appropriate. 
 
 For example, the following code will render to a canvas and return it for subsequent processing. For more about the returned canvas object, see the the [node-canvas project](https://github.com/LearnBoost/node-canvas).
 
 ```
-vg.headless.render({spec: spec, renderer:"canvas"}, function(err, result) {
-  if (err) { /* handle error */ }
-  var canvas = result.canvas;
+vg.parse.spec(spec, function(chart) {
+  var view = chart({ renderer: "canvas" })
+    .update();
+
+  var canvas = view.canvas();
   // do something with the node-canvas instance...
-});
+}
 ```
-
-### Custom View Handling
-
-Internally, Vega uses a custom view class (`vg.headless.View`) for browserless rendering. For custom handling, one can use this class directly. To do so, you must pass in the appropriate view constructor factory when parsing an input specification:
-```
-vg.parse.spec(spec, callback, vg.headless.View.Factory)
-```
-Just like the standard (browser-based) Vega runtime, the callback function will be called with a chart constructor function as its sole argument. You can then instantiate new view instances in the standard fashion.
-
-If using a headless view in `"canvas"` rendering mode, you can retrieve the current canvas via the `view.canvas()` method. If using `"svg"` rendering mode, the generated SVG can be retrieved with the `view.svg()` method. The SVG is also written to a global document instance using jsdom. You can access or modify it using `d3.select("body").select("svg")`.
-
-If you are creating multiple SVG-based instances, you may want to manually add new `div` elements to the jsdom tree to keep the instances separate, and use the `view.el(...)` method to target the SVG output to those divs. Otherwise, the generated SVG will be written directly to the `body` element of the global document instance.
