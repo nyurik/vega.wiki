@@ -26,8 +26,8 @@ Here is the Vega specification that defines this bar chart. First take a look ov
     }
   ],
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"data.x"}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"data.y"}}
+    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"x"}},
+    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"y"}}
   ],
   "axes": [
     {"type":"x", "scale":"x"},
@@ -39,9 +39,9 @@ Here is the Vega specification that defines this bar chart. First take a look ov
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":"data.x"},
+          "x": {"scale":"x", "field":"x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"data.y"},
+          "y": {"scale":"y", "field":"y"},
           "y2": {"scale":"y", "value":0}
         },
         "update": { "fill": {"value":"steelblue"} },
@@ -88,7 +88,7 @@ In Vega specifications, data can be:
 
 Only _one_ of the `values`, `url` or `source` properties may be defined.
 
-When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a container object. As a result, fields of the raw data such as `x` or `y` above are then referenced as `data.x` or `data.y`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"index"`, which is a 0-based index based on the order of objects in the input data.
+When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a container object. As a result, fields of the raw data such as `x` or `y` above are then referenced as `x` or `y`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"index"`, which is a 0-based index based on the order of objects in the input data.
 
 Data sets in Vega can also be modified using a collection of [[Data Transforms]] such as filter, grouping, statistics and layout operations. Transformations are specified using the `transform` property, which takes an array of transform definitions.
 
@@ -100,8 +100,8 @@ Scale functions map data values to visual values, such as pixel positions or col
 
 ```json
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"data.x"}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"data.y"}}
+    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"x"}},
+    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"y"}}
   ],
 ```
 
@@ -111,7 +111,7 @@ Note that each scale definition should have a unique name. (Actually, to be prec
 
 The `range` settings of `"width"` and `"height"` are conveniences provided by Vega, and in this case map to the arrays `[0, 400]` and `[0, 200]`, as defined by the size of the visualization. Ranges can also be defined explicitly as arrays of values: two-element numerical arrays should be used for spatial mappings, longer arrays (e.g., of RGB hex values like `"#ffa804"`) can be used for ordinal mappings such as color palettes.
 
-The `domain` property determines the input domain for the scale. The domain can be defined directly as an array of values (a quantitative range or list of ordinal values) or determined dynamically from the data. In the example above, the minimum and maximum values for the field `data.y` from the data set named `table` are used as the domain. By default, quantitative scales also automatically include the zero value. To disable this feature, include the property `"zero": false` in the scale definition.
+The `domain` property determines the input domain for the scale. The domain can be defined directly as an array of values (a quantitative range or list of ordinal values) or determined dynamically from the data. In the example above, the minimum and maximum values for the field `y` from the data set named `table` are used as the domain. By default, quantitative scales also automatically include the zero value. To disable this feature, include the property `"zero": false` in the scale definition.
 
 Finally, notice that the Y scale includes the property `"nice": true`. This optional property tells Vega that the scale domain can be made "nice" so that it is more human-friendly and readable. For example, if the raw data domain is `[0, 94.345]`, it is made "nicer" as `[0, 100]`.
 
@@ -158,9 +158,9 @@ Every mark must have a `type` property, which determines which kind of mark (rec
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":"data.x"},
+          "x": {"scale":"x", "field":"x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"data.y"},
+          "y": {"scale":"y", "field":"y"},
           "y2": {"scale":"y", "value":0}
         },
         "update": { "fill": {"value":"steelblue"} },
@@ -174,13 +174,13 @@ Visual mark properties, such as position and color, are specified using named _p
 
 Now let's take a closer look at the specific mark definitions in the `enter` set:
 ```json
-          "x": {"scale":"x", "field":"data.x"},
+          "x": {"scale":"x", "field":"x"},
           "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"data.y"},
+          "y": {"scale":"y", "field":"y"},
           "y2": {"scale":"y", "value":0}
 ```
 
-The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"x"` (defined in `scales` above) to the data field `data.x`. Note that there are three very different "x"'s here; make sure you understand the differences!
+The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"x"` (defined in `scales` above) to the data field `x`. Note that there are three very different "x"'s here; make sure you understand the differences!
 
 The `width` property is set to the range band determined by the ordinal scale `x`. Ordinal scales can chop up a spatial range into a set of uniformly sized "bands". Including `"band":true` retrieves the size of the band for the scale. In addition, `"offset":-1` reduces the width by one pixel, to enforce a 1px space between each of the bars.
 
@@ -192,9 +192,9 @@ For more details see the [[Marks]] documentation.
 
 ## Next Steps
 
-You've now worked through a full Vega visualization. Next, we recommend experimenting with and modifying this example. Copy & paste the full specification above into the online __[Vega Editor](http://vega.github.io/vega/editor)__. Can you adjust the scales and axes? Can you change the chart from a vertical bar chart to a horizontal bar chart? Can you visualize a new data set with a similar structure?
+You've now worked through a full Vega visualization. Next, we recommend experimenting with and modifying this example. Copy & paste the full specification above into the online __[Vega Editor](http://vega.github.io/vega-editor/)__. Can you adjust the scales and axes? Can you change the chart from a vertical bar chart to a horizontal bar chart? Can you visualize a new data set with a similar structure?
 
-You should then be ready to explore and modify the other examples included in the __[Vega Editor](http://vega.github.io/vega/editor)__. Many of the more advanced examples include data transforms that organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
+You should then be ready to explore and modify the other examples included in the __[Vega Editor](http://vega.github.io/vega-editor/)__. Many of the more advanced examples include data transforms that organize data elements and perform layouts. As you experiment with different examples, you may find it useful to refer to the documentation for each of the main specification components:
 
 * [[Visualization]] - Top-level visualization properties.
 * [[Data]] - Define and load data to visualize.

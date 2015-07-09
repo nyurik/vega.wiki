@@ -12,9 +12,9 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 * __title__ - [String] A title for the axis (none by default).
 * __titleOffset__ - [Number] The offset (in pixels) from the axis at which to place the title.
 * __format__ - [String] The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).
-* __ticks__ - [Number] A desired number of ticks. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.
+* __ticks__ - [Number] A desired number of ticks, for axes visualizing quantitative scales. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.
 * __values__ - [Array] Explicitly set the visible axis tick values.
-* __subdivide__ - [Number] If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision).
+* __subdivide__ - [Number] If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision). Only applicable for axes visualizing quantitative scales. 
 * __tickPadding__ [Number] The padding, in pixels, between ticks and text labels.
 * __tickSize__ - [Number] The size, in pixels, of major, minor and end ticks.
 * __tickSizeMajor__ - [Number] The size, in pixels, of major ticks.
