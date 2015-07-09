@@ -25,11 +25,11 @@ Vega 2.0 no longer stores original data values under the `data` property. As a r
 }]
 ```
 
-Raw data values remain sandboxed from the outside environment. For example, if data values are specified at runtime, any additional properties dervied within Vega (e.g., using data transforms) will not pollute the original data objects. 
+Raw data values remain sandboxed from the outside environment. For example, if data values are specified at runtime, any additional properties derived within Vega (e.g., using data transforms) will not pollute the original data objects. 
 
 ### `index` replaced with `_id`
 
-The `index` field has been removed in favour of an `_id` field, to better support streaming data values. IDs are automatically assigned by Vega to uniquely identify data values, but may not run consecutively.
+The `index` field has been removed in favor of an `_id` field, to better support streaming data values. IDs are automatically assigned by Vega to uniquely identify data values, but may not run consecutively.
 
 ## Data Transforms
 
@@ -60,7 +60,7 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 
 ### Facet
 
-* The `keys` property has been renamed to `groupby`.
+* The `keys` property has been renamed as `groupby`.
 * The `sort` property has been removed. 
 * An additional `summarize` property is available, akin to that found with the `aggregate` transform. It calculates summary statistics over the values *within* each facet, and stores the result on the corresponding facet. 
 * Any/all transforms can now follow a `facet` transform, and will operate over data values representing each facet (i.e., one record per facet).
@@ -69,13 +69,13 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 ### Stack
 
 * A `facet` transform is no longer *required* before a `stack` transform. But, it may still be necessary to create series (as in the `stacked_area` example).
-* For clarity, the `point` property has been renamed to `groupby`.
+* For clarity, the `point` property has been renamed as `groupby`.
 * Similarly, the `height` property is now `field`.
 * The `order` property has been removed.
 
 ### Visual Encoding Transforms
 
-For consistency, the `value` property of the `geopath`, `pie`, and `treemap` layouts has been renamed to `field`. The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values.
+For consistency, the `value` property of the `geopath`, `pie`, and `treemap` layouts has been renamed as `field`. The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values.
 
 * `force`
   * `x` &rarr; `layout_x`
