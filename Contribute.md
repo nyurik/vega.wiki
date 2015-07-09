@@ -8,8 +8,10 @@ Interested in helping to improve Vega? This page provides a (non-comprehensive) 
 
 * Improve damage-redraw for Canvas rendering in [vega-scenegraph](http://github.com/vega/vega-scenegraph). When the CanvasRenderer is handed a list of modified ("dirty") items, it simply unions their bounding boxes to determine the redraw region. A smarter approach might (efficiently!) identify disjoint regions and re-render them separately. How might this improve rendering performance?
 
+* Extend the specification of datasets to supporting polling API endpoints periodically, a la [Cubism.js](https://square.github.io/cubism/).
+
+* Develop a module system for Vega specifications. Several of the examples reuse similar interaction techniques (e.g., brushing, panning, zooming) or dataset and mark definitions (e.g., [crossfilter](http://vega.github.io/vega-editor/?spec=crossfilter)). A module system could reduce the amount of duplication within a specification by enabling reuse and remixing of snippets of Vega specifications. 
+
 * Develop a [WebGL](https://en.wikipedia.org/wiki/WebGL) renderer for the Vega scenegraph.
 
 * Add more efficient handling of loaded data files. Currently, a file is loaded for every request made, even if the same file has been previously loaded. First run tests to see how effective browser-level caching is at servicing duplicate requests. If warranted, build a Vega-specific data manager that prevents unnecessary duplicate loads.
-
-
