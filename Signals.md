@@ -10,7 +10,7 @@ A signal definition, and it's use in the rest of a specification, looks somethin
     "name": "indexDate",
     "streams": [{
       "type": "mousemove", 
-      "expr": "event.vgX", 
+      "expr": "eventX()", 
       "scale": {"name": "x", "invert": true}
     }]
   }],
@@ -54,13 +54,19 @@ Signal values can be determined in one of two ways: purely by other signals, or 
 To have interaction events (e.g., `mousedown`, or `touchmove`) trigger changes in signal values, an additional __streams__ property must be defined as an array of objects with the following properties:
 
 * __type__ [[EventSelector](#event-stream-selectors)] - A string that uses the [event selector syntax](#event-stream-selectors). 
-* __expr__ [[Expression](Expressions)] - A string containing an expression (in JavaScript syntax) that is reevaluated every time the specified events occur. `event` and `datum` variables are available for use here, corresponding to the captured DOM event and the data object backing the event's target item. For events that occur within the visualization, the `event` variable contains the following custom properties:
+* __expr__ [[Expression](Expressions)] - A string containing an expression (in JavaScript syntax) that is reevaluated every time the specified events occur. `event` and `datum` variables are available for use here, corresponding to the captured DOM event and the data object backing the event's target item. For events that occur within the visualization, the following special event functions are also available:
   
-  * _vgX_ [Number] - An x-coordinate relative to the visualization container element.
-  * _vgY_ [Number] - A y-coordinate relative to the visualization container element.
-  * _vgItem_ [Item] - The event target item within the Vega scenegraph. 
+  * _eventX_ [Number] - An x-coordinate relative to the visualization container element.
+  * _eventY_ [Number] - A y-coordinate relative to the visualization container element.
+  * _eventXY_ [Number] - Combining the above two functions into an object with `x` and `y` properties.
+  * _eventItem_ [Item] - The event target item within the Vega scenegraph. 
+  * _eventGroup_ [Item] - The target's enclosing group mark item within the Vega scenegraph.
 
-  Similar properties are calculated for any named groups that contain the target item. For example, if a rectangle mark item in the following specification was clicked
+  `eventGroup` takes an optional _name_ argument to return a named ancestor group mark item. Only named ancestors of the event target are addressable here. 
+
+  Similarly, the `eventX`, `eventY`, and `eventXY` take an optional argument that can either be the _name_ or scenegraph _item_ of an enclosing ancestor. If provided, coordinates are translated to the given group's coordinates. 
+
+  For example, if a rectangle mark item in the following specification was clicked
   ```json
   {
     "marks": [{
@@ -78,7 +84,8 @@ To have interaction events (e.g., `mousedown`, or `touchmove`) trigger changes i
     }]
   }
   ```
-  the `event` variable would contain the following custom properties: _vgX, vgY, vgItem, vgFooX, vgFooY, vgFooItem, vgBarX, vgBarY, vgBarItem_. As expected, the _x_ and _y_ properties provide relative positions with respect to the corresponding group, which is available via the _item_ property.
+  `eventItem` would return the specific rectangle that was clicked. `eventGroup()` would return the enclosing group mark item (`bar`), and `eventGroup('foo')` would return its parent. `eventX` and the others would return the position of the click relative to the entire visualization, whereas `eventX('foo')` would return the position of the click within the `foo` group mark. 
+
 * __scale__ [[ScopedScaleRef](#scoped-scale-references)] - A scale transform to apply to the expression. This can be particularly useful for inverting expression values (i.e., moving them from visual/pixel space to data space).
 
 ## Event Stream Selectors
@@ -92,9 +99,9 @@ Event selectors specify the sequence of events ("event stream") that must occur 
   * _@markName_ - Filters for events that occur on marks with the given name. For example, `@cell:mousemove` captures all `mousemove` events that occur within the mark named `cell`.
   * _CSS selector_ - The full gamut of CSS selectors can be used to capture events on elements that exist outside the visualization. D3 is used to capture these events, and the custom `vg` properties, described above, are not available as part of the `event`. For example `#header:mouseover` captures `mouseover` events that occur on the HTML element with ID `header`.
 
-* eventStream<b>[filterExpr]</b> - Filters for events that match the given expression. The filter expression is specified using normal JavaScript syntax, and the `event` and `datum` variables are also available. Multiple expressions can also be specified. For example, `mousedown[event.vgX > 5][event.vgY < 100]` captures `mousedown` events which occur at least 5px horizontally, and no more than 100px vertically within the visualization. 
+* eventStream<b>[filterExpr]</b> - Filters for events that match the given expression. The filter expression is specified using normal JavaScript syntax, and the `event` and `datum` variables are also available. Multiple expressions can also be specified. For example, `mousedown[eventX() > 5][eventY() < 100]` captures `mousedown` events which occur at least 5px horizontally, and no more than 100px vertically within the visualization. 
 
-* streamA<b>,</b> streamB - Merges individual event streams into a single stream with the constituent events interleaved correctly. For example, `@cell:mousemove, mousedown[event.vgX > 5][event.vgY < 100]` produces a single stream of `@cell:mousemove` and `mousedown[event.vgX > 5][event.vgY < 100]` events, interleaved as they occur. 
+* streamA<b>,</b> streamB - Merges individual event streams into a single stream with the constituent events interleaved correctly. For example, `@cell:mousemove, mousedown[eventX() > 5][eventY() < 100]` produces a single stream of `@cell:mousemove` and `mousedown[eventX() > 5][eventY() < 100]` events, interleaved as they occur. 
 
 * <b>[streamA, streamB] > </b> streamC - Captures _streamC_ events that occur between _streamA_ and _streamB_. For example, `[mousedown, mouseup] > mousemove` describes a stream of `mousemove` events that occur between a `mousedown` and a `mouseup`, otherwise known as a "drag" stream. 
 
@@ -116,7 +123,7 @@ For example, in the following specification, the group mark named `cell` is capt
     {
       "name": "cell",
       "streams": [
-        {"type": "@cell:mousedown", "expr": "event.vgCellItem"}
+        {"type": "@cell:mousedown", "expr": "eventGroup('cell')"}
       ]
     },
     {
@@ -125,7 +132,7 @@ For example, in the following specification, the group mark named `cell` is capt
       "streams": [
         {
           "type": "mousedown", 
-          "expr": "event.vgX",
+          "expr": "eventX()",
           "scale": {"name": "x", "scope": {"signal": "cell"}, "invert": true}
         }
       ]
@@ -170,7 +177,7 @@ Dot notation can also be used to access nested signal values. For example,
     {
       "name": "brush_start",
       "init": {"x": 0, "y": 0},
-      "streams": [{"type": "mousedown", "expr": "{x: event.vgX, y: event.vgY}"}]
+      "streams": [{"type": "mousedown", "expr": "{x: eventX(), y: eventY()}"}]
     }
   ],
 
