@@ -97,7 +97,7 @@ Event selectors specify the sequence of events ("event stream") that must occur 
 * <b>target:</b>eventType - Filters for only events that occur on the given target. The following targets are recognized:
   * _markType_  - Filters for events that occur on mark instances of the given type. All supported [[mark types|Marks]] are available. For example, `rect:mousedown` captures all `mousedown` events that occur on rect marks.
   * _@markName_ - Filters for events that occur on marks with the given name. For example, `@cell:mousemove` captures all `mousemove` events that occur within the mark named `cell`.
-  * _CSS selector_ - The full gamut of CSS selectors can be used to capture events on elements that exist outside the visualization. D3 is used to capture these events, and the custom `vg` properties, described above, are not available as part of the `event`. For example `#header:mouseover` captures `mouseover` events that occur on the HTML element with ID `header`.
+  * _CSS selector_ - The full gamut of CSS selectors can be used to capture events on elements that exist outside the visualization. D3 is used to capture these events, and the custom event functions, described above, are not available. For example `#header:mouseover` captures `mouseover` events that occur on the HTML element with ID `header`.
 
 * eventStream<b>[filterExpr]</b> - Filters for events that match the given expression. The filter expression is specified using normal JavaScript syntax, and the `event` and `datum` variables are also available. Multiple expressions can also be specified. For example, `mousedown[eventX() > 5][eventY() < 100]` captures `mousedown` events which occur at least 5px horizontally, and no more than 100px vertically within the visualization. 
 
