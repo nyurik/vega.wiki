@@ -69,7 +69,7 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 * A `facet` transform is no longer *required* before a `stack` transform. But, it may still be necessary to create series (as in the `stacked_area` example).
 * For clarity, the `point` property has been renamed as `groupby`.
 * Similarly, the `height` property is now `field`.
-* The `order` property has been removed.
+* The `order` property has been replaced by the `sortby` property.
 
 ### Visual Encoding Transforms
 
