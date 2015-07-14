@@ -42,7 +42,7 @@ bin/vg2svg examples/spec/arc.json | svg2pdf > arc.pdf
 
 ## Using Vega in node.js Projects
 
-To include Vega in a node project, first install it from the command line using npm (`npm install vega`) or by including `"vega"` (version 1.2.0 or higher) among the installed dependencies in your package.json file. In your node.js JavaScript code, import Vega using `require("vega")`.
+To include Vega in a node project, first install it from the command line using npm (`npm install vega`) or by including `"vega"` among the installed dependencies in your package.json file. In your node.js JavaScript code, import Vega using `require('vega')`.
 
 ### Headless Rendering
 
