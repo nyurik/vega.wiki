@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
 
-This tutorial is intended to introduce you to the basics of Vega. We'll look at a bar chart and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
+This tutorial is intended to introduce you to the basics of Vega. We'll look at a bar chart with tooltips, and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
 
 ## Bar Chart Specification
 
@@ -25,13 +25,29 @@ Here is the Vega specification that defines this bar chart. First take a look ov
       ]
     }
   ],
+  "signals": [
+    {
+      "name": "tooltip",
+      "init": {},
+      "streams": [
+        {"type": "rect:mouseover", "expr": "datum"},
+        {"type": "rect:mouseout", "expr": "{}"}
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "name": "tooltip", "type": "==", 
+      "operands": [{"signal": "tooltip._id"}, {"arg": "id"}]
+    }
+  ],
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"x"}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"y"}}
+    {"name": "x", "type": "ordinal", "range": "width", "domain": {"data":"table", "field":"x"}},
+    {"name": "y", "range": "height", "nice": true, "domain": {"data":"table", "field":"y"}}
   ],
   "axes": [
-    {"type":"x", "scale":"x"},
-    {"type":"y", "scale":"y"}
+    {"type": "x", "scale": "x"},
+    {"type": "y", "scale": "y"}
   ],
   "marks": [
     {
@@ -46,6 +62,33 @@ Here is the Vega specification that defines this bar chart. First take a look ov
         },
         "update": { "fill": {"value":"steelblue"} },
         "hover": { "fill": {"value":"red"} }
+      }
+    },
+    {
+      "type": "text",
+      "properties": {
+        "enter": {
+          "align": {"value": "center"},
+          "fill": {"value": "#333"}
+        },
+        "update": {
+          "x": {"scale": "x", "signal": "tooltip.x"},
+          "dx": {"scale": "x", "band": true, "mult": 0.5},
+          "y": {"scale": "y", "signal": "tooltip.y", "offset": -5},
+          "text": {"signal": "tooltip.y"},
+          "fillOpacity": {
+            "rule": [
+              {
+                "predicate": {
+                  "name": "tooltip",
+                  "id": {"value": null}
+                },
+                "value": 0
+              },
+              {"value": 1}
+            ]
+          }
+        }
       }
     }
   ]
@@ -189,6 +232,91 @@ The second two properties (`y` and `y2`) determine the vertical position and hei
 In addition to standard graphical marks (rectangles, arcs, plotting symbols, etc), Vega also supports nested marks through the special `group` mark type. Groups are marks that can contain other marks, and can be used to visualize nested data (e.g., hierarchical data created with a data `transform`) and create [small multiple displays](http://en.wikipedia.org/wiki/Small_multiple). If nested data is provided, one group element is created for each top-level data set. The data is then recursively passed down to children marks within the group. Groups can also include custom `scales` and `axes` definitions that are specific to a group instance and its backing data.
 
 For more details see the [[Marks]] documentation.
+
+## Tooltip Interaction
+
+The `signals` and `predicates` properties define the tooltip interaction technique. 
+
+```json
+  "signals": [
+    {
+      "name": "tooltip",
+      "init": {},
+      "streams": [
+        {"type": "rect:mouseover", "expr": "datum"},
+        {"type": "rect:mouseout", "expr": "{}"}
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "name": "ifTooltip", "type": "==", 
+      "operands": [{"signal": "tooltip._id"}, {"arg": "id"}]
+    }
+  ]
+```
+
+[[Signals]] can be thought of as "dynamic variables" -- expressions that are automatically reevaluated when other signal values change, or when DOM events occur. Each signal must have a unique `name` and an initial value (`init`); subsequent properties define how this value might change. With this example, the value of the `tooltip` signal changes in response to `mouseover` and `mouseout` events that occur on `rect` marks (see [Event Stream Selectors](https://github.com/vega/vega/wiki/Signals#event-stream-selectors)). Every time these events occur, the corresponding expression is evaluated and set as the `tooltip` value. Thus, when the mouse pointer is moved over a rectangle mark, `tooltip` is equal to the mark's backing data value; when the pointer is moved off the rectangle, `tooltip` is an empty object. 
+
+Signals can be used throughout a specification -- for example, they can be directly used to specify the properties of [[Data Transforms]], [[Scales]] and mark visual properties. For more details, see the [[Signals]] documentation. 
+
+In this example, the `tooltip` signal is used to define an interactive selection known as a "predicate." Predicates must also be uniquely named, and they specify a condition that identifies members of the selection. In this example, the `ifTooltip` predicate evaluates to `true` if the `_id` field of the `tooltip` signal is equal to a given argument. For more details, see the [[Predicates]] documentation. 
+
+The final step is to use the `ifTooltip` selection to dynamically display the correct tooltip text mark:
+
+```json
+{
+  "marks": [
+    ...
+    {
+      "type": "text",
+      "properties": {
+        "enter": {
+          "align": {"value": "center"},
+          "fill": {"value": "#333"}
+        },
+        "update": {
+          "x": {"scale": "x", "signal": "tooltip.x"},
+          "dx": {"scale": "x", "band": true, "mult": 0.5},
+          "y": {"scale": "y", "signal": "tooltip.y", "offset": -5},
+          "text": {"signal": "tooltip.y"},
+          "fillOpacity": {
+            "rule": [
+              {
+                "predicate": {
+                  "name": "ifTooltip",
+                  "id": {"value": null}
+                },
+                "value": 0
+              },
+              {"value": 1}
+            ]
+          }
+        }
+      }
+    }
+```
+
+Here, a single text mark instance serves as our tooltip text. Its position and text value are based on the `tooltip` signal. However, to only show the tooltip text when the mouse pointer is over a rectangle, we use the `ifTooltip` predicate along with a [production rule](https://github.com/vega/vega/wiki/Marks#production-rules). The `fillOpacity` of the tooltip is determined by an `if-then-else` style chain -- if the `ifTooltip` predicate, with the specified `id = null` argument` evaluates to true, then tooltip is hidden, otherwise it is shown. 
+
+We had also previously discussed the `update` and `hover` property sets that set the fill color of the rectangle mark -- red on hover, and blue otherwise. We could also use the `ifTooltip` predicate to express this within a single property set instead:
+
+```json
+"update": {
+  "fill": {
+    "rule": [
+      {
+        "predicate": {
+          "name": "tooltip",
+          "id": {"field": "_id"}
+        },
+        "value": "red"
+      },
+      {"value": "steelblue"}
+    ]
+  }
+}
+```
 
 ## Next Steps
 
