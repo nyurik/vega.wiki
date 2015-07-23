@@ -12,7 +12,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
     <script src="http://vega.github.io/vega-editor/vendor/d3.min.js"></script>
     <script src="http://vega.github.io/vega-editor/vendor/d3.geo.projection.min.js"></script>
     <script src="http://vega.github.io/vega-editor/vendor/topojson.js"></script>
-    <script src="http://vega.github.io/vega/vega.js"></script>
+    <script src="http://vega.github.io/vega/vega.min.js"></script>
   </head>
   <body>
     <div id="vis"></div>
