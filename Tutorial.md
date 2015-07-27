@@ -276,9 +276,9 @@ The `signals` and `predicates` properties define the tooltip interaction techniq
   ]
 ```
 
-[[Signals]] can be thought of as "dynamic variables" -- expressions that are automatically reevaluated when other signal values change, or when DOM events occur. Each signal must have a unique `name` and an initial value (`init`); subsequent properties define how this value might change. With this example, the value of the `tooltip` signal changes in response to `mouseover` and `mouseout` events that occur on `rect` marks (see [Event Stream Selectors](https://github.com/vega/vega/wiki/Signals#event-stream-selectors)). Every time these events occur, the corresponding expression is evaluated and set as the `tooltip` value. Thus, when the mouse pointer is moved over a rectangle mark, `tooltip` is equal to the mark's backing data value; when the pointer is moved off the rectangle, `tooltip` is an empty object. 
+[[Signals]] can be thought of as "dynamic variables": expressions that are automatically reevaluated when other signal values change, or when DOM events occur. Each signal must have a unique `name` and an initial value (`init`); subsequent properties define how this value might change. With this example, the value of the `tooltip` signal changes in response to `mouseover` and `mouseout` events that occur on `rect` marks (see [Event Stream Selectors](https://github.com/vega/vega/wiki/Signals#event-stream-selectors)). Every time these events occur, the corresponding expression is evaluated and set as the `tooltip` value. Thus, when the mouse pointer is moved over a rectangle mark, `tooltip` is equal to the mark's backing data value; when the pointer is moved off the rectangle, `tooltip` is an empty object. 
 
-Signals can be used throughout a specification -- for example, they can be directly used to specify the properties of [[Data Transforms]], [[Scales]] and mark visual properties. For more details, see the [[Signals]] documentation. 
+Signals can be used throughout a specification. For example, they can be directly used to specify the properties of [[Data Transforms]], [[Scales]] and mark visual properties. For more details, see the [[Signals]] documentation. 
 
 In this example, the `tooltip` signal is used to define an interactive selection known as a "predicate." Predicates must also be uniquely named, and they specify a condition that identifies members of the selection. In this example, the `ifTooltip` predicate evaluates to `true` if the `_id` field of the `tooltip` signal is equal to a given argument, here named `"id"`. For more details, see the [[Predicates]] documentation. 
 
@@ -314,9 +314,9 @@ The final step is to use the `ifTooltip` selection to dynamically display the co
     }
 ```
 
-Here, a single text mark instance serves as our tooltip text (when the `from` property of the mark definition is omitted, a single "dummy" datum is used by default). The position and text value are based on the `tooltip` signal. However, to only show the tooltip text when the mouse pointer is over a rectangle, we use the `ifTooltip` predicate along with a [production rule](https://github.com/vega/vega/wiki/Marks#production-rules). The `fillOpacity` of the tooltip is determined by an `if-then-else` style chain -- if the `ifTooltip` predicate evaluates to true (that is, if the `_id` field of the tooltip signal is null, then the tooltip text is fully transparent, otherwise it is opaque. 
+Here, a single text mark instance serves as our tooltip text (when the `from` property of the mark definition is omitted, a single "dummy" datum is used by default). The position and text value are based on the `tooltip` signal. However, to only show the tooltip text when the mouse pointer is over a rectangle, we use the `ifTooltip` predicate along with a [production rule](https://github.com/vega/vega/wiki/Marks#production-rules). The `fillOpacity` of the tooltip is determined by an `if-then-else` style chain: if the `ifTooltip` predicate evaluates to true (that is, if the `_id` field of the tooltip signal is null, then the tooltip text is fully transparent, otherwise it is opaque. 
 
-We had also previously discussed the `update` and `hover` property sets that set the fill color of the rectangle mark -- red on hover, and blue otherwise. We could also use the `ifTooltip` predicate to express this within a single property set instead:
+We had also previously discussed the `update` and `hover` property sets that set the fill color of the rectangle mark: red on hover and blue otherwise. We could also use the `ifTooltip` predicate to express this within a single property set instead:
 
 ```json
 "update": {
