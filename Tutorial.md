@@ -93,7 +93,7 @@ Here is the Vega specification that defines this bar chart. First take a look ov
           "fillOpacity": {
             "rule": [
               {
-                "predicate": { "name": "tooltip", "id": {"value": null} },
+                "predicate": {"name": "tooltip", "id": {"value": null}},
                 "value": 0
               },
               {"value": 1}
@@ -304,7 +304,7 @@ The final step is to use the `ifTooltip` selection to dynamically display the co
           "fillOpacity": {
             "rule": [
               {
-                "predicate": { "name": "ifTooltip", "id": {"value": null} },
+                "predicate": {"name": "ifTooltip", "id": {"value": null}},
                 "value": 0
               },
               {"value": 1}
@@ -324,7 +324,7 @@ We had also previously discussed the `update` and `hover` property sets that set
   "fill": {
     "rule": [
       {
-        "predicate": { "name": "tooltip", "id": {"field": "_id"} },
+        "predicate": {"name": "tooltip", "id": {"field": "_id"}},
         "value": "red"
       },
       {"value": "steelblue"}
