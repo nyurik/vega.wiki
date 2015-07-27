@@ -93,10 +93,7 @@ Here is the Vega specification that defines this bar chart. First take a look ov
           "fillOpacity": {
             "rule": [
               {
-                "predicate": {
-                  "name": "tooltip",
-                  "id": {"value": null}
-                },
+                "predicate": { "name": "tooltip", "id": {"value": null} },
                 "value": 0
               },
               {"value": 1}
