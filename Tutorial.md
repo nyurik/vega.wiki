@@ -15,16 +15,24 @@ Here is the Vega specification that defines this bar chart. First take a look ov
   "width": 400,
   "height": 200,
   "padding": {"top": 10, "left": 30, "bottom": 20, "right": 10},
+
   "data": [
     {
       "name": "table",
       "values": [
-        {"x":"A", "y":28}, {"x":"B", "y":55}, {"x":"C", "y":43},
-        {"x":"D", "y":91}, {"x":"E", "y":81}, {"x":"F", "y":53},
-        {"x":"G", "y":19}, {"x":"H", "y":87}, {"x":"I", "y":52}
+        {"category":"A", "amount":28},
+        {"category":"B", "amount":55},
+        {"category":"C", "amount":43},
+        {"category":"D", "amount":91},
+        {"category":"E", "amount":81},
+        {"category":"F", "amount":53},
+        {"category":"G", "amount":19},
+        {"category":"H", "amount":87},
+        {"category":"I", "amount":52}
       ]
     }
   ],
+
   "signals": [
     {
       "name": "tooltip",
@@ -35,33 +43,39 @@ Here is the Vega specification that defines this bar chart. First take a look ov
       ]
     }
   ],
+
   "predicates": [
     {
       "name": "tooltip", "type": "==", 
       "operands": [{"signal": "tooltip._id"}, {"arg": "id"}]
     }
   ],
+
   "scales": [
-    {"name": "x", "type": "ordinal", "range": "width", "domain": {"data":"table", "field":"x"}},
-    {"name": "y", "range": "height", "nice": true, "domain": {"data":"table", "field":"y"}}
+    { "name": "xscale", "type": "ordinal", "range": "width",
+      "domain": {"data": "table", "field": "category"} },
+    { "name": "yscale", "range": "height", "nice": true,
+      "domain": {"data": "table", "field": "amount"} }
   ],
+
   "axes": [
-    {"type": "x", "scale": "x"},
-    {"type": "y", "scale": "y"}
+    { "type": "x", "scale": "xscale" },
+    { "type": "y", "scale": "yscale" }
   ],
+
   "marks": [
     {
       "type": "rect",
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":"x"},
-          "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"y"},
-          "y2": {"scale":"y", "value":0}
+          "x": {"scale": "xscale", "field": "category"},
+          "width": {"scale": "xscale", "band": true, "offset": -1},
+          "y": {"scale": "yscale", "field": "amount"},
+          "y2": {"scale": "yscale", "value":0}
         },
-        "update": { "fill": {"value":"steelblue"} },
-        "hover": { "fill": {"value":"red"} }
+        "update": { "fill": {"value": "steelblue"} },
+        "hover": { "fill": {"value": "red"} }
       }
     },
     {
@@ -72,10 +86,10 @@ Here is the Vega specification that defines this bar chart. First take a look ov
           "fill": {"value": "#333"}
         },
         "update": {
-          "x": {"scale": "x", "signal": "tooltip.x"},
-          "dx": {"scale": "x", "band": true, "mult": 0.5},
-          "y": {"scale": "y", "signal": "tooltip.y", "offset": -5},
-          "text": {"signal": "tooltip.y"},
+          "x": {"scale": "xscale", "signal": "tooltip.category"},
+          "dx": {"scale": "xscale", "band": true, "mult": 0.5},
+          "y": {"scale": "yscale", "signal": "tooltip.amount", "offset": -5},
+          "text": {"signal": "tooltip.amount"},
           "fillOpacity": {
             "rule": [
               {
@@ -109,19 +123,25 @@ Though not shown here, one can use the `viewport` property to determine the visi
 
 ## Data
 
-The `data` property is an array of data definitions. Each entry in the data array must be an object with a unique `name` for the data set. As shown here, data can be directly defined inline using the `values` property. In this example, we have an array of data objects with `x` (a string label) and `y` (a number) fields.
+The `data` property is an array of data definitions. Each entry in the data array must be an object with a unique `name` for the data set. As shown here, data can be directly defined inline using the `values` property. In this example, we have an array of data objects with `category` (a string label) and `amount` (a number) fields.
 
 ```json
   "data": [
-    {
-      "name": "table",
-      "values": [
-        {"x":"A", "y":28}, {"x":"B", "y":55}, {"x":"C", "y":43},
-        {"x":"D", "y":91}, {"x":"E", "y":81}, {"x":"F", "y":53},
-        {"x":"G", "y":19}, {"x":"H", "y":87}, {"x":"I", "y":52}
-      ]
-    }
-  ],
+      {
+        "name": "table",
+        "values": [
+          {"category":"A", "amount":28},
+          {"category":"B", "amount":55},
+          {"category":"C", "amount":43},
+          {"category":"D", "amount":91},
+          {"category":"E", "amount":81},
+          {"category":"F", "amount":53},
+          {"category":"G", "amount":19},
+          {"category":"H", "amount":87},
+          {"category":"I", "amount":52}
+        ]
+      }
+    ],
 ```
 
 In Vega specifications, data can be:
@@ -131,7 +151,7 @@ In Vega specifications, data can be:
 
 Only _one_ of the `values`, `url` or `source` properties may be defined.
 
-When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a container object. As a result, fields of the raw data such as `x` or `y` above are then referenced as `x` or `y`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"index"`, which is a 0-based index based on the order of objects in the input data.
+When a data set is loaded into Vega, it is also further processed. Each individual data object (or "datum") is wrapped within a new object, such that the new object inherits from the original data object (note: internally this is done using [prototypal inheritance](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain) via [Object.create](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create)). As a result, fields of the raw data such as `category` or `amount` can still be referenced as `category` or `amount`. The container object can be extended with additional fields, such as the results of layout or statistics calculations. This allows new data fields to be added without modifying the input data. For example, each container object includes a field `"_id"`, which is a unique id assigned to the datum by Vega.
 
 Data sets in Vega can also be modified using a collection of [[Data Transforms]] such as filter, grouping, statistics and layout operations. Transformations are specified using the `transform` property, which takes an array of transform definitions.
 
@@ -143,8 +163,10 @@ Scale functions map data values to visual values, such as pixel positions or col
 
 ```json
   "scales": [
-    {"name":"x", "type":"ordinal", "range":"width", "domain":{"data":"table", "field":"x"}},
-    {"name":"y", "range":"height", "nice":true, "domain":{"data":"table", "field":"y"}}
+    { "name": "xscale", "type": "ordinal", "range": "width",
+      "domain": {"data": "table", "field": "category"} },
+    { "name": "yscale", "range": "height", "nice": true,
+      "domain": {"data": "table", "field": "amount"} }
   ],
 ```
 
@@ -154,7 +176,7 @@ Note that each scale definition should have a unique name. (Actually, to be prec
 
 The `range` settings of `"width"` and `"height"` are conveniences provided by Vega, and in this case map to the arrays `[0, 400]` and `[0, 200]`, as defined by the size of the visualization. Ranges can also be defined explicitly as arrays of values: two-element numerical arrays should be used for spatial mappings, longer arrays (e.g., of RGB hex values like `"#ffa804"`) can be used for ordinal mappings such as color palettes.
 
-The `domain` property determines the input domain for the scale. The domain can be defined directly as an array of values (a quantitative range or list of ordinal values) or determined dynamically from the data. In the example above, the minimum and maximum values for the field `y` from the data set named `table` are used as the domain. By default, quantitative scales also automatically include the zero value. To disable this feature, include the property `"zero": false` in the scale definition.
+The `domain` property determines the input domain for the scale. The domain can be defined directly as an array of values (a quantitative range or list of ordinal values) or determined dynamically from the data. In the example above, the minimum and maximum values for the field `amount` from the data set named `table` are used as the domain. By default, quantitative scales also automatically include the zero value. To disable this feature, include the property `"zero": false` in the scale definition.
 
 Finally, notice that the Y scale includes the property `"nice": true`. This optional property tells Vega that the scale domain can be made "nice" so that it is more human-friendly and readable. For example, if the raw data domain is `[0, 94.345]`, it is made "nicer" as `[0, 100]`.
 
@@ -166,8 +188,8 @@ Axes visualize scales using ticks and labels that can help viewers interpret a c
 
 ```json
   "axes": [
-    {"type":"x", "scale":"x"},
-    {"type":"y", "scale":"y"}
+    { "type": "x", "scale": "xscale" },
+    { "type": "y", "scale": "yscale" }
   ],
 ```
 
@@ -177,12 +199,13 @@ Now let's look at how we might further customize the axes:
 
 ```json
   "axes": [
-    {"type":"x", "scale":"x"},
-    {"type":"y", "scale":"y", "ticks":5, "orient":"right", "offset":6}
+    { "type": "x", "scale": "xscale" },
+    { "type": "y", "scale": "yscale",
+      "ticks": 5, "orient": "right", "offset": 6 }
   ],
 ```
 
-Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks":5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient":"right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset":6` adjusts the axis position, in this case moving it to the right by 6 pixels. Here's what the modified visualization looks like:
+Here we've adjusted the Y axis in multiple ways, resulting in the modified chart shown below. By setting `"ticks": 5`, we've requested that the axis show roughly five tick marks, rather than the ten or so shown previously. By setting `"orient": "right"`, we've requested that the axis be placed on the right side of the chart, rather than the default left position. Finally, setting `"offset": 6` adjusts the axis position, in this case moving it to the right by 6 pixels. Here's what the modified visualization looks like:
 
 ![Vega Bar Chart](http://vega.github.io/vega/images/bar2.png)
 
@@ -201,33 +224,33 @@ Every mark must have a `type` property, which determines which kind of mark (rec
       "from": {"data":"table"},
       "properties": {
         "enter": {
-          "x": {"scale":"x", "field":"x"},
-          "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"y"},
-          "y2": {"scale":"y", "value":0}
+          "x": {"scale": "xscale", "field": "category"},
+          "width": {"scale": "xscale", "band": true, "offset": -1},
+          "y": {"scale": "yscale", "field": "amount"},
+          "y2": {"scale": "yscale", "value":0}
         },
-        "update": { "fill": {"value":"steelblue"} },
-        "hover": { "fill": {"value":"red"} }
+        "update": { "fill": {"value": "steelblue"} },
+        "hover": { "fill": {"value": "red"} }
       }
-    }
-  ]
+    },
+    ...
 ```
 
 Visual mark properties, such as position and color, are specified using named _property sets_ defined within the `properties` property. The standard property sets are the `enter` set (for properties that should be set when the mark is first created), the `exit` set (for property settings when a mark is about to be removed), the `update` set (to update settings upon changes), and the `hover` set (to set properties upon mouse hover). In the example above, the `enter` set is first evaluated, followed by the `update` set, to create the bar chart. Upon mouse over, the `hover` set is evaluated to color the hovered bar in red. When the mouse leaves a bar, the `update` set is evaluated again to return the bar to its original color. Note that if we omit the `update` set, a mouse hover would cause the bar to turn permanently red!
 
 Now let's take a closer look at the specific mark definitions in the `enter` set:
 ```json
-          "x": {"scale":"x", "field":"x"},
-          "width": {"scale":"x", "band":true, "offset":-1},
-          "y": {"scale":"y", "field":"y"},
-          "y2": {"scale":"y", "value":0}
+          "x": {"scale": "xscale", "field": "category"},
+          "width": {"scale": "xscale", "band": true, "offset": -1},
+          "y": {"scale": "yscale", "field": "amount"},
+          "y2": {"scale": "yscale", "value":0}
 ```
 
-The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"x"` (defined in `scales` above) to the data field `x`. Note that there are three very different "x"'s here; make sure you understand the differences!
+The first two properties (`x` and `width`) set the horizontal position and width of the bar. The `x` mark property (the leftmost edge of the bar) is set to the value obtained by applying the scale named `"xscale"` (defined in `scales` above) to the data field `category`.
 
-The `width` property is set to the range band determined by the ordinal scale `x`. Ordinal scales can chop up a spatial range into a set of uniformly sized "bands". Including `"band":true` retrieves the size of the band for the scale. In addition, `"offset":-1` reduces the width by one pixel, to enforce a 1px space between each of the bars.
+The `width` property is set to the range band determined by the ordinal scale `xscale`. Ordinal scales can chop up a spatial range into a set of uniformly sized "bands". Including `"band": true` retrieves the size of the band for the scale. In addition, `"offset": -1` reduces the width by one pixel, to enforce a 1px space between each of the bars.
 
-The second two properties (`y` and `y2`) determine the vertical position and height of the bars. Similar to `x` and `width`, one _could_ use `y` and `height` properties. However, here it is easier to specify the bar heights using two end points: one for the top of the bar (`y`) and one for the bottom of the bar (`y2`). We hardwire the value `0` and pass it through the linear scale named `"y"` to ensure that one edge of each bar is always at zero. It actually does not matter which of `y` or `y2` is greater than the other; Vega will set the positions correctly. You can similarly use `x` and `x2`, which can be useful for creating visualizations such as horizontal bar charts and timelines.
+The second two properties (`y` and `y2`) determine the vertical position and height of the bars. Similar to `x` and `width`, one _could_ use `y` and `height` properties. However, here it is easier to specify the bar heights using two end points: one for the top of the bar (`y`) and one for the bottom of the bar (`y2`). We hardwire the value `0` and pass it through the linear scale named `"yscale"` to ensure that one edge of each bar is always at zero. It actually does not matter which of `y` or `y2` is greater than the other; Vega will set the positions correctly. You can similarly use `x` and `x2`, which can be useful for creating visualizations such as horizontal bar charts and timelines.
 
 In addition to standard graphical marks (rectangles, arcs, plotting symbols, etc), Vega also supports nested marks through the special `group` mark type. Groups are marks that can contain other marks, and can be used to visualize nested data (e.g., hierarchical data created with a data `transform`) and create [small multiple displays](http://en.wikipedia.org/wiki/Small_multiple). If nested data is provided, one group element is created for each top-level data set. The data is then recursively passed down to children marks within the group. Groups can also include custom `scales` and `axes` definitions that are specific to a group instance and its backing data.
 
@@ -248,6 +271,7 @@ The `signals` and `predicates` properties define the tooltip interaction techniq
       ]
     }
   ],
+
   "predicates": [
     {
       "name": "ifTooltip", "type": "==", 
@@ -260,7 +284,7 @@ The `signals` and `predicates` properties define the tooltip interaction techniq
 
 Signals can be used throughout a specification -- for example, they can be directly used to specify the properties of [[Data Transforms]], [[Scales]] and mark visual properties. For more details, see the [[Signals]] documentation. 
 
-In this example, the `tooltip` signal is used to define an interactive selection known as a "predicate." Predicates must also be uniquely named, and they specify a condition that identifies members of the selection. In this example, the `ifTooltip` predicate evaluates to `true` if the `_id` field of the `tooltip` signal is equal to a given argument. For more details, see the [[Predicates]] documentation. 
+In this example, the `tooltip` signal is used to define an interactive selection known as a "predicate." Predicates must also be uniquely named, and they specify a condition that identifies members of the selection. In this example, the `ifTooltip` predicate evaluates to `true` if the `_id` field of the `tooltip` signal is equal to a given argument, here named `"id"`. For more details, see the [[Predicates]] documentation. 
 
 The final step is to use the `ifTooltip` selection to dynamically display the correct tooltip text mark:
 
@@ -276,17 +300,14 @@ The final step is to use the `ifTooltip` selection to dynamically display the co
           "fill": {"value": "#333"}
         },
         "update": {
-          "x": {"scale": "x", "signal": "tooltip.x"},
-          "dx": {"scale": "x", "band": true, "mult": 0.5},
-          "y": {"scale": "y", "signal": "tooltip.y", "offset": -5},
-          "text": {"signal": "tooltip.y"},
+          "x": {"scale": "xscale", "signal": "tooltip.category"},
+          "dx": {"scale": "xscale", "band": true, "mult": 0.5},
+          "y": {"scale": "yscale", "signal": "tooltip.amount", "offset": -5},
+          "text": {"signal": "tooltip.amount"},
           "fillOpacity": {
             "rule": [
               {
-                "predicate": {
-                  "name": "ifTooltip",
-                  "id": {"value": null}
-                },
+                "predicate": { "name": "ifTooltip", "id": {"value": null} },
                 "value": 0
               },
               {"value": 1}
@@ -297,7 +318,7 @@ The final step is to use the `ifTooltip` selection to dynamically display the co
     }
 ```
 
-Here, a single text mark instance serves as our tooltip text. Its position and text value are based on the `tooltip` signal. However, to only show the tooltip text when the mouse pointer is over a rectangle, we use the `ifTooltip` predicate along with a [production rule](https://github.com/vega/vega/wiki/Marks#production-rules). The `fillOpacity` of the tooltip is determined by an `if-then-else` style chain -- if the `ifTooltip` predicate, with the specified `id = null` argument` evaluates to true, then tooltip is hidden, otherwise it is shown. 
+Here, a single text mark instance serves as our tooltip text (when the `from` property of the mark definition is omitted, a single "dummy" datum is used by default). The position and text value are based on the `tooltip` signal. However, to only show the tooltip text when the mouse pointer is over a rectangle, we use the `ifTooltip` predicate along with a [production rule](https://github.com/vega/vega/wiki/Marks#production-rules). The `fillOpacity` of the tooltip is determined by an `if-then-else` style chain -- if the `ifTooltip` predicate evaluates to true (that is, if the `_id` field of the tooltip signal is null, then the tooltip text is fully transparent, otherwise it is opaque. 
 
 We had also previously discussed the `update` and `hover` property sets that set the fill color of the rectangle mark -- red on hover, and blue otherwise. We could also use the `ifTooltip` predicate to express this within a single property set instead:
 
@@ -306,10 +327,7 @@ We had also previously discussed the `update` and `hover` property sets that set
   "fill": {
     "rule": [
       {
-        "predicate": {
-          "name": "tooltip",
-          "id": {"field": "_id"}
-        },
+        "predicate": { "name": "tooltip", "id": {"field": "_id"} },
         "value": "red"
       },
       {"value": "steelblue"}
