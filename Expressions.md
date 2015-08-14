@@ -110,7 +110,7 @@ Here are all top-level functions supported in the Vega expression language, grou
 
 ### Event Functions
 
-These functions are only legal when performing event processing, for example within a signal stream handler. Invoking these functions within an expression for a [filter]() or [formula]() transform will result in an error.
+These functions are only legal when performing event processing, for example within a signal stream handler. Invoking these functions within an expression for a [filter](https://github.com/vega/vega/wiki/Data-Transforms#-filter) and [formula](https://github.com/vega/vega/wiki/Data-Transforms#-formula) transform will result in an error.
 
 * `eventItem` - a zero-argument function that returns the current scenegraph item that is the subject of the event.
 * `eventGroup` - returns the scenegraph group mark item within which the current event has occurred. If not arguments are provided, the immediate parent group is returned. If a group name is provided, returns the ancestor group item with a matching name.
