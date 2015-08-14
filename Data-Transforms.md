@@ -636,16 +636,16 @@ Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The _
 
 _Properties_
 
-* font [String | Field] - The font face to use within the word cloud, or a field containing the font value.
-* fontSize [Number | Field] - The font size for a word, in pixels, or a field containing the size value.
-* fontStyle [String | Field] - The font style (e.g., `"italic"`) to use, or a field containing the style value.
-* fontWeight [String | Field] - The font weight (e.g., `"bold"`) to use, or a field containing the weight value.
-* fontScale [Array&lt;Number&gt; | Null] - The minimum and maximum font size to use. The values of the _fontSize_ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the _fontSize_ values will be used as-is.
-* padding [Number | Array&lt;Number&gt;] - The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
-* rotate [Field] - The data field containing a rotation angle for a word (assumed zero by default).
-* size [Array&lt;Number&gt;] - The dimensions [width, height] of the wordcloud layout.
-* spiral [String] - The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.
-* text [Field] - The data field containing the text to visualize for each datum.
+* __font__ [String | Field] - The font face to use within the word cloud, or a field containing the font value.
+* __fontSize__ [Number | Field] - The font size for a word, in pixels, or a field containing the size value.
+* __fontStyle__ [String | Field] - The font style (e.g., `"italic"`) to use, or a field containing the style value.
+* __fontWeight__ [String | Field] - The font weight (e.g., `"bold"`) to use, or a field containing the weight value.
+* __fontScale__ [Array&lt;Number&gt; | Null] - The minimum and maximum font size to use. The values of the __fontSize__ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the __fontSize__ values will be used as-is.
+* __padding__ [Number | Array&lt;Number&gt;] - The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
+* __rotate__ [Field] - The data field containing a rotation angle for a word (assumed zero by default).
+* __size__ [Array&lt;Number&gt;] - The dimensions [width, height] of the wordcloud layout.
+* __spiral__ [String] - The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.
+* __text__ [Field] - The data field containing the text to visualize for each datum.
 
 _Output_
 
