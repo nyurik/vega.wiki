@@ -179,8 +179,8 @@ Both the _pattern_ and _stopwords_ parameters below are not "raw" regular expres
 
 _Properties_
 * __field__ [Field] - The field containing the text data.
-* __pattern__ [String] - A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern to match in the text. All unique pattern matches will be separately counted. The default value is `[\\w\']+`, which will match contiguous strings of word characters and apostrophes, but no other characters. 
-* __case__ [String] - The case transformation to apply prior to pattern matching. One of `"lower"` (the default), `"upper"` or `"none"`.
+* __pattern__ [String] - A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern to match in the text. All unique pattern matches will be separately counted. The default value is `[\\w\']+`, which will match sequences containing word characters and apostrophes, but no other characters. 
+* __case__ [String] - A lower- or upper-case transformation to apply prior to pattern matching. One of `"lower"` (the default), `"upper"` or `"none"`.
 * __stopwords__ [String] - A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern of text to ignore. For example, the value `"(foo|bar|baz)"` will treat the words `"foo"`, `"bar"` and `"baz"` as stopwords that should be ignored. The default value is the empty string (`""`), indicating no stop words.
 
 _Output_
@@ -193,23 +193,24 @@ _Example_
 {
   "type": "countpattern",
   "field": "comment",
-  "pattern": "\\d+"
+  "pattern": "\\d+",
+  "stopwords": "13"
 }
 ```
-This example counts the occurrences of each digit sequence in the `comment` field.
+This example counts the occurrences of each digit sequence in the `comment` field, except for the number 13.
 
 Running the transform on this input data:
 ```json
 [
   {"comment": "between 12 and 12.43"},
-  {"comment": "43 minutes past 12 o'clock"}
+  {"comment": "43 minutes past 12 o'clock (and 13 seconds)"}
 ]
 ```
 will produce the following output:
 ```json
 [
-  {"text": "12", count: "3"},
-  {"text": "43", count: "2"},
+  {"text": "12", count: 3},
+  {"text": "43", count: 2},
 ]
 ```
 
