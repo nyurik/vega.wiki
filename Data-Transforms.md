@@ -39,7 +39,7 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[aggregate](#-aggregate), [bin](#-bin), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
+[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
 
 -----
 ### ▸ aggregate
