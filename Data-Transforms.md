@@ -39,7 +39,7 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[aggregate](#-aggregate), [bin](#-bin), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [sort](#-sort), [zip](#-zip)
+[aggregate](#-aggregate), [bin](#-bin), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
 
 -----
 ### ▸ aggregate
@@ -212,12 +212,12 @@ _Properties_
 
 _Output_
 
-The __facet__ transform returns a transformed data set organized into facets. Vega uses a standardized data structure for representing hierarchical or faceted data, which consists of a hierarchy of objects with __key__ and __values__ properties.
+The __facet__ transform returns a transformed data set organized into facets. Vega uses a standardized data structure for representing hierarchical or faceted data, which consists of a hierarchy of objects with properties for each key and a `values` array containing all data objects in the facet.
 
 _Example_
 
 ```json
-{"type": "facet", "keys": ["category"]}
+{"type": "facet", "groupby": ["category"]}
 ```
 Facets the data according to the values of the `category` attribute. Given the following input data:
 
@@ -322,7 +322,7 @@ _Properties_
 
 _Output_
 
-The __formula__ transform returns the input data set, with each element extended with the computed formula value.
+The __formula__ transform returns the input data set, with each element extended with the computed formula value on the __field__ property.
 
 _Examples_
 
@@ -335,6 +335,36 @@ This example computes the base-10 logarithm of `x` and stores the result on each
 {"type": "formula", "field": "hr", "expr": "hours(datum.date)"}
 ```
 This example extracts the hour of the `date` field, and stores the result on each datum as the `hr` property.
+
+-----
+### ▸ lookup
+
+Extends a primary data set by looking up values on a secondary data set. In other words, performs a join that adds new properties onto the primary data set only. Lookup accepts one or more key values for the primary data set, each of which are then searched for within a single key field of the secondary data set. If a match is found, the full data object in the secondary data set is added as a property of the primary data set.
+
+_Properties_
+* __on__ [String] - The name of the secondary data set to treat as a lookup table.
+* __onKey__ [Field] - The field in the secondary data set to match against the primary data set. If unspecified, the integer indices of the secondary data set will be used instead.
+* __keys__ [Array&lt;Field&gt;] - An array of one or more key fields in the primary data set to match against the secondary data set.
+* __as__ [Array&lt;String&gt;] - An array of field names in which to store the results of the lookup. This array should have the same length as the _keys_ parameter.
+* __default__ [*] - A default value to use if no matching key value is found. If not specified `undefined` is used as the default value.
+
+_Output_
+
+The __lookup__ transform extends the primary data set with matching records in the secondary (_on_) data set, and stores the value from the secondary data in a field specified by the _as_ parameter. Note that this can result in the need for nested property accessors. For example, if the primary data object `{key: 'a', count: 5}` is use to lookup the object `{id: 'a', value: 3.14}` and the _as_ parameter is `["obj"]`, the result will be: `{key: 'a', count:5, obj: {id: 'a', value: 3.14}}`. To access the extended `value` property, use `obj.value` as the field name.
+
+_Example_
+
+```json
+{
+  "type": "lookup",
+  "on": "unemployment",
+  "onKey": "key",
+  "keys": ["id"],
+  "as": ["value"],
+  "default": null
+}
+```
+This example matches records in the input data with records in the data set named "unemployment", where the values of `id` (primary data) and `key` (secondary data) match. Matching records in the secondary data are added to the primary data in the field named "value".
 
 -----
 ### ▸ sort
@@ -357,6 +387,8 @@ This example sorts a data set in descending order by the value of the `_id` fiel
 
 -----
 ### ▸ zip
+
+_Note:_ The __zip__ transform has been __deprecated__ and will be removed at a future date. Please use the __lookup__ transform instead.
 
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
@@ -402,7 +434,9 @@ Note that the __force__ transform modifies the nodes data only. It does _not_ mo
 _Properties_
 * __links__ [String] - The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.
 * __size__ [Array<Number>] - The dimensions [width, height] of this force layout. Defaults to the width and height of the enclosing data rectangle or group.
-* __iterations__ [Number] - The number of iterations to run the force directed layout. The default value is 500.
+* __bound__ [Boolean] - A flag indicating if the layout should constrain node positions to layout __size__. True by default.
+* __interactive__ [Boolean] - A flag indicating if the layout should run in interactive mode, using an animated layout until convergence. False by default.
+* __iterations__ [Number] - The number of iterations to run the force directed layout when not in __interactive__ mode. The default value is 500.
 * __charge__ [Number | Field] - The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.
 * __linkDistance__ [Number | Field] - Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.
 * __linkStrength__ [Number | Field] - Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.
@@ -410,12 +444,15 @@ _Properties_
 * __theta__ [Number] - The theta parameter for the Barnes-Hut algorithm, which is used to compute charge forces between nodes.
 * __gravity__ [Number] - The strength of the pseudo-gravity force that pulls nodes towards the center of the layout area.
 * __alpha__ [Number] - A "temperature" parameter that determines how much node positions are adjusted at each step.
+* __drag__ [Signal] - A signal value with information about a node that is being interactively dragged. The signal value should take the form of either `{id: tuple_id}` or `{id: tuple_id, x: x_coord, y: y_coord, update: true}`. If only an `id` is specified, the node is treated as fixed, but no other changes are made. If the `x` and `y` coordinates are provided, the node is moved to the given position. If the `update` flag is true, the layout will re-start at the __alpha__ temperature.
+* __fixed__ [String] - The name of a data set containing nodes whose layout should be fixed. This data set may be populated in response to interactions in order to make nodes stay at a specific coordinate.
 
 _Output_
 
 By default, the __force__ transform sets the following values on each node datum:
-  * __layout_x__ - the _x_-coordinate of the current node position.
-  * __layout_y__ - the _y_-coordinate of the current node position.
+* __layout_x__ - the _x_-coordinate of the current node position.
+* __layout_y__ - the _y_-coordinate of the current node position.
+
 These properties may be renamed by specifying an `output` map. For example, `"output": {"x": "xcoord", "y": "ycoord"}`.
 
 _Example_
@@ -445,7 +482,8 @@ _Properties_
 _Output_
 
 By default, the __geo__ transform sets the following values on each datum:
-* __layout_x__, __layout_y__
+* __layout_x__ - the _x_-coordinate of the projection
+* __layout_y__ - the _y_-coordinate of the projection
 
 _Example_
 
@@ -480,7 +518,7 @@ _Properties_
 _Output_
 
 By default, the __geopath__ transform sets the following values on each datum:
-* __layout_path__
+* __layout_path__ - the resulting _path_, as an SVG path string
 
 _Example_
 
@@ -512,7 +550,7 @@ _Properties_
 _Output_
 
 By default, the __linkpath__ transform sets the following values on each datum:
-* __layout_path__
+* __layout_path__ - the resulting _path_, as an SVG path string
 
 _Example_
 
@@ -541,7 +579,9 @@ _Properties_
 _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
-* __layout_start__, __layout_end__, __layout_mid__
+* __layout_start__ - the _start_ angle of the pie slice (in radians)
+* __layout_end__ - the _end_ angle of the pie slice (in radians)
+* __layout_mid__ - the _mid_ angle of the pie slice (in radians)
 
 _Examples_
 
@@ -571,7 +611,9 @@ _Properties_
 _Output_
 
 By default, the __stack__ transform sets the following values on each datum:
-* __layout_start__,  __layout_end__, __layout_mid__
+* __layout_start__ - the _start_ coordinate of the stack
+* __layout_end__ - the _end_ coordinate of the stack
+* __layout_mid__ - the _mid_ coordinate of the stack
 
 _Example_
 
@@ -597,7 +639,11 @@ _Properties_
 _Output_
 
 By default, the treemap transform sets the following values on each datum:
-* __layout_x__, __layout_y__, __layout_width__, __layout_height__, __layout_depth__
+* __layout_x__ - the _x_-coordinate of the treemap rectangle
+* __layout_y__ - the _y_-coordinate of the treemap rectangle
+* __layout_width__ - the _width_ of the treemap rectangle
+* __layout_height__ - the _height_of the treemap rectangle
+* __layout_depth__ - the _depth_ of the node within the tree
 
 _Example_
 
@@ -620,7 +666,7 @@ _Properties_
 _Output_
 
 By default, the __voronoi__ transform sets the following values on each datum:
-* __layout_path__ (an SVG string path for the Voronoi cell)
+* __layout_path__ - the Voronoi cell _path_, as an SVG path string
 
 _Example_
 
@@ -650,13 +696,13 @@ _Properties_
 _Output_
 
 By default, the __wordcloud__ transform sets the following values on each datum:
-* __layout_x__
-* __layout_y__
-* __layout_font__
-* __layout_fontSize__
-* __layout_fontStyle__
-* __layout_fontWeight__
-* __layout_rotate__
+* __layout_x__ - the _x_-coordinate of the word
+* __layout_y__ - the _y_-coordinate of the word
+* __layout_font__ - the _font_ for the word
+* __layout_fontSize__ - the _fontSize_ for the word (in pixels)
+* __layout_fontStyle__  - the _fontStyle_ for the word
+* __layout_fontWeight__  - the _fontWeight_ for the word
+* __layout_rotate__ - the angle by which to _rotate_ the word (in degrees)
 
 _Example_
 
