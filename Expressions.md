@@ -4,6 +4,8 @@ The expression language is a restricted subset of JavaScript. All basic arithmet
 
 To keep the expression language simple, secure and free of unwanted side effects, the following elements are disallowed: assignment operators (`=`, `+=` etc), pre/postfix updates (`++`), `new` expressions, and control flow statements (`for`, `while`, `switch`, etc). In addition, function calls involving nested properties (`foo.bar()`) are not allowed. Instead, the expression language supports a collection of functions defined in the top-level scope.
 
+This wiki page documents the user-facing aspects of the expression language exposed by Vega. For those interested in implementation aspects, the bulk of the expression language &ndash; including parsing, code generation, and most of the constant and function definitions &ndash; are maintained in the [vega-expression module](http://github.com/vega/vega-expression).
+
 ## Bound Variables
 
 __datum__
