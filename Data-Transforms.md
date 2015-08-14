@@ -47,7 +47,7 @@ These **transforms** can be used to manipulate the data: to filter and sort elem
 Computes aggregate summary statistics (e.g., median, min, max) over groups of data.
 
 _Properties_
-* __groupby__ [Array&lt;String&gt;] - An optional array of fields by which to group data values by.
+* __groupby__ [Array&lt;String&gt;] - An optional array of fields by which to group data values.
 * __summarize__ [JSON] - Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format. 
 
   The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
@@ -206,7 +206,7 @@ This example crosses a data set with itself, ignoring entries with the same indi
 Organizes a data set into groups or "facets". The __facet__ transform is useful for creating collections of data that are then passed along to group marks to create hierarchical structure in a visualization. It can also be used (like the __aggregate__ transform) to compute descriptive statistics over subgroups of data. In this sense, it is similar to a "group by" operation in SQL.
 
 _Properties_
-* __groupby__ [Array&lt;Field&gt;] - The fields to use as keys. Each unique set of key values corresponds to a single facet in the output.
+* __groupby__ [Array&lt;Field&gt;] - An optional set of fields to use as keys. Each unique set of key values corresponds to a single facet in the output. If unspecified, all data objects will be gathered into a single facet.
 * __summarize__ [JSON] - The summary aggregates to compute for each subgroup. See the [aggregate transform](#-aggregate) for more information.
 * __transform__ [Array&lt;Transform&gt;] - A workflow of data transformations to apply to each subgroup. 
 
