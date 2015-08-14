@@ -91,12 +91,12 @@ All expression language functions, grouped by category.
 
 ### String Functions
 
-* `parseFloat`: parse a string to a floating-point value (same as JavaScript `parseFloat`).
-* `parseInt`: parse a string to an integer value (same as JavaScript `parseInt`).
-* `upper`: transform a string to upper-case.
-* `lower`: transform a string to lower-case.
-* `slice`: slice a string into a substring (alias to `String.slice`).
-* `substring`: extract a substring from a string (alias to `String.substring`).
+* `parseFloat`: parses a string to a floating-point value (same as JavaScript `parseFloat`).
+* `parseInt`: parses a string to an integer value (same as JavaScript `parseInt`).
+* `upper`: transforms a string to upper-case.
+* `lower`: transforms a string to lower-case.
+* `slice`: slices a string into a substring (alias to `String.slice`).
+* `substring`: extracts a substring from a string (alias to `String.substring`).
 
 ### Regular Expression Functions
 
