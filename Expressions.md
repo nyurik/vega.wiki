@@ -34,7 +34,7 @@ In addition to the bound variables, the expression language includes the followi
 
 ## Functions
 
-Here are all top-level functions supported in the Vega expression language, grouped by category.
+All expression language functions, grouped by category.
 
 ### Math Functions
 
