@@ -390,12 +390,14 @@ This example matches records in the input data with records in the data set name
 Visual encoding transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
 **Visual Encoding Transforms**:
-[force](#-force), [geo](#-geo), [geopath](#-geopath), [link](#-link), [pie](#-pie), [stack](#-stack), [treemap](#-treemap)
+[force](#-force), [geo](#-geo), [geopath](#-geopath), [linkpath](#-linkpath), [pie](#-pie), [stack](#-stack), [treemap](#-treemap), [voronoi](#-voronoi), [wordcloud](#-wordcloud)
 
 -----
 ### ▸ force
 
 Performs force-directed layout for network data. Force-directed layouts treat nodes as charged particles and edges (links among nodes) as springs, and uses a physics simulation to determine node positions. The __force__ transform acts on two data sets: one containing nodes and one containing links. Apply the transform to the node data, and include the name of the link data as a transform parameter.
+
+Note that the __force__ transform modifies the nodes data only. It does _not_ modify any properties of the links data. To layout the links, elsewhere you can use a __lookup__ transform to join the node data onto the links data and a __linkpath__ transform to route the edge path.
 
 _Properties_
 * __links__ [String] - The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.
@@ -412,13 +414,9 @@ _Properties_
 _Output_
 
 By default, the __force__ transform sets the following values on each node datum:
-  * **layout_x** - the *x*-coordinate of the current node position.
-  * **layout_y** - the *y*-coordinate of the current node position.
-  * **layout_px** - the *x*-coordinate of the previous node position.
-  * **layout_py** - the *y*-coordinate of the previous node position.
-  * **layout_fixed** - a boolean indicating whether node position is locked.
-  * **layout_weight** - the node weight; the number of associated links.
-These properties may be renamed by specifying an `output` map. For example, `"output": {"fixed": "f", weight": "w"}`.
+  * __layout_x__ - the _x_-coordinate of the current node position.
+  * __layout_y__ - the _y_-coordinate of the current node position.
+These properties may be renamed by specifying an `output` map. For example, `"output": {"x": "xcoord", "y": "ycoord"}`.
 
 _Example_
 
@@ -499,19 +497,21 @@ _Example_
 This example creates path definitions using a Winkel3 projection applied to GeoJSON data stored in the `data` attribute of input data elements.
 
 -----
-### ▸ link
+### ▸ linkpath
 
 Computes a path definition for connecting nodes within a node-link network or tree diagram.
 
 _Properties_
-* __source__ [Field] - The data field that references the source node for this link.
-* __target__ [Field] - The data field that references the target node for this link.
+* __sourceX__ [Field] - The data field for the source x-coordinate of this link.
+* __sourceY__ [Field] - The data field for the source y-coordinate of this link.
+* __targetX__ [Field] - The data field for the target x-coordinate of this link.
+* __targetY__ [Field] - The data field for the target y-coordinate of this link.
 * __shape__ [String] - A string describing the path shape to use. One of `"line"` (default), `"curve"`, `"diagonal"`, `"diagonalX"`, or `"diagonalY"`.
 * __tension__ [Number] - A tension parameter in the range [0,1] for the "tightness" of `"curve"`-shaped links.
 
 _Output_
 
-By default, the __link__ transform sets the following values on each datum:
+By default, the __linkpath__ transform sets the following values on each datum:
 * __layout_path__
 
 _Example_
@@ -606,3 +606,68 @@ _Example_
 ```
 
 Computes a treemap layout where elements are sized according to the field `price`. This example assumes the input data is hierarchical or has already been suitably faceted.
+
+-----
+### ▸ voronoi
+
+Computes a [voronoi diagram](https://en.wikipedia.org/wiki/Voronoi_diagram) for a set of input seed points and returns the computed cell paths.
+
+_Properties_
+* __x__ [Field] - The data field for seed point x-coordinates.
+* __y__ [Field] - The data field for seed point y-coordinates.
+* __clipExtent__ [Array&lt;Array&lt;Number&gt;&gt;] - An array containing the minimum and maximum coordinate for clipping the extreme edges of the voronoi diagram. For example, `[[-1e5, -1e5], [1e5, 1e5]]` will clip the voronoi diagram at 10,000 pixels in both the negative and positive directions.
+
+_Output_
+
+By default, the __voronoi__ transform sets the following values on each datum:
+* __layout_path__ (an SVG string path for the Voronoi cell)
+
+_Example_
+
+```json
+{"type": "voronoi", "x": "layout_x", "y": "layout_y"}
+```
+Adds Voronoi cell paths based on previously computed layout coordinates.
+
+-----
+### ▸ wordcloud
+
+Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The __wordcloud__ transform is intended for visualizing words or phrases with the __text__ mark type.
+
+_Properties_
+
+* font [String | Field] - The font face to use within the word cloud, or a field containing the font value.
+* fontSize [Number | Field] - The font size for a word, in pixels, or a field containing the size value.
+* fontStyle [String | Field] - The font style (e.g., `"italic"`) to use, or a field containing the style value.
+* fontWeight [String | Field] - The font weight (e.g., `"bold"`) to use, or a field containing the weight value.
+* fontScale [Array&lt;Number&gt; | Null] - The minimum and maximum font size to use. The values of the _fontSize_ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the _fontSize_ values will be used as-is.
+* padding [Number | Array&lt;Number&gt;] - The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
+* rotate [Field] - The data field containing a rotation angle for a word (assumed zero by default).
+* size [Array&lt;Number&gt;] - The dimensions [width, height] of the wordcloud layout.
+* spiral [String] - The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.
+* text [Field] - The data field containing the text to visualize for each datum.
+
+_Output_
+
+By default, the __wordcloud__ transform sets the following values on each datum:
+* __layout_x__
+* __layout_y__
+* __layout_font__
+* __layout_fontSize__
+* __layout_fontStyle__
+* __layout_fontWeight__
+* __layout_rotate__
+
+_Example_
+
+```
+{
+  "type": "wordcloud",
+  "text": "word",
+  "font": "Helvetica Neue",
+  "fontSize": "count",
+  "fontScale": [10, 64]
+}
+```
+
+Computes a word cloud layout for the `word` property, sized by the `count` property. The resulting font sizes will be scaled to the range `[10, 64]` pixels.
