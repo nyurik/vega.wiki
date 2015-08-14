@@ -209,8 +209,8 @@ Running the transform on this input data:
 will produce the following output:
 ```json
 [
-  {"text": "12", count: 3},
-  {"text": "43", count: 2},
+  {"text": "12", "count": 3},
+  {"text": "43", "count": 2},
 ]
 ```
 
