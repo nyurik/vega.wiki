@@ -350,7 +350,9 @@ _Properties_
 
 _Output_
 
-The __lookup__ transform extends the primary data set with matching records in the secondary (_on_) data set, and stores the value from the secondary data in a field specified by the _as_ parameter. Note that this can result in the need for nested property accessors. For example, if the primary data object `{key: 'a', count: 5}` is use to lookup the object `{id: 'a', value: 3.14}` and the _as_ parameter is `["obj"]`, the result will be: `{key: 'a', count:5, obj: {id: 'a', value: 3.14}}`. To access the extended `value` property, use `obj.value` as the field name.
+The __lookup__ transform extends the primary data set with matching records in the secondary (_on_) data set, and stores the value from the secondary data in a field specified by the _as_ parameter.
+
+The use of __lookup__ often results in the need for nested property accessors. For example, if the primary data object `{key: 'a', count: 5}` is used to lookup `{id: 'a', value: 3.14}` and the _as_ parameter is `["obj"]`, the result will be: `{key: 'a', count:5, obj: {id: 'a', value: 3.14}}`. To access the extended `value` property, use `obj.value` as the field name.
 
 _Example_
 
@@ -388,7 +390,7 @@ This example sorts a data set in descending order by the value of the `_id` fiel
 -----
 ### ▸ zip
 
-_Note:_ The __zip__ transform has been __deprecated__ and will be removed at a future date. Please use the __lookup__ transform instead.
+__WARNING!__ The __zip__ transform has been __deprecated__ and will be removed at a future date. Please use the __lookup__ transform instead.
 
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
