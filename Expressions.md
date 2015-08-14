@@ -106,7 +106,7 @@ All expression language functions, grouped by category.
 
 ### Control Flow Functions
 
-* `if` - accepts three arguments: if the first argument evaluates true then the second argument is returned, otherwise the third argument is returned (equivalent to `a ? b : c`).
+* `if` - if the first argument evaluates true then the second argument is returned, otherwise the third argument is returned (`if(a, b, c)` is equivalent to `a ? b : c`).
 
 ### Hyperlink Functions
 
