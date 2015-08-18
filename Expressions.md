@@ -102,7 +102,7 @@ All expression language functions, grouped by category.
 
 ### Regular Expression Functions
 
-* `test` - evaluates a regular expression against a string, returning true if the string matches the pattern, false otherwise.
+* `test` - evaluates a regular expression against a string, returning true if the string matches the pattern, false otherwise. _Example_: `test(/\\d{3}/, "32-21-9483") -> true`
 
 ### Control Flow Functions
 
