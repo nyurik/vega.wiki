@@ -13,6 +13,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
   * [[Group Marks]] - A special kind of mark that can contain other marks.
 * [[Signals]] - Dynamic variables to drive interactive behaviours.
 * [[Predicates]] - Conditions (or "selections") to modify mark properties.
+* [[Expressions]] - Expression language for filters, formulas and signals.
 * [[Runtime]] - Deploying and using the browser-based Vega runtime.
 * [[Headless Mode]] - Server-side Vega using "headless" rendering.
 
