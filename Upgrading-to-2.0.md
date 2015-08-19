@@ -123,6 +123,8 @@ Scale lookups follow suit:
 * `"scale": {"parent": "t"}` uses the value of the `t` data field on the current group's data as the scale name.
 * `"scale": {"datum": {"parent": "t"}}` first retrieves the `t` data field on the enclosing group's data, and uses that as the property name on the current mark's data object. The value of this property is used as the scale name. 
 
+When using a scale transform, an input (either a `field`, `value`, or `signal`) must also be specified. Vega 1 value references that only specify a `scale` should be updated to include `field: "data"` as well. For example, `"text": {"scale": "xlabels"}` becomes `"text": {"scale": "xlabels", "field": "data"}`.
+
 ## Runtime View API
 
 The runtime view API has been modified to support [streaming data values](Runtime#view-component-api). The follow code block demonstrates how to convert a call to Vega 1's `view.data` to Vega 2:
