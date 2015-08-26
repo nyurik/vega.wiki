@@ -45,7 +45,7 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
       "groupby": ["variety"],
       "summarize": [{
         "name": "yield",  
-        "ops": ["min", "max", median"], // Aggregate statistics are stored in
+        "ops": ["min", "max", "median"], // Aggregate statistics are stored in
         "as":  ["ymin", "ymax", "ymed"] // stat_field by default, e.g., min_yield
       }]
     },
