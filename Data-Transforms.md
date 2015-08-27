@@ -434,7 +434,7 @@ This example sorts a data set in descending order by the value of the `_id` fiel
 -----
 ### ▸ zip
 
-__WARNING!__ The __zip__ transform has been __deprecated__ and will be removed at a future date. Please use the __lookup__ transform instead.
+__WARNING!__ The __zip__ transform was __deprecated__ in [v2.1](https://github.com/vega/vega/releases/tag/v2.1.1) and __removed__ in [v2.2](https://github.com/vega/vega/releases/tag/v2.2.0). Please use the __lookup__ transform instead.
 
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
