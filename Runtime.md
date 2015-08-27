@@ -12,6 +12,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
     <script src="http://vega.github.io/vega-editor/vendor/d3.min.js"></script>
     <script src="http://vega.github.io/vega-editor/vendor/d3.geo.projection.min.js"></script>
     <script src="http://vega.github.io/vega-editor/vendor/topojson.js"></script>
+    <script src="http://vega.github.io/vega-editor/vendor/d3.layout.cloud.js"></script>
     <script src="http://vega.github.io/vega/vega.min.js"></script>
   </head>
   <body>
@@ -27,7 +28,7 @@ parse("uri/to/your/vega/spec.json");
 </html>
 ```
 
-The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.geo.projection.min.js` and `topojson.js` imports are _optional_, and only needed if you wish to use [extended geographic projections](https://github.com/d3/d3-geo-projection/) or [TopoJSON](https://github.com/mbostock/topojson/wiki)-formatted data.
+The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.geo.projection.min.js`, `d3.layout.cloud.js` and `topojson.js` imports are _optional_, and only needed if you wish to use [extended geographic projections](https://github.com/d3/d3-geo-projection/), [TopoJSON](https://github.com/mbostock/topojson/wiki)-formatted data or the wordcloud visualization.
 
 The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
