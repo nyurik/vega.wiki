@@ -6,15 +6,18 @@ Legends take one or more scales as their primary input. At least one of the __si
 
 ## Legend Properties
 
-* __size__ - [String] The name of the scale that determines an item's size.
-* __shape__ - [String] The name of the scale that determines an item's shape.
-* __fill__ - [String] The name of the scale that determines an item's fill color.
-* __stroke__ - [String] The name of the scale that determines an item's stroke color.
-* __orient__ - [String] The orientation of the legend. One of `"left"` or `"right"`. This determines how the legend is positioned within the scene. The default is `"right"`.
-* __title__ - [String] The title for the legend (none by default).
-* __format__ - [String] An optional formatting pattern for legend labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).
-* __values__ - [Array] Explicitly set the visible legend values.
-* __properties__ - [Object] Optional mark property definitions for custom legend styling. The input object can include sub-objects for `title`, `labels`, `symbols` (for discrete legend items), `gradient` (for a continuous color gradient) and `legend` (for the overall legend group).
+| Property      | Type          | Description    |
+| :------------ |:-------------:| :------------- |
+| size          | String        | The name of the scale that determines an item's size.|
+| shape         | String        | The name of the scale that determines an item's shape.|
+| fill          | String        | The name of the scale that determines an item's fill color.|
+| stroke        | String        | The name of the scale that determines an item's stroke color.|
+| orient        | String        | The orientation of the legend. One of `"left"` or `"right"`. This determines how the legend is positioned within the scene. The default is `"right"`.|
+| title         | String        | The title for the legend (none by default).|
+| format        | String        | An optional formatting pattern for legend labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
+| values        | Array         | Explicitly set the visible legend values.|
+| properties    | Object        | Optional mark property definitions for custom legend styling. The input object can include sub-objects for `title`, `labels`, `symbols` (for discrete legend items), `gradient` (for a continuous color gradient) and `legend` (for the overall legend group).|
+
 
 ## Custom Legend Styles
 
