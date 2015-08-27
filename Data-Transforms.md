@@ -46,47 +46,53 @@ These **transforms** can be used to manipulate the data: to filter and sort elem
 
 Computes aggregate summary statistics (e.g., median, min, max) over groups of data.
 
-_Properties_
-* __groupby__ [Array&lt;String&gt;] - An optional array of fields by which to group data values.
-* __summarize__ [JSON] - Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format. 
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| groupby             | Array&lt;String&gt; | An optional array of fields by which to group data values by.|
+| summarize           | JSON                | Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format.| 
 
-  The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
+The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
 
-  The long format uses an array of aggregate specification objects. The previous short format example translates to the following long format: `[{"field": "foo", "ops": ["valid"]}, {"field": "bar", "ops": ["sum", "median"]}]`
+The long format uses an array of aggregate specification objects. The previous short format example translates to the following long format: `[{"field": "foo", "ops": ["valid"]}, {"field": "bar", "ops": ["sum", "median"]}]`
 
-  An __aggregate specification__ supports the following properties:
+An __aggregate specification__ supports the following properties:
 
-  * _field_ [String] - The name of the field to aggregate. This name will be used to generate output field names, unless a custom name is specified (below).
-  * _ops_ [Array] - An array of aggregate operations. See below for supported aggregates.
-  * _as_ [Array] - An optional array of names to use for the output properties. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | String              | The name of the field to aggregate. This name will be used to generate output field names, unless a custom name is specified (below).|
+| ops                 | Array               | An array of aggregate operations. See below for supported aggregates.|
+| _as_                | Array               | An optional array of names to use for the output properties. By default, the aggregator will automatically create output field names of the form _op_name_ (e.g., `sum_bar`, `median_bar`). The _as_ array provides a set of custom names to use instead. The array should be the same length as the _ops_ array. Standard automatic name generation is used for `null` entries.|
 
-  The supported **aggregation operations** are:
-  - _values_: Builds up an array of all input objects in the group.
-  - _count_: Count the total number of elements in the group.
-  - _valid_: Count values that are not `null`, `undefined` or `NaN`.
-  - _missing_: Count the number of `null` or `undefined` values. 
-  - _distinct_: Count the number distinct values. 
-  - _sum_: Compute the sum of values in a group. 
-  - _mean_: Compute the mean (average) of values in a group.
-  - _average_: Compute the mean (average) of values in a group. Identical to _mean_.
-  - _variance_: Compute the sample variance of values in a group.
-  - _variancep_: Compute the population variance of values in a group.
-  - _stdev_: Compute the sample standard deviation of values in a group.
-  - _stdevp_: Compute the population standard deviation of values in a group.
-  - _median_: Compute the median of values in a group.
-  - _q1_: Compute the lower quartile boundary of values in a group.
-  - _q3_: Compute the upper quartile boundary of values in a group.
-  - _modeskew_: Compute the mode skewness of values in a group.
-  - _min_: Compute the minimum value in a group.
-  - _max_: Compute the maximum value in a group.
-  - _argmin_: Find the input object that minimizes the value in a group.
-  - _argmax_: Find the input object that maximizes the value in a group.
+The supported **aggregation operations** are:
 
-  Many of the aggregation functions above are straightforward, but a few deserve additional discussion. 
+| Operation       | Description  |
+| :---------------| :------------|
+| values          | Builds up an array of all input objects in the group.|
+| count           | Count the total number of elements in the group.|
+| valid           | Count values that are not `null`, `undefined` or `NaN`.|
+| missing         | Count the number of `null` or `undefined` values.| 
+| distinct        | Count the number distinct values.| 
+| sum             | Compute the sum of values in a group.| 
+| mean            | Compute the mean (average) of values in a group.|
+| average         | Compute the mean (average) of values in a group. Identical to _mean_.|
+| variance        | Compute the sample variance of values in a group.|
+| variancep       | Compute the population variance of values in a group.|
+| stdev           | Compute the sample standard deviation of values in a group.|
+| stdevp          | Compute the population standard deviation of values in a group.|
+| median          | Compute the median of values in a group.|
+| q1              | Compute the lower quartile boundary of values in a group.|
+| q3              | Compute the upper quartile boundary of values in a group.|
+| modeskew        | Compute the mode skewness of values in a group.|
+| min             | Compute the minimum value in a group.|
+| max             | Compute the maximum value in a group.|
+| argmin          | Find the input object that minimizes the value in a group.|
+| argmax          | Find the input object that maximizes the value in a group.|
 
-  The _'values'_ and _'count'_ functions operate directly on the input objects and return the same value regardless of the provided field name. Similar to SQL's `count(*)`, these can be specified with the special name `"*"`, as in `"summarize": {"*": "count"}`.
+Many of the aggregation functions above are straightforward, but a few deserve additional discussion. 
 
-  The _'argmin'_ and _'argmax'_ functions are a bit unusual: instead of returning the minimum or maximum value of a field, they return the original input object that contains the minimum or maximum value. This can be useful for retrieving another field associated with the minimum or maximum value (e.g., for each region, in which year did I have the maximum revenue?). If multiple entries share the minimum or maximum value, the first observed input object will be returned.
+The _'values'_ and _'count'_ functions operate directly on the input objects and return the same value regardless of the provided field name. Similar to SQL's `count(*)`, these can be specified with the special name `"*"`, as in `"summarize": {"*": "count"}`.
+
+The _'argmin'_ and _'argmax'_ functions are a bit unusual: instead of returning the minimum or maximum value of a field, they return the original input object that contains the minimum or maximum value. This can be useful for retrieving another field associated with the minimum or maximum value (e.g., for each region, in which year did I have the maximum revenue?). If multiple entries share the minimum or maximum value, the first observed input object will be returned.
 
 _Output_
 
@@ -128,16 +134,17 @@ would produce the following output:
 
 Bins raw data values into quantitative bins (e.g., for a histogram).
 
-_Properties_
-* __field__ [String] - The name of the field to bin values from.
-* __min__ [Number] - The minimum bin value to consider.
-* __max__ [Number] - The maximum bin value to consider.
-* __base__ [Number] - The number base to use for automatic bin determination (default is base 10).
-* __maxbins__- [Number] The maximum number of allowable bins.
-* __step__ [Number] - An exact step size to use between bins. If provided, options such as maxbins will be ignored.
-* __steps__ [Array] - An array of allowable step sizes to choose from.
-* __minstep__ [Number] - A minimum allowable step size (particularly useful for integer values).
-* __div__ [Array] - Scale factors indicating allowable subdivisions. The default value is [5, 2], which indicates that for base 10 numbers (the default base), the method may consider dividing bin sizes by 5 and/or 2. For example, for an initial step size of 10, the method can check if bin sizes of 2 (= 10/5), 5 (= 10/2), or 1 (= 10/(5*2)) might also satisfy the given constraints.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | String              | The name of the field to bin values from.|
+| min                 | Number              | The minimum bin value to consider.|
+| max                 | Number              | The maximum bin value to consider.|
+| base                | Number              | The number base to use for automatic bin determination (default is base 10).|
+| maxbins             | Number              | The maximum number of allowable bins.|
+| step                | Number              | An exact step size to use between bins. If provided, options such as maxbins will be ignored.|
+| steps               | Array               | An array of allowable step sizes to choose from.|
+| minstep             | Number              | A minimum allowable step size (particularly useful for integer values).|
+| div                 | Array               | Scale factors indicating allowable subdivisions. The default value is [5, 2], which indicates that for base 10 numbers (the default base), the method may consider dividing bin sizes by 5 and/or 2. For example, for an initial step size of 10, the method can check if bin sizes of 2 (= 10/5), 5 (= 10/2), or 1 (= 10/(5*2)) might also satisfy the given constraints.|
 
 _Output_
 
@@ -177,11 +184,12 @@ Counts the number of occurrences of a text pattern, as defined by a regular expr
 
 Both the _pattern_ and _stopwords_ parameters below are not "raw" regular expression patterns &ndash; they are embedded in a string. As a result, take care to make sure you use proper escape characters as needed (e.g., to match digits, use `"\\d"`, not `"\d"`).
 
-_Properties_
-* __field__ [Field] - The field containing the text data.
-* __pattern__ [String] - A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern to match in the text. All unique pattern matches will be separately counted. The default value is `[\\w\']+`, which will match sequences containing word characters and apostrophes, but no other characters. 
-* __case__ [String] - A lower- or upper-case transformation to apply prior to pattern matching. One of `"lower"` (the default), `"upper"` or `"none"`.
-* __stopwords__ [String] - A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern of text to ignore. For example, the value `"(foo|bar|baz)"` will treat the words `"foo"`, `"bar"` and `"baz"` as stopwords that should be ignored. The default value is the empty string (`""`), indicating no stop words.
+| Parameter           | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | Field               | The field containing the text data.|
+| pattern             | String              | A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern to match in the text. All unique pattern matches will be separately counted. The default value is `[\\w\']+`, which will match sequences containing word characters and apostrophes, but no other characters.| 
+| case                | String              | A lower- or upper-case transformation to apply prior to pattern matching. One of `"lower"` (the default), `"upper"` or `"none"`.|
+| stopwords           | String              | A string containing a well-formatted [regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), defining a pattern of text to ignore. For example, the value `"(foo|bar|baz)"` will treat the words `"foo"`, `"bar"` and `"baz"` as stopwords that should be ignored. The default value is the empty string (`""`), indicating no stop words.|
 
 _Output_
 
@@ -219,9 +227,10 @@ will produce the following output:
 
 Compute the cross-product of two data sets.
 
-_Properties_
-* __with__ [String] - The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.
-* __diagonal__ [Boolean] - If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| with                | String              | The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.|
+| diagonal            | Boolean             | If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.|
 
 _Output_
 
@@ -249,10 +258,11 @@ This example crosses a data set with itself, ignoring entries with the same indi
 
 Organizes a data set into groups or "facets". The __facet__ transform is useful for creating collections of data that are then passed along to group marks to create hierarchical structure in a visualization. It can also be used (like the __aggregate__ transform) to compute descriptive statistics over subgroups of data. In this sense, it is similar to a "group by" operation in SQL.
 
-_Properties_
-* __groupby__ [Array&lt;Field&gt;] - An optional set of fields to use as keys. Each unique set of key values corresponds to a single facet in the output. If unspecified, all data objects will be gathered into a single facet.
-* __summarize__ [JSON] - The summary aggregates to compute for each subgroup. See the [aggregate transform](#-aggregate) for more information.
-* __transform__ [Array&lt;Transform&gt;] - A workflow of data transformations to apply to each subgroup. 
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| groupby             | Array&lt;Field&gt;  | The fields to use as keys. Each unique set of key values corresponds to a single facet in the output. If unspecified, all data objects will be gathered into a single facet.|
+| summarize           | JSON                | The summary aggregates to compute for each subgroup. See the [aggregate transform](#-aggregate) for more information.|
+| transform           | Array&lt;Transform&gt;| A workflow of data transformations to apply to each subgroup.| 
 
 _Output_
 
@@ -302,8 +312,9 @@ When a faceted data set is the input data for a group mark, Vega will automatica
 
 Filters elements from a data set to remove unwanted items.
 
-_Properties_
-* __test__ [[[Expression|Expressions]]] - A string containing an expression (in JavaScript syntax) for the filter predicate. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| test                | [[Expression|Expressions]] | A string containing an expression (in JavaScript syntax) for the filter predicate. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object.|
 
 _Output_
 
@@ -326,8 +337,9 @@ This example retains only data elements for which the base-10 logarithm of `y` i
 
 Collapse ("fold") one or more data properties into two properties: a key property (containing the original data property name) and a value property (containing the data value). The __fold__ transform is useful for mapping matrix or cross-tabulation data into a standardized format.
 
-_Properties_
-* __fields__ [Array&lt;Field&gt;] - An array of field references indicating the data properties to fold.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| fields              | Array&lt;Field&gt;  | An array of field references indicating the data properties to fold.|
 
 _Output_
 
@@ -360,9 +372,11 @@ this example will produce the following output:
 
 Extends data elements with new values according to a calculation formula.
 
-_Properties_
-* __field__ [String] - The property name in which to store the computed formula value.
-* __expr__ [[[Expression|Expressions]]] - A string containing an expression (in JavaScript syntax) for the formula. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object. 
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | String              | The property name in which to store the computed formula value.|
+| expr                | [[Expression|Expressions]]| A string containing an expression (in JavaScript syntax) for the formula. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object. 
+
 
 _Output_
 
@@ -385,12 +399,13 @@ This example extracts the hour of the `date` field, and stores the result on eac
 
 Extends a primary data set by looking up values on a secondary data set. In other words, performs a join that adds new properties onto the primary data set only. Lookup accepts one or more key values for the primary data set, each of which are then searched for within a single key field of the secondary data set. If a match is found, the full data object in the secondary data set is added as a property of the primary data set.
 
-_Properties_
-* __on__ [String] - The name of the secondary data set to treat as a lookup table.
-* __onKey__ [Field] - The field in the secondary data set to match against the primary data set. If unspecified, the integer indices of the secondary data set will be used instead.
-* __keys__ [Array&lt;Field&gt;] - An array of one or more key fields in the primary data set to match against the secondary data set.
-* __as__ [Array&lt;String&gt;] - An array of field names in which to store the results of the lookup. This array should have the same length as the _keys_ parameter.
-* __default__ [*] - A default value to use if no matching key value is found. If not specified `undefined` is used as the default value.
+| Property        | Type                | Description  |
+| :-------------- |:-------------------:| :------------|
+| on	          | String              | The name of the secondary data set to treat as a lookup table.|
+| onKey           | Field               | The field in the secondary data set to match against the primary data set. If unspecified, the integer indices of the secondary data set will be used instead.|
+| keys            | Array&lt;Field&gt;  | An array of one or more key fields in the primary data set to match against the secondary data set.|
+| as              | Array&lt;String&gt; | An array of field names in which to store the results of the lookup. This array should have the same length as the _keys_ parameter.|
+| default         | *                   | A default value to use if no matching key value is found. If not specified `undefined` is used as the default value.|
 
 _Output_
 
@@ -417,8 +432,9 @@ This example matches records in the input data with records in the data set name
 
 Sorts the values of a data set (whether it be flat or faceted).
 
-_Properties_
-* __by__ [Field | Array&lt;Field&gt;] - A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| by                  | Field, Array&lt;Field&gt; | A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.|
 
 _Output_
 
@@ -438,12 +454,13 @@ __WARNING!__ The __zip__ transform was __deprecated__ in [v2.1](https://github.c
 
 Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
 
-_Properties_
-* __with__ [String] - The name of the secondary data set to "zip" with the current, primary data set.
-* __as__ [String] - The name of the field in which to store the secondary data set values.
-* __key__ [Field] - The field in the primary data set to match against the secondary data set.
-* __withKey__ [Field] The field in the secondary data set to match against the primary data set.
-* __default__ [*] - A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| with                | String              | The name of the secondary data set to "zip" with the current, primary data set.|
+| as                  | String              | The name of the field in which to store the secondary data set values.|
+| key                 | Field               | The field in the primary data set to match against the secondary data set.|
+| withKey             | Field               | The field in the secondary data set to match against the primary data set.|
+| default             |  *                  | A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.|
 
 _Output_
 
@@ -477,27 +494,31 @@ Performs force-directed layout for network data. Force-directed layouts treat no
 
 Note that the __force__ transform modifies the nodes data only. It does _not_ modify any properties of the links data. To layout the links, elsewhere you can use a __lookup__ transform to join the node data onto the links data and a __linkpath__ transform to route the edge path.
 
-_Properties_
-* __links__ [String] - The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.
-* __size__ [Array<Number>] - The dimensions [width, height] of this force layout. Defaults to the width and height of the enclosing data rectangle or group.
-* __bound__ [Boolean] - A flag indicating if the layout should constrain node positions to layout __size__. True by default.
-* __interactive__ [Boolean] - A flag indicating if the layout should run in interactive mode, using an animated layout until convergence. False by default.
-* __iterations__ [Number] - The number of iterations to run the force directed layout when not in __interactive__ mode. The default value is 500.
-* __charge__ [Number | Field] - The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.
-* __linkDistance__ [Number | Field] - Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.
-* __linkStrength__ [Number | Field] - Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.
-* __friction__ [Number] - The strength of the friction force used to stabilize the layout.
-* __theta__ [Number] - The theta parameter for the Barnes-Hut algorithm, which is used to compute charge forces between nodes.
-* __gravity__ [Number] - The strength of the pseudo-gravity force that pulls nodes towards the center of the layout area.
-* __alpha__ [Number] - A "temperature" parameter that determines how much node positions are adjusted at each step.
-* __drag__ [Signal] - A signal value with information about a node that is being interactively dragged. The signal value should take the form of either `{id: tuple_id}` or `{id: tuple_id, x: x_coord, y: y_coord, update: true}`. If only an `id` is specified, the node is treated as fixed, but no other changes are made. If the `x` and `y` coordinates are provided, the node is moved to the given position. If the `update` flag is true, the layout will re-start at the __alpha__ temperature.
-* __fixed__ [String] - The name of a data set containing nodes whose layout should be fixed. This data set may be populated in response to interactions in order to make nodes stay at a specific coordinate.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| links               | String              | The name of the link (edge) data set. Objects in this data set must have appropriately defined `source` and `target` attributes.|
+| size                | Array<Number>       | The dimensions [width, height] of this force layout. Defaults to the width and height of the enclosing data rectangle or group.|
+| bound               | Boolean             | A flag indicating if the layout should constrain node positions to layout __size__. True by default.|
+| interactive         | Boolean             | A flag indicating if the layout should run in interactive mode, using an animated layout until convergence. False by default.|
+| iterations          | Number              | The number of iterations to run the force directed layout when not in __interactive__ mode. The default value is 500.|
+| charge              | Number, Field       | The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.|
+| linkDistance        | Number, Field       | Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.|
+| linkStrength        | Number, Field       | Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.|
+| friction            | Number              | The strength of the friction force used to stabilize the layout.|
+| theta               | Number              | The theta parameter for the Barnes-Hut algorithm, which is used to compute charge forces between nodes.|
+| gravity             | Number              | The strength of the pseudo-gravity force that pulls nodes towards the center of the layout area.|
+| alpha               | Number              | A "temperature" parameter that determines how much node positions are adjusted at each step.|
+| drag                | Signal              | A signal value with information about a node that is being interactively dragged. The signal value should take the form of either `{id: tuple_id}` or `{id: tuple_id, x: x_coord, y: y_coord, update: true}`. If only an `id` is specified, the node is treated as fixed, but no other changes are made. If the `x` and `y` coordinates are provided, the node is moved to the given position. If the `update` flag is true, the layout will re-start at the __alpha__ temperature.|
+| fixed               | String              | The name of a data set containing nodes whose layout should be fixed. This data set may be populated in response to interactions in order to make nodes stay at a specific coordinate.|
 
 _Output_
 
 By default, the __force__ transform sets the following values on each node datum:
-* __layout_x__ - the _x_-coordinate of the current node position.
-* __layout_y__ - the _y_-coordinate of the current node position.
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_x            | the _x_-coordinate of the current node position.|
+| layout_y            | the _y_-coordinate of the current node position.|
 
 These properties may be renamed by specifying an `output` map. For example, `"output": {"x": "xcoord", "y": "ycoord"}`.
 
@@ -514,22 +535,26 @@ This example assumes a data set named "`edges`" has already been defined, and ha
 
 Performs a cartographic projection. Given longitude and latitude values, sets corresponding x and y properties for a mark.
 
-_Properties_
-* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
-* __lon__ [Field] - The input longitude values.
-* __lat__ [Field] - The input latitude values.
-* __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
-* __translate__ [Array<Number>] - The translation of the projection. The value should be a two-element array of numbers.
-* __scale__ [Number] - The scale of the projection.
-* __rotate__ [Number] - The rotation of the projection.
-* __precision__ [Number] - The desired precision of the projection.
-* __clipAngle__ [Number] - The clip angle of the projection.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| projection          | String              | The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).|
+| lon                 | Field               | The input longitude values.|
+| lat                 | Field               | The input latitude values.|
+| center              | Array<Number>       | The center of the projection. The value should be a two-element array of numbers.|
+| translate           | Array<Number>       | The translation of the projection. The value should be a two-element array of numbers.|
+| scale               | Number              | The scale of the projection.|
+| rotate              | Number              | The rotation of the projection.|
+| precision           | Number              | The desired precision of the projection.|
+| clipAngle           | Number              | The clip angle of the projection.|
 
 _Output_
 
 By default, the __geo__ transform sets the following values on each datum:
-* __layout_x__ - the _x_-coordinate of the projection
-* __layout_y__ - the _y_-coordinate of the projection
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_x            | the _x_-coordinate of the projection.|
+| layout_y            | the _y_-coordinate of the projection.|
 
 _Example_
 
@@ -551,20 +576,24 @@ This example computes a Winkel3 projection for lat/lon pairs stored in the `lati
 
 Creates paths for geographic regions, such as countries, states and counties. Given a GeoJSON Feature data value, produces a corresponding path definition, subject to a specified cartographic projection. The __geopath__ transform is intended for use with the __path__ mark type.
 
-_Properties_
-* __field__ [Field] - The data field containing GeoJSON Feature data.
-* __projection__ [String] - The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).
-* __center__ [Array<Number>] - The center of the projection. The value should be a two-element array of numbers.
-* __translate__ [Array<Number>] - The translation of the project. The value should be a two-element array of numbers.
-* __scale__ [Number] - The scale of the projection.
-* __rotate__ [Number] - The rotation of the projection.
-* __precision__ [Number] - The desired precision of the projection.
-* __clipAngle__ [Number] - The clip angle of the projection.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | Field               | The data field containing GeoJSON Feature data.|
+| projection          | String              | The type of cartographic projection to use. Defaults to `"mercator"`. The __geo__ transform accepts any projection supported by the D3 projection plug-in (for example, `albersUsa`, `albers`, `hammer`, `winkel3`, etc).|
+| center              | Array<Number>       | The center of the projection. The value should be a two-element array of numbers.|
+| translate           | Array<Number>       | The translation of the project. The value should be a two-element array of numbers.|
+| scale               | Number              | The scale of the projection.|
+| rotate              | Number              | The rotation of the projection.|
+| precision           | Number              | The desired precision of the projection.|
+| clipAngle           | Number              | The clip angle of the projection.
 
 _Output_
 
 By default, the __geopath__ transform sets the following values on each datum:
-* __layout_path__ - the resulting _path_, as an SVG path string
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_path         | the resulting _path_, as an SVG path string.|
 
 _Example_
 
@@ -585,18 +614,22 @@ This example creates path definitions using a Winkel3 projection applied to GeoJ
 
 Computes a path definition for connecting nodes within a node-link network or tree diagram.
 
-_Properties_
-* __sourceX__ [Field] - The data field for the source x-coordinate of this link.
-* __sourceY__ [Field] - The data field for the source y-coordinate of this link.
-* __targetX__ [Field] - The data field for the target x-coordinate of this link.
-* __targetY__ [Field] - The data field for the target y-coordinate of this link.
-* __shape__ [String] - A string describing the path shape to use. One of `"line"` (default), `"curve"`, `"diagonal"`, `"diagonalX"`, or `"diagonalY"`.
-* __tension__ [Number] - A tension parameter in the range [0,1] for the "tightness" of `"curve"`-shaped links.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| sourceX             | Field               | The data field for the source x-coordinate of this link.|
+| sourceY             | Field               | The data field for the source y-coordinate of this link.|
+| targetX             | Field               | The data field for the target x-coordinate of this link.|
+| targetY             | Field               | The data field for the target y-coordinate of this link.|
+| shape               | String              | A string describing the path shape to use. One of `"line"` (default), `"curve"`, `"diagonal"`, `"diagonalX"`, or `"diagonalY"`.|
+| tension             | Number              | A tension parameter in the range [0,1] for the "tightness" of `"curve"`-shaped links.|
 
 _Output_
 
 By default, the __linkpath__ transform sets the following values on each datum:
-* __layout_path__ - the resulting _path_, as an SVG path string
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_path         | the resulting _path_, as an SVG path string.|
 
 _Example_
 
@@ -615,19 +648,22 @@ Creates curved links with a limited amount of curvature (tension = 0.15).
 
 Computes a pie chart layout. Given a set of data values, sets startAngle and endAngle properties for a mark. The __pie__ encoder is intended for use with the __arc__ mark type.
 
-_Properties_
-* __field__ [Field] - The data values from this field will be encoded as angular spans. If this property is omitted, all pie slices will have equal spans.
-* __startAngle__ [Number] - A starting angle, in radians, for angular span calculations (default 0).
-* __endAngle__ [Number] - An ending angle, in radians, for angular span calculations (default 2&pi;).
-* __sort__ [Boolean] - If true, will sort the data prior to computing angles.
-
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | Field               | The data values from this field will be encoded as angular spans. If this property is omitted, all pie slices will have equal spans.|
+| startAngle          | Number              | A starting angle, in radians, for angular span calculations (default 0).|
+| endAngle            | Number              | An ending angle, in radians, for angular span calculations (default 2&pi;).|
+| sort                | Boolean             | If true, will sort the data prior to computing angles.|
 
 _Output_
 
 By default, the __pie__ transform sets the following values on each datum:
-* __layout_start__ - the _start_ angle of the pie slice (in radians)
-* __layout_end__ - the _end_ angle of the pie slice (in radians)
-* __layout_mid__ - the _mid_ angle of the pie slice (in radians)
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_start        | the _start_ angle of the pie slice (in radians).|
+| layout_end          | the _end_ angle of the pie slice (in radians).|
+| layout_mid          | the _mid_ angle of the pie slice (in radians).|
 
 _Examples_
 
@@ -648,18 +684,22 @@ Computes angular widths for equal-width pie slices.
 
 Computes layout values for stacked graphs, as in stacked bar charts or stream graphs.
 
-_Properties_
-* __groupby__ [Array&lt;Field&gt;] - A list of fields to partition the data into groups (stacks). When values are stacked vertically, this corresponds to the x-coordinates. 
-* __field__ [Field] - The data field that determines the thickness or height of each stack.
-* __sortby__ [Array&lt;Field&gt;] - A list of fields to determine the order of stack layers. 
-* __offset__ [String] The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| groupby             | Array&lt;Field&gt;  | A list of fields to partition the data into groups (stacks). When values are stacked vertically, this corresponds to the x-coordinates.| 
+| field               | Field               | The data field that determines the thickness or height of each stack.|
+| sortby              | Array&lt;Field&gt;  | A list of fields to determine the order of stack layers.| 
+| offset              | String              | The baseline offset style. One of `"zero"` (default), `"silhouette"`, `"wiggle"`, or `"expand"`. The `"silhouette"` offset will center the stacks, while "`wiggle`" will attempt to minimize changes in slope to make the graph easier to read. If `"expand"` is chosen, the output values will be in the range [0,1].|
 
 _Output_
 
 By default, the __stack__ transform sets the following values on each datum:
-* __layout_start__ - the _start_ coordinate of the stack
-* __layout_end__ - the _end_ coordinate of the stack
-* __layout_mid__ - the _mid_ coordinate of the stack
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_start        | the _start_ coordinate of the stack.|
+| layout_end          | the _end_ coordinate of the stack.|
+| layout_mid          | the _mid_ coordinate of the stack.|
 
 _Example_
 
@@ -672,24 +712,29 @@ _Example_
 
 Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout. The __treemap__ transform is intended for visualizing hierarchical or faceted data with the __rect__ mark type.
 
-_Properties_
-* __field__ [Field] - The values to use to determine the area of each leaf-level treemap cell.
-* __padding__ [Number | Array<Number>] - The padding (in pixels) to provide around internal nodes in the treemap. For example, this might be used to create space to label the internal nodes. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
-* __ratio__ [Number] - The target aspect ratio for the layout to optimize. The default value is the golden ratio, (1 + sqrt(5))/2 =~ 1.618.
-* __round__ [Boolean] - If true, treemap cell dimensions will be rounded to integer pixels.
-* __size__ [Array<Number>] - The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.
-* __sticky__ [Boolean] - If true, repeated runs of the treemap will use cached partition boundaries. This results in smoother transition animations, at the cost of unoptimized aspect ratios. If _sticky_ is used, _do not_ reuse the same treemap encoder instance across data sets.
-* __children__ [Field] - A data field that represents the children array, `children` by default. 
-* __sort__ [Array&lt;Field&gt;] - A list of fields to use as sort criteria for sibling nodes. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| field               | Field               | The values to use to determine the area of each leaf-level treemap cell.|
+| padding             | Number, Array<Number>| The padding (in pixels) to provide around internal nodes in the treemap. For example, this might be used to create space to label the internal nodes. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
+| ratio               | Number              | The target aspect ratio for the layout to optimize. The default value is the golden ratio, (1 + sqrt(5))/2 =~ 1.618.|
+| round               | Boolean             | If true, treemap cell dimensions will be rounded to integer pixels.|
+| size                | Array<Number>       | The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.|
+| sticky              | Boolean             | If true, repeated runs of the treemap will use cached partition boundaries. This results in smoother transition animations, at the cost of unoptimized aspect ratios. If _sticky_ is used, _do not_ reuse the same treemap encoder instance across data sets.|
+| children            | Field               | A data field that represents the children array, `children` by default.| 
+| sort                | Array&lt;Field&gt;  | A list of fields to use as sort criteria for sibling nodes. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.|
+
 
 _Output_
 
 By default, the treemap transform sets the following values on each datum:
-* __layout_x__ - the _x_-coordinate of the treemap rectangle
-* __layout_y__ - the _y_-coordinate of the treemap rectangle
-* __layout_width__ - the _width_ of the treemap rectangle
-* __layout_height__ - the _height_of the treemap rectangle
-* __layout_depth__ - the _depth_ of the node within the tree
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_x            | the _x_-coordinate of the treemap rectangle.|
+| layout_y            | the _y_-coordinate of the treemap rectangle.|
+| layout_width        | the _width_ of the treemap rectangle.|
+| layout_height       | the _height_of the treemap rectangle.|
+| layout_depth        | the _depth_ of the node within the tree.|
 
 _Example_
 
@@ -704,15 +749,19 @@ Computes a treemap layout where elements are sized according to the field `price
 
 Computes a [voronoi diagram](https://en.wikipedia.org/wiki/Voronoi_diagram) for a set of input seed points and returns the computed cell paths.
 
-_Properties_
-* __x__ [Field] - The data field for seed point x-coordinates.
-* __y__ [Field] - The data field for seed point y-coordinates.
-* __clipExtent__ [Array&lt;Array&lt;Number&gt;&gt;] - An array containing the minimum and maximum coordinate for clipping the extreme edges of the voronoi diagram. For example, `[[-1e5, -1e5], [1e5, 1e5]]` will clip the voronoi diagram at 10,000 pixels in both the negative and positive directions.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| x                   | Field               | The data field for seed point x-coordinates.|
+| y                   | Field               | The data field for seed point y-coordinates.|
+| clipExtent          | Array&lt;Array&lt;Number&gt;&gt; | An array containing the minimum and maximum coordinate for clipping the extreme edges of the voronoi diagram. For example, `[[-1e5, -1e5], [1e5, 1e5]]` will clip the voronoi diagram at 10,000 pixels in both the negative and positive directions.|
 
 _Output_
 
 By default, the __voronoi__ transform sets the following values on each datum:
-* __layout_path__ - the Voronoi cell _path_, as an SVG path string
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_path         | the Voronoi cell _path_, as an SVG path string.|
 
 _Example_
 
@@ -726,29 +775,32 @@ Adds Voronoi cell paths based on previously computed layout coordinates.
 
 Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The __wordcloud__ transform is intended for visualizing words or phrases with the __text__ mark type.
 
-_Properties_
-
-* __font__ [String | Field] - The font face to use within the word cloud, or a field containing the font value.
-* __fontSize__ [Number | Field] - The font size for a word, in pixels, or a field containing the size value.
-* __fontStyle__ [String | Field] - The font style (e.g., `"italic"`) to use, or a field containing the style value.
-* __fontWeight__ [String | Field] - The font weight (e.g., `"bold"`) to use, or a field containing the weight value.
-* __fontScale__ [Array&lt;Number&gt; | Null] - The minimum and maximum font size to use. The values of the __fontSize__ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the __fontSize__ values will be used as-is.
-* __padding__ [Number | Array&lt;Number&gt;] - The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.
-* __rotate__ [Field] - The data field containing a rotation angle for a word (assumed zero by default).
-* __size__ [Array&lt;Number&gt;] - The dimensions [width, height] of the wordcloud layout.
-* __spiral__ [String] - The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.
-* __text__ [Field] - The data field containing the text to visualize for each datum.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| font                | String, Field       | The font face to use within the word cloud, or a field containing the font value.|
+| fontSize            | Number, Field       | The font size for a word, in pixels, or a field containing the size value.|
+| fontStyle           | String, Field       | The font style (e.g., `"italic"`) to use, or a field containing the style value.|
+| fontWeight          | String, Field       | The font weight (e.g., `"bold"`) to use, or a field containing the weight value.|
+| fontScale           | Array&lt;Number&gt;, Null | The minimum and maximum font size to use. The values of the __fontSize__ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the __fontSize__ values will be used as-is.|
+| padding             | Number, Array&lt;Number&gt;| The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
+| rotate              | Field               | The data field containing a rotation angle for a word (assumed zero by default).|
+| size                | Array&lt;Number&gt; | The dimensions [width, height] of the wordcloud layout.|
+| spiral              | String              | The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.|
+| text                | Field               | The data field containing the text to visualize for each datum.|
 
 _Output_
 
 By default, the __wordcloud__ transform sets the following values on each datum:
-* __layout_x__ - the _x_-coordinate of the word
-* __layout_y__ - the _y_-coordinate of the word
-* __layout_font__ - the _font_ for the word
-* __layout_fontSize__ - the _fontSize_ for the word (in pixels)
-* __layout_fontStyle__  - the _fontStyle_ for the word
-* __layout_fontWeight__  - the _fontWeight_ for the word
-* __layout_rotate__ - the angle by which to _rotate_ the word (in degrees)
+
+| Property            | Description         |
+| :------------------ | :------------------ |
+| layout_x            | the _x_-coordinate of the word.|
+| layout_y            | the _y_-coordinate of the word.|
+| layout_font         | the _font_ for the word.|
+| layout_fontSize     | the _fontSize_ for the word (in pixels).|
+| layout_fontStyle    | the _fontStyle_ for the word.|
+| layout_fontWeight   | the _fontWeight_ for the word.|
+| layout_rotate       | the angle by which to _rotate_ the word (in degrees)|
 
 _Example_
 
