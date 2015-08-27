@@ -18,15 +18,17 @@ Next, you can explore the online examples in the __[Vega Editor](http://vega.git
 
 Documentation for each major component of a Vega specification can be found on these wiki pages:
 
-* [[Visualization]] - Top-level visualization properties.
-* [[Data]] - Define and load data to visualize.
-* [[Data Transforms]] - Transform data prior to visualization.
-* [[Scales]] - Map data properties to visual properties using scales.
-* [[Axes]] - Axes visualize scales for spatial encodings.
-* [[Legends]] - Legends visualize scales for color, shape and size encodings.
-* [[Marks]] - Visualize data using various graphical marks.
-  * [[Group Marks]] - A special kind of mark that can contain other marks.
-* [[Signals]] - Dynamic variables to drive interactive behaviors.
-* [[Predicates]] - Conditions (or "selections") to modify mark properties.
-* [[Runtime]] - Deploying and using the browser-based Vega runtime.
-* [[Headless Mode]] - Server-side Vega using "headless" rendering.
+| Page                | Description  |
+| :------------------ | :------------|
+| [[Visualization]]   |Top-level visualization properties.|
+| [[Data]]            | Define and load data to visualize.|
+| [[Data Transforms]] | Transform data prior to visualization.|
+| [[Scales]]          | Map data properties to visual properties using scales.|
+| [[Axes]]            | Axes visualize scales for spatial encodings.|
+| [[Legends]]         | Legends visualize scales for color, shape and size encodings.|
+| [[Marks]]           | Visualize data using various graphical marks.|
+| [[Group Marks]]     | A special kind of mark that can contain other marks.|
+| [[Signals]]         | Dynamic variables to drive interactive behaviors.|
+| [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
+| [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
+| [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
