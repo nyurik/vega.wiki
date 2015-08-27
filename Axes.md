@@ -6,24 +6,27 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 
 ## Axis Properties
 
-* __type__ - [String] The type of axis. One of `x` or `y`.
-* __scale__ - [String] The name of the scale backing the axis component.
-* __orient__ - [String] The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).
-* __title__ - [String] A title for the axis (none by default).
-* __titleOffset__ - [Number] The offset (in pixels) from the axis at which to place the title.
-* __format__ - [String] The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).
-* __ticks__ - [Number] A desired number of ticks, for axes visualizing quantitative scales. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.
-* __values__ - [Array] Explicitly set the visible axis tick values.
-* __subdivide__ - [Number] If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision). Only applicable for axes visualizing quantitative scales. 
-* __tickPadding__ [Number] The padding, in pixels, between ticks and text labels.
-* __tickSize__ - [Number] The size, in pixels, of major, minor and end ticks.
-* __tickSizeMajor__ - [Number] The size, in pixels, of major ticks.
-* __tickSizeMinor__ - [Number] The size, in pixels, of minor ticks.
-* __tickSizeEnd__ - [Number] The size, in pixels, of end ticks.
-* __offset__ - [Number | Object] If a number, then the value is the offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle. The offset can also be specified as an object with `scale` and `value` properties in which `scale` refers to the name of a scale and `value` is a value in the domain of the scale. The resulting value will be a number in the range of the scale.
-* __layer__ - [String] A string indicating if the axis (and any gridlines) should be placed above or below the data marks. One of `"front"` (default) or `"back"`.
-* __grid__ - [Boolean] A flag indicate if gridlines should be created in addition to ticks.
-* __properties__ - [Object] Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).
+| Property      | Type          | Description    |
+| :------------ |:-------------:| :------------- |
+| type          | String        | The type of axis. One of `x` or `y`.|
+| scale         | String        | The name of the scale backing the axis component.|
+| orient        | String        | The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).|
+| title         | String        | A title for the axis (none by default).|
+| titleOffset   | Number        | The offset (in pixels) from the axis at which to place the title.|
+| format        | String        | The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
+| ticks         | Number        | A desired number of ticks, for axes visualizing quantitative scales. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.|
+| values        | Array         | Explicitly set the visible axis tick values.|
+| subdivide     | Number        | If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision). Only applicable for axes visualizing quantitative scales.| 
+| tickPadding   | Number        | The padding, in pixels, between ticks and text labels.|
+| tickSize      | Number        | The size, in pixels, of major, minor and end ticks.|
+| tickSizeMajor | Number        | The size, in pixels, of major ticks.|
+| tickSizeMinor | Number        | The size, in pixels, of minor ticks.|
+| tickSizeEnd   | Number        | The size, in pixels, of end ticks.|
+| offset        | Number, Object| If a number, then the value is the offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle. The offset can also be specified as an object with `scale` and `value` properties in which `scale` refers to the name of a scale and `value` is a value in the domain of the scale. The resulting value will be a number in the range of the scale.|
+| layer         | String        | A string indicating if the axis (and any gridlines) should be placed above or below the data marks. One of `"front"` (default) or `"back"`.|
+| grid          | Boolean       | A flag indicate if gridlines should be created in addition to ticks.|
+| properties    | Object        | Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).|
+
 
 ## Custom Axis Styles
 
