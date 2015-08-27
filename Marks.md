@@ -24,14 +24,17 @@ A mark definition typically looks something like this:
 
 ## Top-Level Mark Properties
 
-* __type__ [String] - The mark type (`rect`, `symbol`, `path`, `arc`, `area`, `line`, `rule`, `image`, `text`, `group`)
-* __name__ [String] - A unique name for the mark instance (optional). As of Vega v1.4.0, the SVG renderer adds the _unaltered_ name value as CSS class names on the enclosing SVG group (`g`) element for mark instances.
-* __description__ [String] - An optional description of this mark. Can be used as a comment.
-* __from__ [Object] - An object describing the data this mark set should visualize. The supported properties are `data` (the name of the data set to use) and `transform` (to provide an array of data transformations to apply). If the `data` property is not defined, the mark will attempt to inherit data from its parent group mark, if any. Otherwise, a default, single element data set is assumed.
-* __properties__ [Object] - An object containing the property set definitions.
-* __key__ [String] - A data field to use as a unique key for data binding. When a visualization's data is updated, the key value will be used to match data elements to existing mark instances. Use a key field to enable object constancy for transitions over dynamic data.
-* __delay__ [ValueRef -> Number] - The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.
-* __ease__ [String] - The transition easing function for mark updates. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).
+| Property      | Type          | Description    |
+| :------------ |:-------------:| :------------- |
+| type          | String        | The mark type (`rect`, `symbol`, `path`, `arc`, `area`, `line`, `rule`, `image`, `text`, `group`)|
+| name          | String        | A unique name for the mark instance (optional). As of Vega v1.4.0, the SVG renderer adds the _unaltered_ name value as CSS class names on the enclosing SVG group (`g`) element for mark instances.|
+| description   | String        | An optional description of this mark. Can be used as a comment.|
+| from          | Object        | An object describing the data this mark set should visualize. The supported properties are `data` (the name of the data set to use) and `transform` (to provide an array of data transformations to apply). If the `data` property is not defined, the mark will attempt to inherit data from its parent group mark, if any. Otherwise, a default, single element data set is assumed.|
+| properties    | Object        | An object containing the property set definitions.|
+| key           | String        | A data field to use as a unique key for data binding. When a visualization's data is updated, the key value will be used to match data elements to existing mark instances. Use a key field to enable object constancy for transitions over dynamic data.|
+| delay         | ValueRef -> Number | The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.|
+| ease          | String        | The transition easing function for mark updates. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).|
+
 
 ## Mark Property Sets
 
@@ -41,21 +44,30 @@ The rest of this page describes the available mark properties in greater detail.
 
 A value reference (or _ValueRef_) specifies the value for a given mark property. The value may be a constant or a value in the backing data, and may include the application of a scale transform to either.
 
-* __value__ [*] - A constant value. If _field_ is specified, this value is ignored.
-* __field__ [String | Object] - A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"price.min"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.
+| Name          | Type          | Description  |
+| :------------ |:-------------:| :------------|
+| value         | *             | A constant value. If _field_ is specified, this value is ignored.|
+| field         | String, Object| A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"price.min"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.|
 
-  If the _field_ proerty is an object, the following properties may be used:
-  * *datum* [String | Object] - Perform a lookup on the current data value (the default operation when `field` is a string).
-  * *group* [String | Object] - Use a property of the enclosing group mark element (e.g., `width` or `height`).
-  * *parent* [String | Object] - Use a property of the enclosing group mark's datum.
+If the _field_ proerty is an object, the following properties may be used:
 
-  These properties can be arbitrarily nested in order to perform _indirect_ field lookups. For example, `"field": {"parent": {"datum": "f"}}` will first retrieve the value of the `f` field on the current mark's data object. This value will then be used as the property name to lookup on the enclosing group mark's datum. 
+| Property      | Type          | Description    |
+| :------------ |:-------------:| :------------- |
+| datum         | String, Object| Perform a lookup on the current data value (the default operation when `field` is a string).|
+| group         | String, Object| Use a property of the enclosing group mark element (e.g., `width` or `height`).|
+| parent        | String, Object| Use a property of the enclosing group mark's datum.|
+
+These properties can be arbitrarily nested in order to perform _indirect_ field lookups. For example, `"field": {"parent": {"datum": "f"}}` will first retrieve the value of the `f` field on the current mark's data object. This value will then be used as the property name to lookup on the enclosing group mark's datum. 
 
   _Advanced Use_: `group` and `parent` properties can be given an optional `level` to access grandparents, and higher ancestors. For example, `"field": {"parent": "f", "level": 2}` will use the value of the `f` field of the grandparent's datum. By default, `level = 1` (i.e., parents).
-* __scale__ [String | Object] - The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name and follows the format described above. For example `{"datum": "s"}` will use the value of `s` on the current mark's data as the scale name, whereas `{"parent": "t"}` will use the value of `t` on the current group's data as the scale name.
-* __mult__ [Number] - A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.
-* __offset__ [Number] - A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.
-* __band__ [Boolean] - If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.
+
+| Property      | Type          | Description    |
+| :------------ |:-------------:| :------------- |
+| scale         | String, Object| The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name and follows the format described above. For example `{"datum": "s"}` will use the value of `s` on the current mark's data as the scale name, whereas `{"parent": "t"}` will use the value of `t` on the current group's data as the scale name.|
+| mult          | Number        | A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.|
+| offset        | Number        | A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.|
+| band          | Boolean       | If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.|
+  
 
 ### Examples
 
@@ -79,30 +91,37 @@ Typically color values are specified as a single value indicating an RGB color. 
 ```
 
 Vega supports the following color spaces:
-* [RGB](http://en.wikipedia.org/wiki/RGB_color_space), with properties `"r"`, `"g"`, and `"b"`.
-* [HSL](http://en.wikipedia.org/wiki/HSL_and_HSV) (hue, saturation, lightness), with properties `"h"`, `"s"`, and `"l"`.
-* [CIE LAB](http://en.wikipedia.org/wiki/Lab_color_space), with properties `"l"`, `"a"`, and `"b"`. A perceptual color space with distances based on human color judgments. The "L" dimension represents luminance, the "A" dimension represents green-red opposition and the "B" dimension represents blue-yellow opposition.
-* HCL (hue, chroma, lightness) with properties `"h"`, `"c"`, and `"l"`. This is a version of LAB which uses polar coordinates for the AB plane.
+
+| Name          | Description  |
+| :------------ | :------------|
+| [RGB](http://en.wikipedia.org/wiki/RGB_color_space)| with properties `"r"`, `"g"`, and `"b"`.|
+| [HSL](http://en.wikipedia.org/wiki/HSL_and_HSV)| (hue, saturation, lightness), with properties `"h"`, `"s"`, and `"l"`.|
+| [CIE LAB](http://en.wikipedia.org/wiki/Lab_color_space)| with properties `"l"`, `"a"`, and `"b"`. A perceptual color space with distances based on human color judgments. The "L" dimension represents luminance, the "A" dimension represents green-red opposition and the "B" dimension represents blue-yellow opposition.|
+| [HCL](https://en.wikipedia.org/wiki/Lab_color_space#Cylindrical_representation:_CIELCh_or_CIEHLC)            | (hue, chroma, lightness) with properties `"h"`, `"c"`, and `"l"`. This is a version of LAB which uses polar coordinates for the AB plane.|
 
 ### Templates
 
 For String-type properties (e.g., `text` for text marks), a special `template` property can be used instead of a Value Reference. The specified template string can make sure of handlebars, such as ``{{datum.price}}``, to refer to data fields. `datum`, `parent`, and `group` are available for use within the handlebars, and dot notation may be used to refer to nested properties.
 
 Handlebars also support a number of *filters* for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may take one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
-- _length_ - return the length of a string.
-- _lower_ - maps a string to lowercase (calls `String.toLowerCase()`).
-- _upper_ - maps a string to uppercase (calls `String.toUpperCase()`).
-- _lower-locale_ - maps a string to lowercase (calls `String.toLocaleLowerCase()`).
-- _upper-locale_ - maps a string to uppercase (calls `String.toLocaleUpperCase()`).
-- _trim_ - remove whitespace at the beginning and end of a string (calls `String.trim()`).
-- _left:n_ - returns the _n_ left-most characters of a string.
-- _right:n_ - returns the _n_ right-most characters of a string.
-- _mid:n_ - returns the _n_ central characters of a string.
-- _slice:a,b_ - returns a substring according to `String.slice(a, b)`.
-- _pad:n,pos_ - pads the string with whitespace using the provided length (_n_) and optional position argument (_pos_).
-- _truncate:n,pos_ - truncates the string with the provided length (_n_) and an optional position argument (_pos_).
-- _number:fmt_ - formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.
-- _time:fmt_ - formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.
+
+| Name          | Description  |
+| :------------ | :------------|
+| length        | return the length of a string.|
+| lower         | maps a string to lowercase (calls `String.toLowerCase()`).|
+| upper         | maps a string to uppercase (calls `String.toUpperCase()`).|
+| lower-locale  | maps a string to lowercase (calls `String.toLocaleLowerCase()`).|
+| upper-locale  | maps a string to uppercase (calls `String.toLocaleUpperCase()`).|
+| trim          | remove whitespace at the beginning and end of a string (calls `String.trim()`).|
+| left:n        | returns the _n_ left-most characters of a string.|
+| right:n       | returns the _n_ right-most characters of a string.|
+| mid:n         | returns the _n_ central characters of a string.|
+| slice:a,b     | returns a substring according to `String.slice(a, b)`.|
+| pad:n,pos     | pads the string with whitespace using the provided length (_n_) and optional position argument (_pos_).|
+| truncate:n,pos| truncates the string with the provided length (_n_) and an optional position argument (_pos_).|
+| number:fmt    | formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.|
+| time:fmt      | formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.|
+
 
 For example,
 ```json
@@ -138,20 +157,23 @@ Here, the `isSelected` predicate is invoked with an `id` argument (argument valu
 
 ## Shared Visual Properties
 
-* __x__ [ValueRef -> Number] - The first (typically left-most) x-coordinate.
-* __x2__ [ValueRef -> Number] - The second (typically right-most) x-coordinate.
-* __width__ [ValueRef -> Number] - The width of the mark (if supported).
-* __y__ [ValueRef -> Number] - The first (typically top-most) y-coordinate.
-* __y2__ [ValueRef -> Number] - The second (typically bottom-most) y-coordinate.
-* __height__ [ValueRef -> Number] - The height of the mark (if supported).
-* __opacity__ [ValueRef -> Number] - The overall opacity.
-* __fill__ [ValueRef -> Color] - The fill color.
-* __fillOpacity__ [ValueRef -> Number] - The fill opacity.
-* __stroke__ [ValueRef -> Color] - The stroke color.
-* __strokeWidth__ [ValueRef -> Number] - The stroke width, in pixels.
-* __strokeOpacity__ [ValueRef -> Number] - The stroke opacity.
-* __strokeDash__ [ValueRef -> Array] - An array of alternating stroke, space lengths for creating dashed or dotted lines.
-* __strokeDashOffset__ [ValueRef -> Number] - The offset (in pixels) into which to begin drawing with the stroke dash array.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| x                   | ValueRef -> Number  | The first (typically left-most) x-coordinate.|
+| x2                  | ValueRef -> Number  | The second (typically right-most) x-coordinate.|
+| width               | ValueRef -> Number  | The width of the mark (if supported).|
+| y                   | ValueRef -> Number  | The first (typically top-most) y-coordinate.|
+| y2                  | ValueRef -> Number  | The second (typically bottom-most) y-coordinate.|
+| height              | ValueRef -> Number  | The height of the mark (if supported).|
+| opacity             | ValueRef -> Number  | The overall opacity.|
+| fill                | ValueRef -> Color   | The fill color.|
+| fillOpacity         | ValueRef -> Number  | The fill opacity.|
+| stroke              | ValueRef -> Color   | The stroke color.|
+| strokeWidth         | ValueRef -> Number  | The stroke width, in pixels.|
+| strokeOpacity       | ValueRef -> Number  | The stroke opacity.|
+| strokeDash          | ValueRef -> Array   | An array of alternating stroke, space lengths for creating dashed or dotted lines.|
+| strokeDashOffset    | ValueRef -> Number  | The offset (in pixels) into which to begin drawing with the stroke dash array.|
+
 
 For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized.
 
@@ -163,50 +185,64 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 
 ## symbol
 
-* __size__ [ValueRef -> Number] - The pixel area of the symbol. For example: in the case of circles, the radius is determined in part by the square root of the size value.
-* __shape__ [ValueRef -> String] - The symbol shape to use. One of `circle` (default), `square`, `cross`, `diamond`, `triangle-up`, or `triangle-down`
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| size                | ValueRef -> Number  | The pixel area of the symbol. For example: in the case of circles, the radius is determined in part by the square root of the size value.|
+| shape               | ValueRef -> String  | The symbol shape to use. One of `circle` (default), `square`, `cross`, `diamond`, `triangle-up`, or `triangle-down`|
 
 ## path
 
-* __path__ [ValueRef -> PathString] - A path definition in the form of an SVG Path string.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| path                | ValueRef -> PathString| A path definition in the form of an SVG Path string.|
 
 ## arc
 
-* __innerRadius__ [ValueRef -> Number] - The inner radius of the arc, in pixels.
-* __outerRadius__ [ValueRef -> Number] - The outer radius of the arc, in pixels.
-* __startAngle__ [ValueRef -> Number] - The start angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.
-* __endAngle__ [ValueRef -> Number] - The end angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| innerRadius         | ValueRef -> Number  | The inner radius of the arc, in pixels.|
+| outerRadius         | ValueRef -> Number  | The outer radius of the arc, in pixels.|
+| startAngle          | ValueRef -> Number  | The start angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
+| endAngle            | ValueRef -> Number  | The end angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
 
 ## area
 
-* __interpolate__ [ValueRef -> String] - The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.
-* __tension__ [ValueRef -> Number] - Depending on the interpolation type, sets the tension parameter.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| interpolate         | ValueRef -> String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.|
+| tension             | ValueRef -> Number  | Depending on the interpolation type, sets the tension parameter.|
 
 ## line
 
-* __interpolate__ [ValueRef -> String] - The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.
-* __tension__ [ValueRef -> Number] - Depending on the interpolation type, sets the tension parameter.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| interpolate         | ValueRef -> String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.|
+| tension             | ValueRef -> Number  | Depending on the interpolation type, sets the tension parameter.|
 
 ## image
 
-* __url__ [ValueRef -> String] - The URL from which to retrieve the image.
-* __align__ [ValueRef -> String] - The horizontal alignment of the image. One of `left`, `right`, `center`.
-* __baseline__ [ValueRef -> String] - The vertical alignment of the image. One of `top`, `middle`, `bottom`.
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| url                 | ValueRef -> String  | The URL from which to retrieve the image.|
+| align               | ValueRef -> String  | The horizontal alignment of the image. One of `left`, `right`, `center`.|
+| baseline            | ValueRef -> String  | The vertical alignment of the image. One of `top`, `middle`, `bottom`.|
 
 ## text
 
-* __text__ [ValueRef -> String] - The text to display.
-* __align__ [ValueRef -> String] - The horizontal alignment of the text. One of `left`, `right`, `center`.
-* __baseline__ [ValueRef -> String] - The vertical alignment of the text. One of `top`, `middle`, `bottom`.
-* __dx__ [ValueRef -> Number] - The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.
-* __dy__ [ValueRef -> Number] - The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.
-* __radius__ [ValueRef -> Number] - Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.
-* __theta__ [ValueRef -> Number] - Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".
-* __angle__ [ValueRef -> Number] - The rotation angle of the text, in degrees.
-* __font__ [ValueRef -> String] - The typeface to set the text in (e.g., `Helvetica Neue`).
-* __fontSize__ [ValueRef -> Number] - The font size, in pixels.
-* __fontWeight__ [ValueRef -> String] - The font weight (e.g., `bold`).
-* __fontStyle__ [ValueRef -> String] - The font style (e.g., `italic`).
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| text                | ValueRef -> String  | The text to display.|
+| align               | ValueRef -> String  | The horizontal alignment of the text. One of `left`, `right`, `center`.|
+| baseline            | ValueRef -> String  | The vertical alignment of the text. One of `top`, `middle`, `bottom`.|
+| dx                  | ValueRef -> Number  | The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.|
+| dy                  | ValueRef -> Number  | The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.|
+| radius              | ValueRef -> Number  | Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.|
+| theta               | ValueRef -> Number  | Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".|
+| angle               | ValueRef -> Number  | The rotation angle of the text, in degrees.|
+| font                | ValueRef -> String  | The typeface to set the text in (e.g., `Helvetica Neue`).|
+| fontSize            | ValueRef -> Number  | The font size, in pixels.|
+| fontWeight          | ValueRef -> String  | The font weight (e.g., `bold`).|
+| fontStyle           | ValueRef -> String  | The font style (e.g., `italic`).|
 
 ## group
 
