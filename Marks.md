@@ -47,15 +47,15 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 | Name          | Type          | Description  |
 | :------------ |:-------------:| :------------|
 | value         | *             | A constant value. If _field_ is specified, this value is ignored.|
-| field         | String, Object| A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"price.min"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.|
+| field         | String &#124; Object| A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"price.min"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.|
 
 If the _field_ proerty is an object, the following properties may be used:
 
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
-| datum         | String, Object| Perform a lookup on the current data value (the default operation when `field` is a string).|
-| group         | String, Object| Use a property of the enclosing group mark element (e.g., `width` or `height`).|
-| parent        | String, Object| Use a property of the enclosing group mark's datum.|
+| datum         | String &#124; Object| Perform a lookup on the current data value (the default operation when `field` is a string).|
+| group         | String &#124; Object| Use a property of the enclosing group mark element (e.g., `width` or `height`).|
+| parent        | String &#124; Object| Use a property of the enclosing group mark's datum.|
 
 These properties can be arbitrarily nested in order to perform _indirect_ field lookups. For example, `"field": {"parent": {"datum": "f"}}` will first retrieve the value of the `f` field on the current mark's data object. This value will then be used as the property name to lookup on the enclosing group mark's datum. 
 
@@ -63,7 +63,7 @@ These properties can be arbitrarily nested in order to perform _indirect_ field 
 
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
-| scale         | String, Object| The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name and follows the format described above. For example `{"datum": "s"}` will use the value of `s` on the current mark's data as the scale name, whereas `{"parent": "t"}` will use the value of `t` on the current group's data as the scale name.|
+| scale         | String &#124; Object| The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name and follows the format described above. For example `{"datum": "s"}` will use the value of `s` on the current mark's data as the scale name, whereas `{"parent": "t"}` will use the value of `t` on the current group's data as the scale name.|
 | mult          | Number        | A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.|
 | offset        | Number        | A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.|
 | band          | Boolean       | If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.|
