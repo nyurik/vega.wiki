@@ -434,7 +434,7 @@ Sorts the values of a data set (whether it be flat or faceted).
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| by                  | Field, Array&lt;Field&gt; | A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.|
+| by                  | Field &#124; Array&lt;Field&gt; | A list of fields to use as sort criteria. By default, ascending order is assumed. Field names may be prepended with a "-" (minus) character to indicate descending order.|
 
 _Output_
 
@@ -501,9 +501,9 @@ Note that the __force__ transform modifies the nodes data only. It does _not_ mo
 | bound               | Boolean             | A flag indicating if the layout should constrain node positions to layout __size__. True by default.|
 | interactive         | Boolean             | A flag indicating if the layout should run in interactive mode, using an animated layout until convergence. False by default.|
 | iterations          | Number              | The number of iterations to run the force directed layout when not in __interactive__ mode. The default value is 500.|
-| charge              | Number, Field       | The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.|
-| linkDistance        | Number, Field       | Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.|
-| linkStrength        | Number, Field       | Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.|
+| charge              | Number &#124; Field       | The strength of the charge each node exerts. If the parameter value is a number, it will be used for all nodes. If the parameter is a field definition, the _charge_ will be determined by the data. The default value is -30. Negative values indicate a repulsive force, positive values an attractive force.|
+| linkDistance        | Number &#124; Field       | Determines the length of edges, in pixels. If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkDistance_ will be determined by the data. The default value is 20.|
+| linkStrength        | Number &#124; Field       | Determines the tension of edges (the spring constant). If the parameter value is a number, it will be used for all edges. If the parameter is a field definition, the _linkStrength_ will be determined by the data. The default value is 1.|
 | friction            | Number              | The strength of the friction force used to stabilize the layout.|
 | theta               | Number              | The theta parameter for the Barnes-Hut algorithm, which is used to compute charge forces between nodes.|
 | gravity             | Number              | The strength of the pseudo-gravity force that pulls nodes towards the center of the layout area.|
@@ -715,7 +715,7 @@ Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | field               | Field               | The values to use to determine the area of each leaf-level treemap cell.|
-| padding             | Number, Array<Number>| The padding (in pixels) to provide around internal nodes in the treemap. For example, this might be used to create space to label the internal nodes. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
+| padding             | Number &#124; Array<Number>| The padding (in pixels) to provide around internal nodes in the treemap. For example, this might be used to create space to label the internal nodes. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
 | ratio               | Number              | The target aspect ratio for the layout to optimize. The default value is the golden ratio, (1 + sqrt(5))/2 =~ 1.618.|
 | round               | Boolean             | If true, treemap cell dimensions will be rounded to integer pixels.|
 | size                | Array<Number>       | The dimensions [width, height] of the treemap layout. Defaults to the width and height of the enclosing data rectangle or group.|
@@ -777,12 +777,12 @@ Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The _
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| font                | String, Field       | The font face to use within the word cloud, or a field containing the font value.|
-| fontSize            | Number, Field       | The font size for a word, in pixels, or a field containing the size value.|
-| fontStyle           | String, Field       | The font style (e.g., `"italic"`) to use, or a field containing the style value.|
-| fontWeight          | String, Field       | The font weight (e.g., `"bold"`) to use, or a field containing the weight value.|
+| font                | String &#124; Field       | The font face to use within the word cloud, or a field containing the font value.|
+| fontSize            | Number &#124; Field       | The font size for a word, in pixels, or a field containing the size value.|
+| fontStyle           | String &#124; Field       | The font style (e.g., `"italic"`) to use, or a field containing the style value.|
+| fontWeight          | String &#124; Field       | The font weight (e.g., `"bold"`) to use, or a field containing the weight value.|
 | fontScale           | Array&lt;Number&gt;, Null | The minimum and maximum font size to use. The values of the __fontSize__ parameter will be rescaled to this range according to a square-root transform (so that area more accurately represents the value). The default value is `[10, 50]`. If set to `null`, the __fontSize__ values will be used as-is.|
-| padding             | Number, Array&lt;Number&gt;| The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
+| padding             | Number &#124; Array&lt;Number&gt;| The padding (in pixels) to provide around text in the word cloud. The padding value can either be a single number or an array of four numbers [top, right, bottom, left]. The default padding is zero pixels.|
 | rotate              | Field               | The data field containing a rotation angle for a word (assumed zero by default).|
 | size                | Array&lt;Number&gt; | The dimensions [width, height] of the wordcloud layout.|
 | spiral              | String              | The spiral type to use for the layout. One of `"archimedean"` (the default) or `"rectangular"`.|
