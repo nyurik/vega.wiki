@@ -42,7 +42,7 @@ A signal definition, and it's use in the rest of a specification, looks somethin
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | name                | String              | A unique name for the signal. Reserved keywords (including `datum`, `event`, `signals` and [[function names|Expressions]]) may not be used.| 
-| init                | Object, *           | The initial value of the signal. If `init` is an object with an `expr` property, the expression is evaluated to produce the signal's initial value. An additional `scale` property can also be specified to invoke a [Scoped Scale Reference](#scoped-scale-references).|
+| init                | Object &#124; *           | The initial value of the signal. If `init` is an object with an `expr` property, the expression is evaluated to produce the signal's initial value. An additional `scale` property can also be specified to invoke a [Scoped Scale Reference](#scoped-scale-references).|
 
 ### Expression Values
 
@@ -119,7 +119,7 @@ If the scope scale reference is an object, the following properties are availabl
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | name                | String              | The name of the scale.|
-| scope               | String, [SignalRef](#using-and-referencing-signals) | An expression or signal reference to a group mark that contains this scale. If no scope is specified, the scale is expected to be defined at the top-level.|
+| scope               | String &#124; [SignalRef](#using-and-referencing-signals) | An expression or signal reference to a group mark that contains this scale. If no scope is specified, the scale is expected to be defined at the top-level.|
 | invert              | Boolean             | If true, an inverse of the scale transform is applied (i.e., transforming the signal value from the visual range to the data domain).|
 
 For example, in the following specification, the group mark named `cell` is captured by the corresponding signal. This signal is used to lookup the `x` scale, which subsequently inverts the value of the `start_x` signal. 
