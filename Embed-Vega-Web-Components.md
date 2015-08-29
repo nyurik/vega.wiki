@@ -8,7 +8,7 @@ The [vega-embed](http://github.com/vega/vega-embed) module provides advanced sup
 
 This last feature provides a powerful and convenient way to interact with a visualization by adding interactive widgets such as sliders, text fields, dropdown menus, and radio boxes. For Vega specifications without interactive [signals](Signals) defined, vega-embed provides _rewriting rules_ for injecting interactivity into an existing spec.
 
-To see examples of vega-embed in action, take a look at the "Parameterized" example specs in the online [Vega Editor](http://vega.github.io/vega-editor). For instance, the [interactive job voyager](http://vega.github.io/vega-editor/?spec=jobs-params) or [configurable force layout](http://vega.github.io/vega-editor/?spec=force-params).
+For examples of vega-embed in action, take a look at the "Parameterized" specs in the [Vega Editor](http://vega.github.io/vega-editor), including the [interactive job voyager](http://vega.github.io/vega-editor/?spec=jobs-params) or [configurable force layout](http://vega.github.io/vega-editor/?spec=force-params).
 
 ## Using Embedded Web Components
 
