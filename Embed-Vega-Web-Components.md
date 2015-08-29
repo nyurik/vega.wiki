@@ -3,7 +3,7 @@
 The [vega-embed](http://github.com/vega/vega-embed) module provides advanced support for embedding interactive Vega views into web pages. The primary features include:
 
 - Load Vega specs from source text, parsed JSON, or URLs.
-- Add action links to the visualization such as "View Source" and "Open in Vega Editor".
+- Add action links such as "View Source" and "Open in Vega Editor".
 - Parameterize visualizations with auto-generated dynamic query widgets.
 
 This last feature provides a powerful and convenient way to interact with a visualization by adding interactive widgets such as sliders, text fields, dropdown menus, and radio boxes. For Vega specifications without interactive [signals](Signals) defined, vega-embed provides _rewriting rules_ for injecting interactivity into an existing spec.
