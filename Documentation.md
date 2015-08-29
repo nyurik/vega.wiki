@@ -31,4 +31,5 @@ Documentation for each major component of a Vega specification can be found on t
 | [[Signals]]         | Dynamic variables to drive interactive behaviors.|
 | [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
 | [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
+| [Web Embedding](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
 | [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
