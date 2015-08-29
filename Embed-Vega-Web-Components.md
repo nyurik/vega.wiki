@@ -79,7 +79,7 @@ The `spec` property contains a standard Vega specification, in this case definin
 
 At this point you may have noticed an important detail: the visualization specification has no signals defined, and the `geopath` transform doesn't even have a rotation parameter defined! (Note that `geopath` does support a `rotate` option, which defaults to 0 and was omitted from the original spec.) To address these issues, our parameter definition includes a `rewrite` rule.
 
-Each re-write rule is a JSON access path string that points to a place in the Vega specification we would like to parameterize. Here we include a single rewrite rule of `"data[0].transform[0].rotate", which says to add a `rotate` parameter to the first `transform` of the first `data` source.
+Each re-write rule is a JSON access path string that points to a place in the Vega specification we would like to parameterize. Here we include a single rewrite rule of `data[0].transform[0].rotate`, which says to add a `rotate` parameter to the first `transform` of the first `data` source.
 
 Based on the provided parameter definitions, the vega-embed module will first check to see if the signals modified by the parameters exist in the spec. If not, it will add them in a modified spec. It will then process the rewrite rules, either overwriting existing properties or adding new ones to reference the appropriate signal.
 
