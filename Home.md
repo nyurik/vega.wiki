@@ -18,7 +18,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 | [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
 | [[Expressions]]     | Expression language for filters, formulas and signals.|
 | [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
-| [[Embed Vega Web Components]] | Embed interactive views and query widgets into web pages. |
+| [Embed Web Components](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
 | [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
 
 ## Tutorials and Miscellaneous
