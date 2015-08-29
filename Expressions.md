@@ -45,37 +45,37 @@ All expression language functions, grouped by category.
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `isNaN`		| checks if a value is not-a-number (same as JavaScript `isNaN`) |
+| `isNaN`	| checks if a value is not-a-number (same as JavaScript `isNaN`) |
 | `isFinite` 	| checks if a value is a finite number (same as JavaScript `isFinite`) |
-| `abs` 		| absolute value (alias to `Math.abs`) |
-| `acos` 		| trigonometric arccosine (alias to `Math.acos`) |
-| `asin` 		| trigonometric arcsine (alias to `Math.asin`) |
-| `atan` 		| trigonometric arctangent (alias to `Math.atan`) |
-| `atan2` 		| returns the arctangent of the quotient of its arguments (alias to `Math.atan2`) |
-| `ceil` 		| rounds to the nearest integer of greater value (alias to `Math.ceil`) |
-| `cos` 		| trigonometric cosine (alias to `Math.cos`) |
-| `exp` 		| raises _e_ to the provided exponent (alias to `Math.exp`) | 
-| `floor` 		| rounds to the nearest integer of lower value (alias to `Math.floor`) |
-| `log` 		| natural logarithm function (alias to `Math.log`) |
+| `abs` 	| absolute value (alias to `Math.abs`) |
+| `acos` 	| trigonometric arccosine (alias to `Math.acos`) |
+| `asin` 	| trigonometric arcsine (alias to `Math.asin`) |
+| `atan` 	| trigonometric arctangent (alias to `Math.atan`) |
+| `atan2` 	| returns the arctangent of the quotient of its arguments (alias to `Math.atan2`) |
+| `ceil` 	| rounds to the nearest integer of greater value (alias to `Math.ceil`) |
+| `cos` 	| trigonometric cosine (alias to `Math.cos`) |
+| `exp` 	| raises _e_ to the provided exponent (alias to `Math.exp`) | 
+| `floor` 	| rounds to the nearest integer of lower value (alias to `Math.floor`) |
+| `log` 	| natural logarithm function (alias to `Math.log`) |
 | `max`     	| return the maximum argument (alias to `Math.max`) |
-| `min` 		| returns the minimum argument value (alias to `Math.min`) |
-| `pow` 		| exponentiates the first argument by the second argument (alias to `Math.pow`) |
-| `random` 		| generates a pseudo-random number in the range [0,1) (alias to `Math.random`) |
-| `round` 		| rounds to the nearest integer (alias to `Math.round`) |
-| `sin` 		| trigonometric sine (alias to `Math.sin`) |
-| `sqrt` 		| square root function (alias to `Math.sqrt`) |
-| `tan` 		| trigonometric tangent (alias to `Math.tan`) |
-| `clamp` 		| restricts a value between a specified min and max (e.g. `clamp(value, min, max)`) |
+| `min` 	| returns the minimum argument value (alias to `Math.min`) |
+| `pow` 	| exponentiates the first argument by the second argument (alias to `Math.pow`) |
+| `random` 	| generates a pseudo-random number in the range [0,1) (alias to `Math.random`) |
+| `round` 	| rounds to the nearest integer (alias to `Math.round`) |
+| `sin` 	| trigonometric sine (alias to `Math.sin`) |
+| `sqrt` 	| square root function (alias to `Math.sqrt`) |
+| `tan` 	| trigonometric tangent (alias to `Math.tan`) |
+| `clamp` 	| restricts a value between a specified min and max (e.g. `clamp(value, min, max)`) |
 
 
 ### Date/Time Functions
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `now`			| returns the timestamp for the current time |
+| `now`		| returns the timestamp for the current time |
 | `datetime`    | constructs a new `Date` instance |
 | `date`        | returns the day of the month for a given date input, in local time |
-| `day`  		| return the day of the week for a given date input, in local time |
+| `day`  	| return the day of the week for a given date input, in local time |
 | `year`        | returns the year for a given date input, in local time |
 | `month`       | returns the (zero-based) month for a given date input, in local time |
 | `hours`       | returns the hours component for a given date input, in local time |
@@ -98,7 +98,7 @@ All expression language functions, grouped by category.
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `length` 		| returns the length of an array or string |
+| `length` 	| returns the length of an array or string |
 | `indexof` 	| returns the first index of an element (for array inputs) or substring (for string inputs) |
 | `lastindexof` | returns the last index of an element (for array inputs) or substring (for string inputs) |
 
@@ -109,9 +109,9 @@ All expression language functions, grouped by category.
 | :------------ | :------------- |
 | `parseFloat` 	| parses a string to a floating-point value (same as JavaScript `parseFloat`) |
 | `parseInt` 	| parses a string to an integer value (same as JavaScript `parseInt`) |
-| `upper` 		| transforms a string to upper-case |
-| `lower` 		| transforms a string to lower-case |
-| `slice` 		| slices a string into a substring (alias to `String.slice`) |
+| `upper` 	| transforms a string to upper-case |
+| `lower` 	| transforms a string to lower-case |
+| `slice` 	| slices a string into a substring (alias to `String.slice`) |
 | `substring` 	| extracts a substring from a string (alias to `String.substring`) |
 
 
@@ -119,21 +119,22 @@ All expression language functions, grouped by category.
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `test` 		| evaluates a regular expression against a string, returning true if the string matches the pattern, false otherwise. _Example_: `test(/\\d{3}/, "32-21-9483") -> true` |
+| `regexp` 	| creates a regular expression instance from input strings (same as JavaScript `RegExp`) |
+| `test` 	| evaluates a regular expression against a string, returning true if the string matches the pattern, false otherwise. _Example_: `test(/\\d{3}/, "32-21-9483") -> true` |
 
 
 ### Control Flow Functions
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `if`			| if the first argument evaluates true then the second argument is returned, otherwise the third argument is returned (`if(a, b, c)` is equivalent to `a ? b : c`) |
+| `if`		| if the first argument evaluates true then the second argument is returned, otherwise the third argument is returned (`if(a, b, c)` is equivalent to `a ? b : c`) |
 
 
 ### Hyperlink Functions
 
 | Function      | Description    |
 | :------------ | :------------- |
-| `open` 		| opens a hyperlink (alias to `window.open`). This function is only valid when running in the browser. It should not be invoked within a server-side (e.g., node.js) environment. |
+| `open` 	| opens a hyperlink (alias to `window.open`). This function is only valid when running in the browser. It should not be invoked within a server-side (e.g., node.js) environment. |
 
 ### Event Functions
 
@@ -143,6 +144,5 @@ These functions are only legal when performing event processing, for example wit
 | :------------ | :------------- |
 | `eventItem` 	| a zero-argument function that returns the current scenegraph item that is the subject of the event. |
 | `eventGroup` 	| returns the scenegraph group mark item within which the current event has occurred. If no arguments are provided, the immediate parent group is returned. If a group name is provided, the matching ancestor group item is returned. |
-| `eventX` 		| returns the x-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
-| `eventY` 		| returns the y-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
-
+| `eventX` 	| returns the x-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
+| `eventY` 	| returns the y-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
