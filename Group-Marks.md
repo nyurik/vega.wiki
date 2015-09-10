@@ -28,7 +28,7 @@ Groups can also contain their own `scales`, `axes`, and `legends` definitions. T
 ## Examples
 
 Groups are perhaps more easily understood by example. The visualization specifications included with the online Vega editor showcase a number of use cases for groups, including:
-* The [stacked_area](http://vega.github.io/vega/editor/index.html?spec=stacked_area) and [jobs](http://vega.github.io/vega/editor/index.html?spec=jobs) examples use a __facet__ transform to gather data into individual series (or stacks). A group mark is then used to layer each stack. In this case, each group has the same position.
-* The [barley](http://vega.github.io/vega/editor/index.html?spec=barley) example similarly uses facets and group marks, but rather than layering data, each sub-group is placed in its own plot to create a small multiples display. In addition, a group-level scale is used to conveniently place items along the y-axis in each plot.
-* The [grouped_bar](http://vega.github.io/vega/editor/index.html?spec=grouped_bar) example uses the group mark to subdivide data to create a grouped bar chart display.
-* The [scatter_matrix](http://vega.github.io/vega/editor/index.html?spec=scatter_matrix) example uses the __cross__ transform and group marks to create a scatter plot matrix display.
+* The [stacked_area](http://vega.github.io/vega-editor/index.html?spec=stacked_area) and [jobs](http://vega.github.io/vega-editor/index.html?spec=jobs) examples use a __facet__ transform to gather data into individual series (or stacks). A group mark is then used to layer each stack. In this case, each group has the same position.
+* The [barley](http://vega.github.io/vega-editor/index.html?spec=barley) example similarly uses facets and group marks, but rather than layering data, each sub-group is placed in its own plot to create a small multiples display. In addition, a group-level scale is used to conveniently place items along the y-axis in each plot.
+* The [grouped_bar](http://vega.github.io/vega-editor/index.html?spec=grouped_bar) example uses the group mark to subdivide data to create a grouped bar chart display.
+* The [scatter_matrix](http://vega.github.io/vega-editor/index.html?spec=scatter_matrix) example uses the __cross__ transform and group marks to create a scatter plot matrix display.
