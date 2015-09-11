@@ -211,6 +211,7 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
+| orient              | ValueRef -> String  | The orientation of this area mark. One of `horizontal` (the default) or `vertical`.|
 | interpolate         | ValueRef -> String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.|
 | tension             | ValueRef -> Number  | Depending on the interpolation type, sets the tension parameter.|
 
