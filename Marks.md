@@ -161,9 +161,11 @@ Here, the `isSelected` predicate is invoked with an `id` argument (argument valu
 | :------------------ |:-------------------:| :------------|
 | x                   | ValueRef -> Number  | The first (typically left-most) x-coordinate.|
 | x2                  | ValueRef -> Number  | The second (typically right-most) x-coordinate.|
+| xc                  | ValueRef -> Number  | The center x-coordinate (incompatible with _x_ and _x2_).|
 | width               | ValueRef -> Number  | The width of the mark (if supported).|
 | y                   | ValueRef -> Number  | The first (typically top-most) y-coordinate.|
 | y2                  | ValueRef -> Number  | The second (typically bottom-most) y-coordinate.|
+| yc                  | ValueRef -> Number  | The center y-coordinate (incompatible with _x_ and _x2_).|
 | height              | ValueRef -> Number  | The height of the mark (if supported).|
 | opacity             | ValueRef -> Number  | The overall opacity.|
 | fill                | ValueRef -> Color   | The fill color.|
