@@ -18,7 +18,7 @@ Within the Vega project directories, you can use `./bin/vg2png` or `./bin/vg2svg
 
 ### Examples
 
-In the top-level Vega directory, you can run the following from the command line.
+In the top-level Vega directory, you can run the following from the command line. Be sure you have run `npm install` in the top-level Vega directory to insure all dependencies are available.
 
 Render the bar chart example to a PNG file:
 ```
