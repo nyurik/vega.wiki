@@ -49,7 +49,7 @@ Once a visualization component has been instantiated and configured, the `update
 
 The `chart` constructor returns an instance of `vg.View`, which provides a public API for further runtime customization of the visualization, including the addition of event listeners for interaction. The documentation below describes the available methods of the view component. Each can be invoked using a method chaining style. For example, the following code changes the size and rendering method for an existing view: `view.width(500).height(200).renderer("svg").update()`.
 
-| Property            | Type                | Description  |
+| Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
 | width               | Integer             | Sets the width of the view canvas, in pixels.|
 | height              | Integer             | Sets the height of the view canvas, in pixels.|
@@ -60,11 +60,16 @@ The `chart` constructor returns an instance of `vg.View`, which provides a publi
 | signal              | String              | A getter/setter for signal values. The first argument is a signal name. If no second argument is specified, returns the signal's current value. If a second argument is specified, sets the signal value. The _update_ method must be called to reflect new signal values on the visualization.  |
 | initialize          | String &#124; DOMElement  | Initializes the view component for use under the input DOM element. The input value can either be a DOM object or a CSS selector. Note that Vega may remove or change any existing content in the DOM element. Clients should rarely if ever invoke this method, as it is invoked by the chart view constructor.|
 | render              | Array&lt;SceneItems&gt;| Causes the current scene to be redrawn as-is. If no arguments are provided, the full scene is redrawn. If an array of scenegraph items are provided as input, just those items will be redrawn.|
-| update              | Object              | Invokes an update for the visualization. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered. The update function takes an optional options hash as its single argument. The following options are supported:|
-| _props_             | String              | A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. This option should only be used _after_ a full build of the visualization has been performed.|
-| _items_             | SceneItem, Array&lt;SceneItem&gt;| A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. This option should only be used _after_ a full build of the visualization has been performed.|
-| _duration_          | Number              | The length of an animated transition for this update, in milliseconds. If unspecified, a static (zero second) transition will be used.| 
-| _ease_              | String              | The easing function for the animated transition. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).|
+| update              | Object              | Invokes an update for the visualization. If no arguments are provided, the full scenegraph will be constructed according to the current data sets, all visual encoders will be run, and then the scene will be rendered.|
+
+The update function takes an optional options hash as its single argument. The following options are supported:
+
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| props             | String              | A string indicating the name of the mark property set to run (e.g., `"update"` or `"hover"`). This allows targeted invocation of specific mark property encodings. This option should only be used _after_ a full build of the visualization has been performed.|
+| items             | SceneItem, Array&lt;SceneItem&gt;| A single scenegraph item or an array of scenegraph items to update. All visual encoding and rendering will be limited to just these input items. This option should only be used _after_ a full build of the visualization has been performed.|
+| duration          | Number              | The length of an animated transition for this update, in milliseconds. If unspecified, a static (zero second) transition will be used.| 
+| ease              | String              | The easing function for the animated transition. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).|
 
 _Examples_
 
@@ -78,7 +83,7 @@ _Examples_
 
 `view.update({props:"hover", items:item, duration:500, ease:"bounce-in"})` - Updates the view to show the hover properties of the given scenegraph item, using a 500ms animated transition.
 
-| Name                | Type                | Description  |
+| Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
 | on                  | String &#124; Function    | Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the actual DOM event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.|
 
@@ -90,7 +95,7 @@ _Examples_
 
 `view.on("mouseover.custom", func)` - Adds the event listener function `func` to receive "mouseover" events, using a special suffix to aid targeted removal of the listener later on.
 
-| Name                | Type                | Description  |
+| Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
 | off                 | String &#124; Function    | Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.|
 
@@ -102,7 +107,8 @@ _Examples_
 
 `view.off("mouseout", func)` - Removes the specific event listener function `func` registered on "mouseout" events.
 
-| Name                | Type                | Description  |
+| Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
 | onSignal            | String &#124; Function    | Adds a signal listener. The first argument should be the name of the signal to listen to. The second argument should be a callback function that accepts two arguments: the name of the signal, and its current value.| 
 | offSignal           | String &#124; Function    | Removes one or more signal listeners. The first argument should be the name of the signal for which to remove listeners. If only one argument is provided, all listeners registered on the specified signal will be removed. The second (optional) argument should be a specific signal listener callback to remove.|
+| toImageURL          | String     |  Generates a URL to a generated `png` or `svg` file. The returned URL can be opened in a new browser window or (on supporting browsers) made into a downloadable link via an `a` tag with `href` set to the provided URL and the `download` attribute set to the desired file name.|
