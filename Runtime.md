@@ -85,7 +85,7 @@ _Examples_
 
 | Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
-| on                  | String &#124; Function    | Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the actual DOM event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.|
+| on                  | String, Function    | Adds an event listener. The first argument should be the event name to listen to (event names of the form `"click.custom"` are allowed to enable easier removal of specific listeners; the actual DOM event name is assumed to be the text before the first dot character). The second argument should be a callback function that accepts two arguments: a DOM Event object and a scenegraph item.|
 
 _Examples_
 
@@ -97,7 +97,7 @@ _Examples_
 
 | Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
-| off                 | String &#124; Function    | Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.|
+| off                 | String, Function    | Removes one or more event listeners. The first argument indicates the event name for which to remove listeners. If only one argument is provided, all listeners registered with that same string will be removed. The second (optional) argument should be a specific event listener callback to remove.|
 
 _Examples_
 
@@ -109,6 +109,6 @@ _Examples_
 
 | Method              | Parameter(s)        | Description  |
 | :------------------ |:-------------------:| :------------|
-| onSignal            | String &#124; Function    | Adds a signal listener. The first argument should be the name of the signal to listen to. The second argument should be a callback function that accepts two arguments: the name of the signal, and its current value.| 
-| offSignal           | String &#124; Function    | Removes one or more signal listeners. The first argument should be the name of the signal for which to remove listeners. If only one argument is provided, all listeners registered on the specified signal will be removed. The second (optional) argument should be a specific signal listener callback to remove.|
+| onSignal            | String, Function    | Adds a signal listener. The first argument should be the name of the signal to listen to. The second argument should be a callback function that accepts two arguments: the name of the signal, and its current value.| 
+| offSignal           | String, Function    | Removes one or more signal listeners. The first argument should be the name of the signal for which to remove listeners. If only one argument is provided, all listeners registered on the specified signal will be removed. The second (optional) argument should be a specific signal listener callback to remove.|
 | toImageURL          | String     |  Generates a URL to a generated `png` or `svg` file. The returned URL can be opened in a new browser window or (on supporting browsers) made into a downloadable link via an `a` tag with `href` set to the provided URL and the `download` attribute set to the desired file name.|
