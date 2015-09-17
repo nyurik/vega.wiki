@@ -231,6 +231,7 @@ Compute the cross-product of two data sets.
 | :------------------ |:-------------------:| :------------|
 | with                | String              | The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.|
 | diagonal            | Boolean             | If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.|
+| filter                | [[Expression|Expressions]] | A string containing an expression (in JavaScript syntax) for a filter predicate. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the crossed data object.|
 
 _Output_
 
@@ -252,7 +253,19 @@ This example crosses a data set with itself, ignoring entries with the same indi
   {"a":3, "b":2},
 ]
 ```
-
+Similarly, with the same input data, the following
+```json
+{"type": "cross", "filter": "datum.a <= 2 && datum.b >= 2"}
+```
+will produce:
+```json
+[
+  {"a":1, "b":2},
+  {"a":1, "b":3},
+  {"a":2, "b":2},
+  {"a":2, "b":3}
+]
+```
 -----
 ### ▸ facet
 
