@@ -32,7 +32,7 @@ A mark definition typically looks something like this:
 | from          | Object        | An object describing the data this mark set should visualize. The supported properties are `data` (the name of the data set to use) and `transform` (to provide an array of data transformations to apply). If the `data` property is not defined, the mark will attempt to inherit data from its parent group mark, if any. Otherwise, a default, single element data set is assumed.|
 | properties    | Object        | An object containing the property set definitions.|
 | key           | String        | A data field to use as a unique key for data binding. When a visualization's data is updated, the key value will be used to match data elements to existing mark instances. Use a key field to enable object constancy for transitions over dynamic data.|
-| delay         | ValueRef -> Number | The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.|
+| delay         | ValueRef &rarr; Number | The transition delay, in milliseconds, for mark updates. The delay can be set in conjunction with the backing data (possibly through a scale transform) to provide staggered animations.|
 | ease          | String        | The transition easing function for mark updates. The supported easing types are `linear`, `quad`, `cubic`, `sin`, `exp`, `circle`, and `bounce`, plus the modifiers `in`, `out`, `in-out`, and `out-in`. The default is `cubic-in-out`. For more details please see the [D3 ease function documentation](https://github.com/mbostock/d3/wiki/Transitions#wiki-d3_ease).|
 
 
@@ -159,22 +159,22 @@ Here, the `isSelected` predicate is invoked with an `id` argument (argument valu
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| x                   | ValueRef -> Number  | The first (typically left-most) x-coordinate.|
-| x2                  | ValueRef -> Number  | The second (typically right-most) x-coordinate.|
-| xc                  | ValueRef -> Number  | The center x-coordinate (incompatible with _x_ and _x2_).|
-| width               | ValueRef -> Number  | The width of the mark (if supported).|
-| y                   | ValueRef -> Number  | The first (typically top-most) y-coordinate.|
-| y2                  | ValueRef -> Number  | The second (typically bottom-most) y-coordinate.|
-| yc                  | ValueRef -> Number  | The center y-coordinate (incompatible with _x_ and _x2_).|
-| height              | ValueRef -> Number  | The height of the mark (if supported).|
-| opacity             | ValueRef -> Number  | The overall opacity.|
-| fill                | ValueRef -> Color   | The fill color.|
-| fillOpacity         | ValueRef -> Number  | The fill opacity.|
-| stroke              | ValueRef -> Color   | The stroke color.|
-| strokeWidth         | ValueRef -> Number  | The stroke width, in pixels.|
-| strokeOpacity       | ValueRef -> Number  | The stroke opacity.|
-| strokeDash          | ValueRef -> Array   | An array of alternating stroke, space lengths for creating dashed or dotted lines.|
-| strokeDashOffset    | ValueRef -> Number  | The offset (in pixels) into which to begin drawing with the stroke dash array.|
+| x                   | ValueRef &rarr; Number  | The first (typically left-most) x-coordinate.|
+| x2                  | ValueRef &rarr; Number  | The second (typically right-most) x-coordinate.|
+| xc                  | ValueRef &rarr; Number  | The center x-coordinate (incompatible with _x_ and _x2_).|
+| width               | ValueRef &rarr; Number  | The width of the mark (if supported).|
+| y                   | ValueRef &rarr; Number  | The first (typically top-most) y-coordinate.|
+| y2                  | ValueRef &rarr; Number  | The second (typically bottom-most) y-coordinate.|
+| yc                  | ValueRef &rarr; Number  | The center y-coordinate (incompatible with _x_ and _x2_).|
+| height              | ValueRef &rarr; Number  | The height of the mark (if supported).|
+| opacity             | ValueRef &rarr; Number  | The overall opacity.|
+| fill                | ValueRef &rarr; Color   | The fill color.|
+| fillOpacity         | ValueRef &rarr; Number  | The fill opacity.|
+| stroke              | ValueRef &rarr; Color   | The stroke color.|
+| strokeWidth         | ValueRef &rarr; Number  | The stroke width, in pixels.|
+| strokeOpacity       | ValueRef &rarr; Number  | The stroke opacity.|
+| strokeDash          | ValueRef &rarr; Array   | An array of alternating stroke, space lengths for creating dashed or dotted lines.|
+| strokeDashOffset    | ValueRef &rarr; Number  | The offset (in pixels) into which to begin drawing with the stroke dash array.|
 
 
 For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized.
@@ -189,63 +189,63 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| size                | ValueRef -> Number  | The pixel area of the symbol. For example: in the case of circles, the radius is determined in part by the square root of the size value.|
-| shape               | ValueRef -> String  | The symbol shape to use. One of `circle` (default), `square`, `cross`, `diamond`, `triangle-up`, or `triangle-down`|
+| size                | ValueRef &rarr; Number  | The pixel area of the symbol. For example: in the case of circles, the radius is determined in part by the square root of the size value.|
+| shape               | ValueRef &rarr; String  | The symbol shape to use. One of `circle` (default), `square`, `cross`, `diamond`, `triangle-up`, or `triangle-down`|
 
 ## path
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| path                | ValueRef -> PathString| A path definition in the form of an SVG Path string.|
+| path                | ValueRef &rarr; PathString| A path definition in the form of an SVG Path string.|
 
 ## arc
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| innerRadius         | ValueRef -> Number  | The inner radius of the arc, in pixels.|
-| outerRadius         | ValueRef -> Number  | The outer radius of the arc, in pixels.|
-| startAngle          | ValueRef -> Number  | The start angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
-| endAngle            | ValueRef -> Number  | The end angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
+| innerRadius         | ValueRef &rarr; Number  | The inner radius of the arc, in pixels.|
+| outerRadius         | ValueRef &rarr; Number  | The outer radius of the arc, in pixels.|
+| startAngle          | ValueRef &rarr; Number  | The start angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
+| endAngle            | ValueRef &rarr; Number  | The end angle of the arc, in radians. A value of `0` indicates up or "north", increasing values proceed clockwise.|
 
 ## area
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| orient              | ValueRef -> String  | The orientation of this area mark. One of `horizontal` (the default) or `vertical`.|
-| interpolate         | ValueRef -> String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.|
-| tension             | ValueRef -> Number  | Depending on the interpolation type, sets the tension parameter.|
+| orient              | ValueRef &rarr; String  | The orientation of this area mark. One of `horizontal` (the default) or `vertical`.|
+| interpolate         | ValueRef &rarr; String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `cardinal`, `cardinal-open`, `monotone`.|
+| tension             | ValueRef &rarr; Number  | Depending on the interpolation type, sets the tension parameter.|
 
 ## line
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| interpolate         | ValueRef -> String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.|
-| tension             | ValueRef -> Number  | Depending on the interpolation type, sets the tension parameter.|
+| interpolate         | ValueRef &rarr; String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.|
+| tension             | ValueRef &rarr; Number  | Depending on the interpolation type, sets the tension parameter.|
 
 ## image
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| url                 | ValueRef -> String  | The URL from which to retrieve the image.|
-| align               | ValueRef -> String  | The horizontal alignment of the image. One of `left`, `right`, `center`.|
-| baseline            | ValueRef -> String  | The vertical alignment of the image. One of `top`, `middle`, `bottom`.|
+| url                 | ValueRef &rarr; String  | The URL from which to retrieve the image.|
+| align               | ValueRef &rarr; String  | The horizontal alignment of the image. One of `left`, `right`, `center`.|
+| baseline            | ValueRef &rarr; String  | The vertical alignment of the image. One of `top`, `middle`, `bottom`.|
 
 ## text
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| text                | ValueRef -> String  | The text to display.|
-| align               | ValueRef -> String  | The horizontal alignment of the text. One of `left`, `right`, `center`.|
-| baseline            | ValueRef -> String  | The vertical alignment of the text. One of `top`, `middle`, `bottom`.|
-| dx                  | ValueRef -> Number  | The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.|
-| dy                  | ValueRef -> Number  | The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.|
-| radius              | ValueRef -> Number  | Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.|
-| theta               | ValueRef -> Number  | Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".|
-| angle               | ValueRef -> Number  | The rotation angle of the text, in degrees.|
-| font                | ValueRef -> String  | The typeface to set the text in (e.g., `Helvetica Neue`).|
-| fontSize            | ValueRef -> Number  | The font size, in pixels.|
-| fontWeight          | ValueRef -> String  | The font weight (e.g., `bold`).|
-| fontStyle           | ValueRef -> String  | The font style (e.g., `italic`).|
+| text                | ValueRef &rarr; String  | The text to display.|
+| align               | ValueRef &rarr; String  | The horizontal alignment of the text. One of `left`, `right`, `center`.|
+| baseline            | ValueRef &rarr; String  | The vertical alignment of the text. One of `top`, `middle`, `bottom`.|
+| dx                  | ValueRef &rarr; Number  | The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.|
+| dy                  | ValueRef &rarr; Number  | The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.|
+| radius              | ValueRef &rarr; Number  | Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.|
+| theta               | ValueRef &rarr; Number  | Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".|
+| angle               | ValueRef &rarr; Number  | The rotation angle of the text, in degrees.|
+| font                | ValueRef &rarr; String  | The typeface to set the text in (e.g., `Helvetica Neue`).|
+| fontSize            | ValueRef &rarr; Number  | The font size, in pixels.|
+| fontWeight          | ValueRef &rarr; String  | The font weight (e.g., `bold`).|
+| fontStyle           | ValueRef &rarr; String  | The font style (e.g., `italic`).|
 
 ## group
 
