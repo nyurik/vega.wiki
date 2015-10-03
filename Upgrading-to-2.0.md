@@ -2,9 +2,9 @@ Vega 2.0 is the first [major release](http://semver.org/) since 1.0 was released
 
 ## Loading Input Data Values
 
-### `data.` prefix no longer required
+### `data.` prefix removed
 
-Vega 2.0 no longer stores original data values under the `data` property. As a result, the `data.` prefix is no longer required, and raw data values can be accessed directly like so:
+Vega 2.0 no longer stores original data values under the `data` property. As a result, the `data.` prefix is removed, and raw data values can be accessed directly like so:
 
 ```json
 "data": [{
