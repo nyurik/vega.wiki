@@ -10,7 +10,7 @@ Vega 2.0 no longer stores original data values under the `data` property. As a r
 "data": [{
   "name": "table",
   "values": [{"x":1, "y": "red"}, {"x":2, "y": "green"}],
-  "transform": [{"type": "filter", "test": "d.x > 1"}]
+  "transform": [{"type": "filter", "test": "datum.x > 1"}]
 }],
 
 "marks": [{
@@ -124,6 +124,12 @@ Scale lookups follow suit:
 * `"scale": {"datum": {"parent": "t"}}` first retrieves the `t` data field on the enclosing group's data, and uses that as the property name on the current mark's data object. The value of this property is used as the scale name. 
 
 When using a scale transform, an input (either a `field`, `value`, or `signal`) must also be specified. Vega 1 value references that only specify a `scale` should be updated to include `field: "data"` as well. For example, `"text": {"scale": "xlabels"}` becomes `"text": {"scale": "xlabels", "field": "data"}`.
+
+## Expression Language and Templates
+
+For simplicity and security, Vega's [[expression language|Expressions]] has been updated to be a restricted subset of JavaScript. One of the changes introduced renames the `d` variable, often used in Formula and Filter transforms, to `datum`. Signals can be referred to directly by name within the expression. For example, `"transforms": [{"type": "filter", "test": "datum.x > hover"}]` retains tuples who have an `x` property that is greater than the value of the `hover` signal. 
+
+The syntax of [template value references](https://github.com/vega/vega/wiki/Marks#templates) now mirrors the expression language as well -- data values are available under the `datum` variable, and signal values can be referenced by name. 
 
 ## Runtime View API
 
