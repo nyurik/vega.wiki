@@ -25,8 +25,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 | offset        | Number &#124; Object| If a number, then the value is the offset, in pixels, by which to displace the axis from the edge of the enclosing group or data rectangle. The offset can also be specified as an object with `scale` and `value` properties in which `scale` refers to the name of a scale and `value` is a value in the domain of the scale. The resulting value will be a number in the range of the scale.|
 | layer         | String        | A string indicating if the axis (and any gridlines) should be placed above or below the data marks. One of `"front"` (default) or `"back"`.|
 | grid          | Boolean       | A flag indicate if gridlines should be created in addition to ticks.|
-| properties    | Object        | Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).  
-These mark property definitions can make value references to the scale domain data via `data` property like so: `{field: "data"}`. This is a shorthand for `{field: {datum: "data"}}`. The template follows suite: `{template: "datum.data"}`. |
+| properties    | Object        | Optional mark property definitions for custom axis styling. The input object can include sub-objects for `ticks` (both major and minor), `majorTicks`, `minorTicks`, `labels` and `axis` (for the axis line).  These mark property definitions can make value references to the scale domain data via `data` property like so: `{field: "data"}`. This is a shorthand for `{field: {datum: "data"}}`. The template follows suite: `{template: "datum.data"}`. |
 
 
 ## Custom Axis Styles
