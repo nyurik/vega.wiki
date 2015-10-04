@@ -14,7 +14,8 @@ the input data is then loaded into data objects like this:
 If the input JSON is simply an array of primitive values, Vega maps each value to the `data` property of a new object with a unique `_id`. For example `[5, 3, 8, 1]` is loaded as:
 
 ```json
-[{"_id": 0, "data": 5}, {"_id": 1, "data": 3}, {"_id": 2, "data": 8}, {"_id": 3, "data": 1}]
+[{"_id": 0, "data": 5}, {"_id": 1, "data": 3},
+ {"_id": 2, "data": 8}, {"_id": 3, "data": 1}]
 ``` 
 
 Data sets can be specified directly (either through including the data inline or providing a URL from which to load the data), or bound dynamically at runtime (by providing data at chart instantiation time). Note that loading data from a URL will be subject to the policies of your runtime environment (e.g., cross-domain request rules).
