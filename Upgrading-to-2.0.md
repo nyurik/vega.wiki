@@ -56,6 +56,10 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 
 ### Syntax Changes
 
+### Bin
+
+* The `output` property has been standardized. By default, the Bin transform returns the input data set, with an additional property, `bin`, that contains the binned value for the specified `field`. This property may be renamed by specifying an output parameter like so: `"output": {"bin": "b"}`.
+
 ### Facet
 
 * The `keys` property has been renamed as `groupby`.
@@ -99,7 +103,7 @@ For consistency, the `value` property of the `geopath`, `pie`, and `treemap` lay
   * `width` &rarr; `layout_width`
   * `height` &rarr; `layout_height`
 
-The names of these output values can still be changed using the `output` property on each transform. 
+The names of these output values can still be changed using the `output` property on each transform.
 
 ### Removed Transforms
 
