@@ -1,0 +1,11 @@
+This page collates examples of Vega visualizations created by the broader community, to complement the ones found in the [Vega Live Editor](http://vega.github.io/vega-editor/). Feel free to edit the page and add your own!
+
+<table>
+    <tr valign="top">
+        <td width="33%"><a href="https://gist.github.com/randyzwitch/7ced012dde274a8c80ed">Box Plot</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/7ced012dde274a8c80ed"><img width="100%" src="http://i.imgur.com/Mpyrp3t.png"></a></td>
+
+        <td width="33%"><a href="http://sandbox.github.io/demos/nba-shot-chart-vega/">Interactive NBA Short Chart</a> by <a href="http://sandbox.github.io/">John Le</a><br><a href="http://sandbox.github.io/demos/nba-shot-chart-vega/"><img width="100%" src="http://imgur.com/k7pIn8A.png"></a></td>
+
+<td width="33%"></td>
+    </tr>
+</table>
