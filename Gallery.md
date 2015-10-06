@@ -6,8 +6,6 @@ This page collates examples of Vega visualizations created by the broader commun
 
         <td width="33%"><a href="http://sandbox.github.io/demos/nba-shot-chart-vega/">Interactive NBA Shot Chart</a> by <a href="http://sandbox.github.io/">John Le</a><br><a href="http://sandbox.github.io/demos/nba-shot-chart-vega/"><img width="100%" src="http://imgur.com/k7pIn8A.png"></a></td>
 
-<td width="33%"></td>
-
         <td width="33%"><a href="https://gist.github.com/randyzwitch/d21302555eedcc088ade">Waterfall Chart</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/d21302555eedcc088ade"><img width="100%" src="http://i.imgur.com/xj27L8H.png"></a></td>
     </tr>
 </table>
