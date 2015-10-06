@@ -26,7 +26,9 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 | Page                   | Description  |
 | :--------------------- | :------------|
-| [[Tutorial]]           | A Vega Bar Chart, Deconstructed.|
+| [[Getting Started Tutorial|Tutorial]]    | A Vega Bar Chart, Deconstructed.|
+| [Interactive Tutorials](http://vega.github.io/vega-tutorials) | Interactive tutorials for learning Vega. |
+| [[Gallery]]            | A community curated gallery of Vega visualizations. |
 | [[Vega and D3]]        | On the relationship between Vega and D3.js.|
 | [[Vega and Browserify]]| Requirements for including Vega in your browserify bundle.|
 | [[Upgrading to 2.0]]   | Lists the changes made to the specification language in v2.0.|
