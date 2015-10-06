@@ -8,4 +8,8 @@ This page collates examples of Vega visualizations created by the broader commun
 
         <td width="33%"><a href="https://gist.github.com/randyzwitch/d21302555eedcc088ade">Waterfall Chart</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/d21302555eedcc088ade"><img width="100%" src="http://i.imgur.com/xj27L8H.png"></a></td>
     </tr>
+    <tr>
+<td width="33%"><a href="https://gist.github.com/randyzwitch/086dbceb2c389ee2c8e1">Rugplot</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/086dbceb2c389ee2c8e1"><img width="100%" src="http://i.imgur.com/ICLUhlT.png"></a></td>
+    </tr>
+
 </table>
