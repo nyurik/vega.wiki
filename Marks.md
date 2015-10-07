@@ -237,8 +237,8 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 | text                | ValueRef &rarr; String  | The text to display.|
 | align               | ValueRef &rarr; String  | The horizontal alignment of the text. One of `left`, `right`, `center`.|
 | baseline            | ValueRef &rarr; String  | The vertical alignment of the text. One of `top`, `middle`, `bottom`.|
-| dx                  | ValueRef &rarr; Number  | The horizontal margin, in pixels, between the text label and its anchor point. The value is ignored if the _align_ property is `center`.|
-| dy                  | ValueRef &rarr; Number  | The vertical margin, in pixels, between the text label and its anchor point. The value is ignored if the _baseline_ property is `middle`.|
+| dx                  | ValueRef &rarr; Number  | The horizontal offset, in pixels, between the text label and its anchor point. The offset is applied after rotation by the _angle_ property.|
+| dy                  | ValueRef &rarr; Number  | The vertical offset, in pixels, between the text label and its anchor point. The offset is applied after rotation by the _angle_ property.|
 | radius              | ValueRef &rarr; Number  | Polar coordinate radial offset, in pixels, of the text label from the origin determined by the `x` and `y` properties.|
 | theta               | ValueRef &rarr; Number  | Polar coordinate angle, in radians, of the text label from the origin determined by the `x` and `y` properties. Values for `theta` follow the same convention of `arc` mark `startAngle` and `endAngle` properties: angles are measured in radians, with `0` indicating "north".|
 | angle               | ValueRef &rarr; Number  | The rotation angle of the text, in degrees.|
