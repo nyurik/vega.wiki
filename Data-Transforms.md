@@ -526,14 +526,14 @@ Note that the __force__ transform modifies the nodes data only. It does _not_ mo
 
 _Output_
 
-By default, the __force__ transform sets the following values on each node datum:
+The __force__ transform sets the following values on each node datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_x            | the _x_-coordinate of the current node position.|
-| layout_y            | the _y_-coordinate of the current node position.|
+| Name            | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| x               | layout_x       | the _x_-coordinate of the current node position.|
+| y               | layout_y       | the _y_-coordinate of the current node position.|
 
-These properties may be renamed by specifying an `output` map. For example, `"output": {"x": "xcoord", "y": "ycoord"}`.
+These properties may be renamed by specifying an `output` map. For example, `"output": {"x": "xcoord", "y": "ycoord"}` will use "xcoord" and "ycoord" as the output properties instead of "layout_x" and "layout_y".
 
 _Example_
 
@@ -562,12 +562,12 @@ Performs a cartographic projection. Given longitude and latitude values, sets co
 
 _Output_
 
-By default, the __geo__ transform sets the following values on each datum:
+The __geo__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_x            | the _x_-coordinate of the projection.|
-| layout_y            | the _y_-coordinate of the projection.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| x               | layout_x       | the _x_-coordinate of the projection.|
+| y               | layout_y       | the _y_-coordinate of the projection.|
 
 _Example_
 
@@ -602,11 +602,11 @@ Creates paths for geographic regions, such as countries, states and counties. Gi
 
 _Output_
 
-By default, the __geopath__ transform sets the following values on each datum:
+The __geopath__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_path         | the resulting _path_, as an SVG path string.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| path            | layout_path    | the resulting _path_, as an SVG path string.|
 
 _Example_
 
@@ -638,11 +638,11 @@ Computes a path definition for connecting nodes within a node-link network or tr
 
 _Output_
 
-By default, the __linkpath__ transform sets the following values on each datum:
+The __linkpath__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_path         | the resulting _path_, as an SVG path string.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| path            | layout_path    | the resulting _path_, as an SVG path string.|
 
 _Example_
 
@@ -670,13 +670,13 @@ Computes a pie chart layout. Given a set of data values, sets startAngle and end
 
 _Output_
 
-By default, the __pie__ transform sets the following values on each datum:
+The __pie__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_start        | the _start_ angle of the pie slice (in radians).|
-| layout_end          | the _end_ angle of the pie slice (in radians).|
-| layout_mid          | the _mid_ angle of the pie slice (in radians).|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| start           | layout_start   | the _start_ angle of the pie slice (in radians).|
+| end             | layout_end     | the _end_ angle of the pie slice (in radians).|
+| mid             | layout_mid     | the _mid_ angle of the pie slice (in radians).|
 
 _Examples_
 
@@ -706,13 +706,13 @@ Computes layout values for stacked graphs, as in stacked bar charts or stream gr
 
 _Output_
 
-By default, the __stack__ transform sets the following values on each datum:
+The __stack__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_start        | the _start_ coordinate of the stack.|
-| layout_end          | the _end_ coordinate of the stack.|
-| layout_mid          | the _mid_ coordinate of the stack.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| start           | layout_start   | the _start_ coordinate of the stack.|
+| end             | layout_end     | the _end_ coordinate of the stack.|
+| mid             | layout_mid     | the _mid_ coordinate of the stack.|
 
 _Example_
 
@@ -739,15 +739,15 @@ Computes a squarified [treemap](http://en.wikipedia.org/wiki/Treemapping) layout
 
 _Output_
 
-By default, the treemap transform sets the following values on each datum:
+The treemap transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_x            | the _x_-coordinate of the treemap rectangle.|
-| layout_y            | the _y_-coordinate of the treemap rectangle.|
-| layout_width        | the _width_ of the treemap rectangle.|
-| layout_height       | the _height_of the treemap rectangle.|
-| layout_depth        | the _depth_ of the node within the tree.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| x               | layout_x       | the _x_-coordinate of the treemap rectangle.|
+| y               | layout_y       | the _y_-coordinate of the treemap rectangle.|
+| width           | layout_width   | the _width_-coordinate of the treemap rectangle.|
+| height          | layout_height  | the _height_-coordinate of the treemap rectangle.|
+| depth           | layout_depth   | the _depth_-coordinate of the node within the tree.|
 
 _Example_
 
@@ -770,11 +770,11 @@ Computes a [voronoi diagram](https://en.wikipedia.org/wiki/Voronoi_diagram) for 
 
 _Output_
 
-By default, the __voronoi__ transform sets the following values on each datum:
+The __voronoi__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_path         | the Voronoi cell _path_, as an SVG path string.|
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| path            | layout_path    | the Voronoi cell _path_, as an SVG path string.|
 
 _Example_
 
@@ -803,17 +803,18 @@ Computes a word cloud layout, similar to [Wordle](http://www.wordle.net/). The _
 
 _Output_
 
-By default, the __wordcloud__ transform sets the following values on each datum:
+The __wordcloud__ transform sets the following values on each datum:
 
-| Property            | Description         |
-| :------------------ | :------------------ |
-| layout_x            | the _x_-coordinate of the word.|
-| layout_y            | the _y_-coordinate of the word.|
-| layout_font         | the _font_ for the word.|
-| layout_fontSize     | the _fontSize_ for the word (in pixels).|
-| layout_fontStyle    | the _fontStyle_ for the word.|
-| layout_fontWeight   | the _fontWeight_ for the word.|
-| layout_rotate       | the angle by which to _rotate_ the word (in degrees)|
+| Name   | Default  Property    | Description         |
+| :-------------- | :---------------- | :------------------ |
+| x               | layout_x          | the _x_-coordinate of the center of the word.|
+| y               | layout_y          | the _y_-coordinate of the center of the word.|
+| font            | layout_font       | the _font_ for the word.|
+| fontSize        | layout_fontSize   | the _fontSize_ for the word (in pixels).|
+| fontStyle       | layout_fontStyle  | the _fontStyle_ for the word.|
+| fontWeight      | layout_fontWeight | the _fontWeight_ for the word.|
+| rotate          | layout_rotate     | the angle by which to _rotate_ the word (in degrees)|
+
 
 _Example_
 
