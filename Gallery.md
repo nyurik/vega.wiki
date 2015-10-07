@@ -12,5 +12,7 @@ This page collates examples of Vega visualizations created by the broader commun
         <td width="33%"><a href="https://gist.github.com/randyzwitch/086dbceb2c389ee2c8e1">Rugplot</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/086dbceb2c389ee2c8e1"><img width="100%" src="http://i.imgur.com/ICLUhlT.png"></a></td>
 
         <td width="33%"><a href="http://bl.ocks.org/iaindillingham/8bac462308a66341c217">Scatterplot</a> by <a href="http://dillingham.me.uk/">Iain Dillingham</a><br><a href="http://bl.ocks.org/iaindillingham/8bac462308a66341c217"><img width="100%" src="https://gist.githubusercontent.com/iaindillingham/8bac462308a66341c217/raw/59a879b759cf773dbe58e8904f8db2266590781e/thumbnail.png"></a></td>
+
+        <td width="33%"><a href="http://bl.ocks.org/iaindillingham/0683f7ddb90c263c6d92">Linked Views</a> by <a href="http://dillingham.me.uk/">Iain Dillingham</a><br><a href="http://bl.ocks.org/iaindillingham/0683f7ddb90c263c6d92"><img width="100%" src="https://gist.githubusercontent.com/iaindillingham/0683f7ddb90c263c6d92/raw/c7586735da5fbe23e76c165f144c93554dbf3801/thumbnail.png"></a></td>
     </tr>
 </table>
