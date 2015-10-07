@@ -74,6 +74,7 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 * For clarity, the `point` property has been renamed as `groupby`.
 * Similarly, the `height` property is now `field`.
 * The `order` property has been replaced by the `sortby` property.
+* Names of output values are changed (See `stack` in the next section)
 
 ### Visual Encoding Transforms
 
