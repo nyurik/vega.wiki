@@ -49,7 +49,7 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 | value         | *             | A constant value. If _field_ is specified, this value is ignored.|
 | field         | String &#124; Object| A field (property) from which to pull a data value. The corresponding data set is determined by the mark's _from_ property. Dot notation (`"price.min"`) is used to access nested properties; if a dot character is actually part of the property name, you must escape the dot with a backslash: `"some\.field"`.|
 
-If the _field_ proerty is an object, the following properties may be used:
+If the _field_ property is an object, the following properties may be used:
 
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
