@@ -15,4 +15,11 @@ This page collates examples of Vega visualizations created by the broader commun
 
         <td width="33%"><a href="http://bl.ocks.org/iaindillingham/0683f7ddb90c263c6d92">Linked Views</a> by <a href="http://dillingham.me.uk/">Iain Dillingham</a><br><a href="http://bl.ocks.org/iaindillingham/0683f7ddb90c263c6d92"><img width="100%" src="https://gist.githubusercontent.com/iaindillingham/0683f7ddb90c263c6d92/raw/c7586735da5fbe23e76c165f144c93554dbf3801/thumbnail.png"></a></td>
     </tr>
+    <tr>
+        <td width="33%"><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569">Stacked Area 100%</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569"><img width="100%" src="http://i.imgur.com/kQv5sKJ.png"></a></td>
+
+        <td width="33%"></td>
+
+        <td width="33%"></td>
+    </tr>
 </table>
