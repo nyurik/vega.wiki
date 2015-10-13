@@ -18,7 +18,7 @@ This page collates examples of Vega visualizations created by the broader commun
     <tr>
         <td width="33%"><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569">Stacked Area 100%</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569"><img width="100%" src="http://i.imgur.com/kQv5sKJ.png"></a></td>
 
-        <td width="33%"></td>
+                <td width="33%"><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625">Bubble Chart</a> Based On <a href="http://www.highcharts.com/demo/bubble">Highcharts Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625"><img width="100%" src="http://i.imgur.com/PhyYNoD.png"></a></td>
 
         <td width="33%"></td>
     </tr>
