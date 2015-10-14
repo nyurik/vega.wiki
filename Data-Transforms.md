@@ -702,7 +702,7 @@ Computes layout values for stacked graphs, as in stacked bar charts or stream gr
 | groupby             | Array&lt;Field&gt;  | A list of fields to partition the data into groups (stacks). When values are stacked vertically, this corresponds to the x-coordinates.| 
 | field               | Field               | The data field that determines the thickness or height of each stack.|
 | sortby              | Array&lt;Field&gt;  | A list of fields to determine the order of stack layers.| 
-| offset              | String              | The baseline offset style. One of `"zero"` (default), `"center"`, `"normalize"`. The `"center"` offset will center the stacks. The `"normalize"` offset with compute percentage values for each stack point and the output values will be in the range [0,1].|
+| offset              | String              | The baseline offset style. One of `"zero"` (default), `"center"`, or `"normalize"`. The `"center"` offset will center the stacks. The `"normalize"` offset will compute percentage values for each stack point; the output values will be in the range [0,1].|
 
 _Output_
 
