@@ -51,9 +51,9 @@ Computes aggregate summary statistics (e.g., median, min, max) over groups of da
 | groupby             | Array&lt;String&gt; | An optional array of fields by which to group data values by.|
 | summarize           | JSON                | Summary aggregates to compute for each group. This property supports two formats: a convenient short format, and a more complete long format.| 
 
-The short format uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
+The short format for _summarize_ uses a single object hash that maps from field names to one or more aggregation operations: `{"foo": "mean", "bar": ["sum", "median"]}`. The aggregation operation can be either a single string or an array of strings, each a valid aggregation operation name.
 
-The long format uses an array of aggregate specification objects. The previous short format example translates to the following long format: `[{"field": "foo", "ops": ["valid"]}, {"field": "bar", "ops": ["sum", "median"]}]`
+The long format for _summarize_ uses an array of aggregate specification objects. The previous short format example translates to the following long format: `[{"field": "foo", "ops": ["valid"]}, {"field": "bar", "ops": ["sum", "median"]}]`
 
 An __aggregate specification__ supports the following properties:
 
