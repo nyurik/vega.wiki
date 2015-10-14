@@ -20,6 +20,6 @@ This page collates examples of Vega visualizations created by the broader commun
 
                 <td width="33%"><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625">Bubble Chart</a> Based On <a href="http://www.highcharts.com/demo/bubble">Highcharts Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625"><img width="100%" src="http://i.imgur.com/PhyYNoD.png"></a></td>
 
-        <td width="33%"></td>
+        <td width="33%"><a href="https://gist.github.com/randyzwitch/0b7b852f34d0df1884ab">Stream Graph</a> Based On <a href="http://bl.ocks.org/WillTurman/4631136">D3 Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/0b7b852f34d0df1884ab"><img width="100%" src="http://i.imgur.com/lsn2D9y.png"></a></td>
     </tr>
 </table>
