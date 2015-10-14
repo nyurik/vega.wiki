@@ -32,7 +32,7 @@ or added to a mark's `from` property:
   ],
 ```
 
-Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"price"`) or access paths (e.g., `"price.min"`). Data fields can also access array indices: for example `"list.0"` is equivalent to `list[0]` in normal JavaScript.
+Many transforms accept data attributes, or fields (denoted below as "Field"), as parameters. Data field parameters are strings that describe either individual attributes (e.g., `"price"`) or access paths (e.g., `"price.min"`). Data fields can also access array indices, for example `"list[0]"`.
 
 ## Data Manipulation Transforms
 
