@@ -18,8 +18,11 @@ This page collates examples of Vega visualizations created by the broader commun
     <tr>
         <td width="33%"><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569">Stacked Area 100%</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/229f2cccf5cdaa90b569"><img width="100%" src="http://i.imgur.com/kQv5sKJ.png"></a></td>
 
-                <td width="33%"><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625">Bubble Chart</a> Based On <a href="http://www.highcharts.com/demo/bubble">Highcharts Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625"><img width="100%" src="http://i.imgur.com/PhyYNoD.png"></a></td>
+        <td width="33%"><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625">Bubble Chart</a> Based On <a href="http://www.highcharts.com/demo/bubble">Highcharts Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1abbc802ea0d25586625"><img width="100%" src="http://i.imgur.com/PhyYNoD.png"></a></td>
 
         <td width="33%"><a href="https://gist.github.com/randyzwitch/0b7b852f34d0df1884ab">Stream Graph</a> Based On <a href="http://bl.ocks.org/WillTurman/4631136">D3 Example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/0b7b852f34d0df1884ab"><img width="100%" src="http://i.imgur.com/lsn2D9y.png"></a></td>
+    </tr>
+    <tr>
+      <td width="33%"><a href="http://bl.ocks.org/iaindillingham/428a22f6bac0b78ff1b4">Horizon Chart</a> by <a href="http://dillingham.me.uk/">Iain Dillingham</a><br><a href="http://bl.ocks.org/iaindillingham/428a22f6bac0b78ff1b4"><img width="100%" src="https://gist.githubusercontent.com/iaindillingham/428a22f6bac0b78ff1b4/raw/81eb7debc9c7e7c0f716a0066aa235f088abe588/thumbnail.png"></a></td>
     </tr>
 </table>
