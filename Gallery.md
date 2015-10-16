@@ -24,5 +24,7 @@ This page collates examples of Vega visualizations created by the broader commun
     </tr>
     <tr>
       <td width="33%"><a href="http://bl.ocks.org/iaindillingham/428a22f6bac0b78ff1b4">Horizon Chart</a> by <a href="http://dillingham.me.uk/">Iain Dillingham</a><br><a href="http://bl.ocks.org/iaindillingham/428a22f6bac0b78ff1b4"><img width="100%" src="https://gist.githubusercontent.com/iaindillingham/428a22f6bac0b78ff1b4/raw/81eb7debc9c7e7c0f716a0066aa235f088abe588/thumbnail.png"></a></td>
+
+        <td width="33%"><a href="https://gist.github.com/randyzwitch/94332e271c16ec73e935">Stem and Leaf Plot</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/94332e271c16ec73e935"><img width="100%" src="http://i.imgur.com/GhLm5PG.png"></a></td>
     </tr>
 </table>
