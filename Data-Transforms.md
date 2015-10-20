@@ -443,7 +443,7 @@ This example matches records in the input data with records in the data set name
 -----
 ### ▸ sort
 
-Sorts the values of a data set (whether it be flat or faceted).
+Sorts the values of a data set.
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
