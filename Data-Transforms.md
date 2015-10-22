@@ -39,7 +39,7 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
+[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [impute](#-impute), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
 
 -----
 ### ▸ aggregate
@@ -137,8 +137,8 @@ Bins raw data values into quantitative bins (e.g., for a histogram).
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | field               | String              | The name of the field to bin values from.|
-| min                 | Number              | The minimum bin value to consider.|
-| max                 | Number              | The maximum bin value to consider.|
+| min                 | Number              | The minimum bin value to consider. If unspecified, the minimum value of the specified field is used.|
+| max                 | Number              | The maximum bin value to consider. If unspecified, the maximum value of the specified field is used.|
 | base                | Number              | The number base to use for automatic bin determination (default is base 10).|
 | maxbins             | Number              | The maximum number of allowable bins.|
 | step                | Number              | An exact step size to use between bins. If provided, options such as maxbins will be ignored.|
@@ -148,7 +148,14 @@ Bins raw data values into quantitative bins (e.g., for a histogram).
 
 _Output_
 
-The __bin__ transform returns the input data set, with an additional property, `bin`, that contains the binned value for the specified `field`. This property may be renamed by specifying an `output` parameter like so: `"output": {"bin": "b"}`.
+The __bin__ transform sets the following values on each node datum:
+
+| Name            | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| start           | bin_start      | The start binned value.|
+| end             | bin_end        | the end binned value.|
+
+These properties may be renamed by specifying an `output` map. For example, `"output": {"start": "bs", "end": "be"}` will use `bs` and `be` as the output properties instead of `bin_start` and `bin_end`.
 
 _Example_
 
@@ -163,17 +170,17 @@ Given the following input data:
   {"amount": 3.7},
   {"amount": 6.2},
   {"amount": 5.9},
-  {"amount": 8},
+  {"amount": 8}
 ]
 ```
 
 The bin transform produces the following output:
 ```json
 [
-  {"amount": 3.7, "bin": 2},
-  {"amount": 6.2, "bin": 6},
-  {"amount": 5.9, "bin": 4},
-  {"amount": 8, "bin": 8},
+  {"amount": 3.7, "bin_start": 2, "bin_end": 4},
+  {"amount": 6.2, "bin_start": 6, "bin_end": 8},
+  {"amount": 5.9, "bin_start": 4, "bin_end": 6},
+  {"amount": 8, "bin_start": 8, "bin_end": 10},
 ]
 ```
 
@@ -390,7 +397,6 @@ Extends data elements with new values according to a calculation formula.
 | field               | String              | The property name in which to store the computed formula value.|
 | expr                | [[Expression|Expressions]]| A string containing an expression (in JavaScript syntax) for the formula. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the current data object. 
 
-
 _Output_
 
 The __formula__ transform returns the input data set, with each element extended with the computed formula value on the __field__ property.
@@ -406,6 +412,55 @@ This example computes the base-10 logarithm of `x` and stores the result on each
 {"type": "formula", "field": "hr", "expr": "hours(datum.date)"}
 ```
 This example extracts the hour of the `date` field, and stores the result on each datum as the `hr` property.
+
+-----
+### ▸ impute
+
+Performs imputation of missing values.
+
+| Property  | Type          | Description  |
+| :--------:|:-------------:| :------------|
+| method    | String        | The imputation method to use. One of `value`, `mean`, `median`, `min`, `max`.|
+| value     | *             | The value to use for missing data if the method is `value`.|
+| field     | String        | The name of the data field to impute.|
+| groupby   | Array<String> | A list of fields to group the data into series.|
+| orderby   | Array<String> | A list of fields to determine ordering within series.|
+
+_Output_
+
+The __impute__ transform returns the input data set, with additional imputed tuples for missing values. 
+
+_Examples_
+
+```json
+{
+  "data": [
+    {
+      "name": "table",
+      "values": [
+        {"x": 0, "y": 28, "c":0}, {"x": 0, "y": 55, "c":1},
+        {"x": 1, "y": 43, "c":0}, {"x": 1, "y": 91, "c":1},
+        {"x": 2, "y": 81, "c":0}, {"x": 2, "y": 53, "c":1},
+        {"x": 3, "y": 19, "c":0}
+      ],
+      "transform": [
+        {
+          "type": "impute",
+          "groupby": ["c"],
+          "orderby": ["x"],
+          "field": "y",
+          "method": "value",
+          "value": 500
+        }
+      ]
+    }
+  ]
+}
+```
+In this example, if the transform would impute the following tuple:
+```json
+{"x": 3, "c": 1, "y": 500}
+```
 
 -----
 ### ▸ lookup
