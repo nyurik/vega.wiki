@@ -12,7 +12,10 @@ As of `v2.1.2` of Vega, those dependencies are (add these to your `package.json`
     "browserify-shim": "^3.8.9",
     "browserify-versionify": "^1.0.4",
     "jstransform": "^11.0.2",
-    "through": "^2.3.8"
+    "through": "^2.3.8",
+    "watchify": "^3.5.0"
+
+The last item will support using `watchify` [as described here](http://spapas.github.io/2015/05/27/using-browserify-watchify/#the-client-side-javascript-workflow) without the browserify-shim errors below.
 
 Next, ensure that your `package.json` includes a `browserify-shim` object. It should be at the top level of the package json object (ie as a sibling of `dependencies`). It's required for the `browserify-shim` module (a dependency of vega) to run:
 
