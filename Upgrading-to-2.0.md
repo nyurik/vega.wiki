@@ -1,5 +1,11 @@
 Vega 2.0 is the first [major release](http://semver.org/) since 1.0 was released in April 2013. Specifications created for previous versions of Vega are largely compatible with v2. However, changes to the specification language have been introduced in order to clarify confusing functionality and support significant new features, such as streaming data and interactive behaviours. This document guides you through the process of upgrading your Vega 1.x specifications to 2.0.
 
+_If you're working with Vega code or updating data transforms, see [this
+page](https://github.com/vega/vega/wiki/Upgrading-data-transforms-to-2.0)
+to read about some of the changes to Vega's internals and additional dev
+tools required._
+
+
 ## Loading Input Data Values
 
 ### `data.` prefix removed
