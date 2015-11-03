@@ -1,13 +1,4 @@
-The following configuration needs to be used to get webpack working with vega.
-
-### Modify vega-scenegraph
-At the time of writing, [vega-scenegraph](https://github.com/vega/vega-scenegraph) doesn't specify to exclude "canvas" when compiling for the browser, which causes webpack to fail when building vega. Once [this pull request](https://github.com/vega/vega-scenegraph/pull/19) goes through, it should work out of the box. Until then, add the following to the vega-scenegraph module's `package.json` that you are using (e.g., `node_modules/vega/node_modules/vega-scenegraph/package.json`):
-
-```json
-"browser": {
-  "canvas": false
-}
-```
+The following configuration needs to be used to get webpack working with vega. Be sure to be using vega-scenegraph 1.0.15 or higher.
 
 ### package.json devDependencies
 You'll need to add the following dependencies to your `package.json` file (as of vega 2.3.1):
