@@ -154,7 +154,6 @@ The __bin__ transform sets the following values on each node datum:
 | :-------------- | :------------- | :------------------ |
 | start           | bin_start      | The starting bin boundary.|
 | end             | bin_end        | The ending bin boundary.|
-| mid             | bin_mid        | The midpoint between bin boundaries.|
 
 These properties may be renamed by specifying an `output` map. For example, `"output": {"start": "bs", "end": "be"}` will use `bs` and `be` as the output properties instead of `bin_start` and `bin_end`.
 
