@@ -8,8 +8,8 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
-| type          | String        | The type of axis. One of `x` or `y`.|
-| scale         | String        | The name of the scale backing the axis component.|
+| type          | String        | (Required) The type of axis. One of `x` or `y`.|
+| scale         | String        | (Required) The name of the scale backing the axis component.|
 | orient        | String        | The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).|
 | title         | String        | A title for the axis (none by default).|
 | titleOffset   | Number        | The offset (in pixels) from the axis at which to place the title.|
