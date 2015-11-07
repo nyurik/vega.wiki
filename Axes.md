@@ -10,7 +10,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 | :------------ |:-------------:| :------------- |
 | type          | String        | (Required) The type of axis. One of `x` or `y`.|
 | scale         | String        | (Required) The name of the scale backing the axis component.|
-| orient        | String        | The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).|
+| orient        | String        | The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).  By default, `x` axis is placed on the bottom and `y` axis is placed on the left. |
 | title         | String        | A title for the axis (none by default).|
 | titleOffset   | Number        | The offset (in pixels) from the axis at which to place the title.|
 | format        | String        | The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
