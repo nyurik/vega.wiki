@@ -29,4 +29,7 @@ This page collates examples of Vega visualizations created by the broader commun
 
  <td width="33%"><a href="https://gist.github.com/randyzwitch/2c068daee344a1175e96">Aster Plot</a> based on <a href="http://bl.ocks.org/bbest/2de0e25d4840c68f2db1">d3 example</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/2c068daee344a1175e96"><img width="100%" src="http://i.imgur.com/vcFCqXv.png"></a></td>
     </tr>
+ <tr>
+      <td width="33%"><a href="http://randyzwitch.com/wp-content/uploads/2015/11/jointkde.json_.zip">Joint Density Plot</a> by <a href="http://randyzwitch.com/">Randy Zwitch</a><br><a href="http://randyzwitch.com/wp-content/uploads/2015/11/jointkde.json_.zip"><img width="100%" src="http://i.imgur.com/XTiJrwd.png"></a></td>
+</tr>
 </table>
