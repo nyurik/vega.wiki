@@ -30,7 +30,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 | [Web Embedding](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
 | [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
 
-## Tutorials
+## Tutorials & Examples
 
 | Page                   | Description  |
 | :--------------------- | :------------|
