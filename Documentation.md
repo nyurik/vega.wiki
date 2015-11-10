@@ -30,6 +30,14 @@ Documentation for each major component of a Vega specification can be found on t
 | [[Group Marks]]     | A special kind of mark that can contain other marks.|
 | [[Signals]]         | Dynamic variables to drive interactive behaviors.|
 | [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
+
+### Vega API
+
+Documentation for Vega API calls can be found on these wiki pages:
+
+| Page                | Description  |
+| :------------------ | :------------|
 | [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
+| [[Streaming Data]] | Operators and APIs to insert, update, and remove data tuples.|
 | [Web Embedding](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
 | [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
