@@ -4,6 +4,8 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 **[Vega Documentation](wiki/Documentation)**
 
+### Components of Vega Specifications
+
 | Page                | Description  |
 | :------------------ | :------------|
 | [[Visualization]]   | Top-level visualization properties.|
@@ -17,6 +19,11 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 | [[Signals]]         | Dynamic variables to drive interactive behaviours.|
 | [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
 | [[Expressions]]     | Expression language for filters, formulas and signals.|
+
+### Vega API
+
+| Page                | Description  |
+| :------------------ | :------------|
 | [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
 | [[Streaming Data]] | Operators and APIs to insert, update, and remove data tuples.|
 | [Web Embedding](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
