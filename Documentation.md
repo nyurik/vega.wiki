@@ -23,6 +23,7 @@ Documentation for each major component of a Vega specification can be found on t
 | [[Visualization]]   |Top-level visualization properties.|
 | [[Data]]            | Define and load data to visualize.|
 | [[Data Transforms]] | Transform data prior to visualization.|
+| [[Streaming Data]] | Operators and APIs to insert, update, and remove data tuples.|
 | [[Scales]]          | Map data properties to visual properties using scales.|
 | [[Axes]]            | Axes visualize scales for spatial encodings.|
 | [[Legends]]         | Legends visualize scales for color, shape and size encodings.|
