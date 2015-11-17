@@ -60,6 +60,7 @@ The domains of ordinal and quantile scales can be sorted by specifying the follo
 | sort          | Boolean &#124; Object        | If `true`, the domain values are sorted in their natural order. If set to an object, the values in the scale domain will be sorted based on an aggregate calculation over a specified sort field.
 | _sort.field_       | Field         | The field name to aggregate over.|
 | _sort.op_          | String        | A valid [aggregation operation](Data-Transforms#-aggregate) (e.g., `mean`, `median`, etc.).|
+| _sort.order_       | Field         | The order in which the field should be ordered [desc or asc].|
 
 ### Scale Domains drawn from Multiple Fields or Data Sets
 
