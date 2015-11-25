@@ -237,7 +237,7 @@ Compute the cross-product of two data sets.
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | with                | String              | The name of the secondary data set to cross with the primary data. If unspecified, the primary data is crossed with itself.|
-| diagonal            | Boolean             | If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter is true by default.|
+| diagonal            | Boolean             | If false, items along the "diagonal" of the cross-product (those elements with the same index in their respective array) will _not_ be included in the output. This parameter only applies when a dataset is crossed with itself, and is true by default.|
 | filter                | [[Expression|Expressions]] | A string containing an expression (in JavaScript syntax) for a filter predicate. The [[expression language|Expressions]] includes the variable `datum`, corresponding to the crossed data object.|
 
 _Output_
