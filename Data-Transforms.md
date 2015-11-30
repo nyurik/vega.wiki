@@ -39,7 +39,7 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [impute](#-impute), [lookup](#-lookup), [sort](#-sort), [zip](#-zip)
+[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [impute](#-impute), [lookup](#-lookup), [sort](#-sort), [treeify](#-treeify)
 
 -----
 ### ▸ aggregate
@@ -469,7 +469,7 @@ Extends a primary data set by looking up values on a secondary data set. In othe
 
 | Property        | Type                | Description  |
 | :-------------- |:-------------------:| :------------|
-| on	          | String              | The name of the secondary data set to treat as a lookup table.|
+| on            | String              | The name of the secondary data set to treat as a lookup table.|
 | onKey           | Field               | The field in the secondary data set to match against the primary data set. If unspecified, the integer indices of the secondary data set will be used instead.|
 | keys            | Array&lt;Field&gt;  | An array of one or more key fields in the primary data set to match against the secondary data set.|
 | as              | Array&lt;String&gt; | An array of field names in which to store the results of the lookup. This array should have the same length as the _keys_ parameter.|
@@ -516,44 +516,24 @@ _Example_
 This example sorts a data set in descending order by the value of the `_id` field.
 
 -----
-### ▸ zip
+### ▸ treeify
 
-__WARNING!__ The __zip__ transform was __deprecated__ in [v2.1](https://github.com/vega/vega/releases/tag/v2.1.1) and __removed__ in [v2.2](https://github.com/vega/vega/releases/tag/v2.2.0). Please use the __lookup__ transform instead.
+Computes a tree structure over a flat tabular dataset.
 
-Merges two data sets together according to a provided join key. If no join key is provided, the data sets are merged by their indices. In essence, __zip__ extends a data set with values from another data set. When matching by index and the secondary (`with`) data set is shorter than the primary data set, the zip transform will cycle through values.
-
-| Property            | Type                | Description  |
-| :------------------ |:-------------------:| :------------|
-| with                | String              | The name of the secondary data set to "zip" with the current, primary data set.|
-| as                  | String              | The name of the field in which to store the secondary data set values.|
-| key                 | Field               | The field in the primary data set to match against the secondary data set.|
-| withKey             | Field               | The field in the secondary data set to match against the primary data set.|
-| default             |  *                  | A default value to use if no matching key value is found. If not specified `undefined` is used as the default value. The default value is applied only when key values are specified. It will not be used when matching by index.|
+| Property  | Type          | Description  |
+| :--------:|:-------------:| :------------|
+| groupby   | Array<String> | An ordered list of fields by which to group tuples into a tree.|
 
 _Output_
 
-The __zip__ transform extends the primary data set with values from a matching member of the secondary ("`with`") data set, and stores the value from the secondary data in the field specified by the _as_ parameter.
-
-_Example_
-
-```json
-{
-  "type": "zip",
-  "key": "id",
-  "with": "unemployment",
-  "withKey": "key",
-  "as": "value",
-  "default": null
-}
-```
-This example matches records in the input data with records in the data set named "unemployment", where the values of `id` (primary data) and `key` (secondary data) match. Matching values in the secondary data are added to the primary data in the field named "value".
+The __treeify__ transform computes a tree structure by adding `children` and `parent` pointers to every tuple. The names of these new properties can be changed by setting the transform's output map. For example, the parameter `"output": {"children": "c", "parent": "p"}` causes the properties `c` and `p` to be used instead of `children` and `parent`.
 
 ## Visual Encoding Transforms
 
 Visual encoding transforms can be used to create more advanced visualizations, including layout algorithms and geographic projections.
 
 **Visual Encoding Transforms**:
-[force](#-force), [geo](#-geo), [geopath](#-geopath), [linkpath](#-linkpath), [pie](#-pie), [stack](#-stack), [treemap](#-treemap), [voronoi](#-voronoi), [wordcloud](#-wordcloud)
+[force](#-force), [geo](#-geo), [geopath](#-geopath), [hierarchy](#-hierarchy), [linkpath](#-linkpath), [pie](#-pie), [stack](#-stack), [treemap](#-treemap), [voronoi](#-voronoi), [wordcloud](#-wordcloud)
 
 -----
 ### ▸ force
@@ -676,6 +656,39 @@ _Example_
 ```
 
 This example creates path definitions using a Winkel3 projection applied to GeoJSON data stored in the `data` attribute of input data elements.
+
+-----
+### ▸ hierarchy
+
+Computes tidy, cluster, and partition layouts. 
+
+| Property   | Type          | Description  |
+| :----------|:-------------:| :------------|
+| children   | String        | The data field for the children node array (default: `children`).|
+| parent     | String        | The data field for the parent node (default: `parent`).|
+| sort       | Array<String> | A list of fields to use as sort criteria for sibling nodes.|
+| field      | String        | The value for the area of each leaf-level node for partition layouts.|
+| mode       | String        | The layout algorithm mode to use. One of `tidy` (default), `cluster`, or `partition`.|
+| orient     | String        | The layout orientation to use. One of `cartesian` (default) or `radial`.|
+| size       | Array<Number> | The dimensions of the tree layout. Defaults to the top-level `[width, height]`.|
+| nodesize   | Array<Number> | Sets a fixed x,y size for each node (overrides the size parameter).|
+
+_Output_
+
+The __hierarchy__ transform sets the following values on each datum:
+
+| Name   | Default  Property | Description         |
+| :-------------- | :------------- | :------------------ |
+| x               | layout_x       | the _x_-coordinate of the node.|
+| y               | layout_y       | the _y_-coordinate of the node.|
+| width           | layout_width   | the _width_-coordinate of the node.|
+| height          | layout_height  | the _height_-coordinate of the node.|
+| depth           | layout_depth   | the _depth_-coordinate of the node within the hierarchy.|
+
+
+_Example_
+
+See [this link](https://github.com/vega/vega/pull/425) for example specifications of cartesian & radial trees, cluster & radial dendrograms, and a time-slice treemap using `treeify`.
 
 -----
 ### ▸ linkpath
