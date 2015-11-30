@@ -21,7 +21,7 @@ First, you'll need to create an HTML document to house your Vega visualization. 
 <script type="text/javascript">
 // parse a spec and create a visualization view
 function parse(spec) {
-  vg.parse.spec(spec, function(chart) { chart({el:"#vis"}).update(); });
+  vg.parse.spec(spec, function(error, chart) { chart({el:"#vis"}).update(); });
 }
 parse("uri/to/your/vega/spec.json");
 </script>
@@ -30,9 +30,11 @@ parse("uri/to/your/vega/spec.json");
 
 The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.geo.projection.min.js`, `d3.layout.cloud.js` and `topojson.js` imports are _optional_, and only needed if you wish to use [extended geographic projections](https://github.com/d3/d3-geo-projection/), [TopoJSON](https://github.com/mbostock/topojson/wiki)-formatted data or the wordcloud visualization.
 
+**vg.parse.spec**(_specification[, config], callback_)
+
 The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
-_Advanced Use:_ An optional _config_ object can be passed as the third parameter to `vg.parse.spec` in order to override the [default configuration options](https://github.com/vega/vega/blob/master/src/core/config.js) for the current specification.
+_Advanced Use:_ An optional _config_ object can be passed as the second parameter to `vg.parse.spec` in order to override the [default configuration options](https://github.com/vega/vega/blob/master/src/core/config.js) for the current specification.
 
 Assuming no errors occur, the compiled chart component is returned by a callback. The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
