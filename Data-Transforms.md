@@ -498,7 +498,7 @@ This example matches records in the input data with records in the data set name
 -----
 ### ▸ sort
 
-Sorts the values of a data set.
+Sorts the values of a data set. This is useful if subsequent transforms are order dependent (e.g., with a visual layout) or to determine rendering order of mark items. The sort order of an ordinal scale's domain can be specified [on the scale directly](https://github.com/vega/vega/wiki/Scales#sorting-domains-for-ordinal-and-quantile-scales). 
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
@@ -506,7 +506,7 @@ Sorts the values of a data set.
 
 _Output_
 
-The __sort__ transform returns the input data set with elements sorted in place.
+The __sort__ transform returns the input data set with elements sorted in place. _Note:_ Sorting the elements on a data set will not affect the order of values in an ordinal scale. The latter must be specified [on the scale directly](https://github.com/vega/vega/wiki/Scales#sorting-domains-for-ordinal-and-quantile-scales). 
 
 _Example_
 
