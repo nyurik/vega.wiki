@@ -82,3 +82,5 @@ view.data({
 
 view.update();
 ```
+
+**Note:** If it appears that executing streaming API methods has no effect on the visualization, ensure that the visual properties of marks are defined over the `update` [[property set|Marks]] (as opposed to `enter`). See [this D3 tutorial](http://bost.ocks.org/mike/join/) for more information. 
