@@ -65,7 +65,8 @@ All expression language functions, grouped by category.
 | `sin` 	| trigonometric sine (alias to `Math.sin`) |
 | `sqrt` 	| square root function (alias to `Math.sqrt`) |
 | `tan` 	| trigonometric tangent (alias to `Math.tan`) |
-| `clamp` 	| restricts a value between a specified min and max (e.g. `clamp(value, min, max)`) |
+| `clamp` 	| restricts a value between a specified min and max (e.g., `clamp(value, min, max)`) |
+| `inrange` 	| tests if a value is within a specified min and max (e.g., `inrange(value, min, max)`). Defaults to inclusive range checking. For exclusive, use a fourth argument (e.g., `inrange(value, min, max, true)`). |
 
 
 ### Date/Time Functions
