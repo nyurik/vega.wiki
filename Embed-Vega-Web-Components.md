@@ -97,9 +97,10 @@ Once you have your embedding specification defined, you can add an embedded view
 
 ```html
 <script>
-vg.embed('#vis', embed_spec, function(view, vega_spec) {
-  // Callback receiving the View instance and parsed Vega spec...
-  // The View resides under the '#vis' element
+vg.embed('#vis', embed_spec, function(error, result) {
+  // Callback receiving the View instance and parsed Vega spec
+  // result.view is the View, which resides under the '#vis' element
+  // result.spec is the parsed spec
 });
 </script>
 ```
