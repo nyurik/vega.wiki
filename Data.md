@@ -57,7 +57,7 @@ Finally, one might copy an existing data set and/or apply data transforms. In th
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
 | name          | String        | A unique name for the data set. |
-| format        | Object        | An object that specifies the format for the data file, if loaded from a URL. The currently supported formats are `json` (JavaScript Object Notation), `csv` (comma-separated values), `tsv` (tab-separated values), `topojson`, and `treejson`. These options are specified by the `type` property of the _format_ object. For other parameters, see the Formats documentation below. |
+| format        | Object        | An object that specifies the format for the data file or values. The currently supported formats are `json` (JavaScript Object Notation), `csv` (comma-separated values), `tsv` (tab-separated values), `topojson`, and `treejson`. These options are specified by the `type` property of the _format_ object. For other parameters, see the Formats documentation below. |
 | values        | JSON          |  The actual data set to use. The _values_ property allows data to be inlined directly within the specification itself. |
 | source        | String        | The name of another data set to use as the source for this data set. The _source_ property is particularly useful in combination with a transform pipeline to derive new data. |
 | url           | String        | A URL from which to load the data set. Use the _format_ property to ensure the loaded data is correctly parsed. If the _format_ property is not specified, the data is assumed to be in a row-oriented JSON format. |
