@@ -9,7 +9,7 @@ Group marks can be used in a variety of designs. For example:
 
 ## Basic Visual Properties
 
-Group marks support the same visual properties as `rect` marks. For instance, group marks can have `x`, `y`, `width`, and `height` values, as well as fill and stroke properties. By default, group marks have no stroke or fill, and inherit the spatial properties of their parent group or top-level visualization.
+Group marks support the same visual properties as `rect` marks. For instance, group marks can have `x`, `y`, `width`, and `height` values, as well as fill and stroke properties (`fill`, `fillOpacity`, `stroke`, `strokeOpacity`, `strokeWidth`, `strokeDash`, `strokeDashOffset`). By default, group marks have no stroke or fill, and inherit the spatial properties of their parent group or top-level visualization.
 
 ## Backing Data
 
