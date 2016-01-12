@@ -111,7 +111,7 @@ Load a JavaScript Object Notation (JSON) file using the [TopoJSON](https://githu
 -----
 ### ▸ treejson
 
-Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) data. This format consists of a top-level JSON object (the root) that includes a named array of child objects. Each child may then have its own children in turn. For an example of this format, see [flare.json](http://vega.github.io/vega/data/flare.json). The treejson reader accepts the following properties:
+Load a JavaScript Object Notation (JSON) file that contains hierarchical (tree) data. This format consists of a top-level JSON object (the root) that includes a named array of child objects. Each child may then have its own children in turn. For an example of this format, see [flare.json](https://github.com/vega/vega/blob/master/test/data/flare.json). The treejson reader accepts the following properties:
 
 | Name          | Type          | Description  |
 | :------------ |:-------------:| :------------|
