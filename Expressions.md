@@ -73,7 +73,7 @@ All expression language functions, grouped by category.
 | Function      | Description    |
 | :------------ | :------------- |
 | `now`		| returns the timestamp for the current time |
-| `datetime`    | returns a new `Date` instance _(year, month[, day, hour, min, sec])_ |
+| `datetime`    | returns a new `Date` instance _(year, month[, day, hour, min, sec, millisec])_ |
 | `date`        | returns the day of the month for a given date input, in local time |
 | `day`  	| return the day of the week for a given date input, in local time |
 | `year`        | returns the year for a given date input, in local time |
@@ -81,7 +81,7 @@ All expression language functions, grouped by category.
 | `hours`       | returns the hours component for a given date input, in local time |
 | `minutes`     | returns the minutes component for a given date input, in local time |
 | `seconds`     | returns the seconds component for a given date input, in local time |
-| `milliseconds`| returns the millseconds component for a given date input, in local time |
+| `milliseconds`| returns the milliseconds component for a given date input, in local time |
 | `time`        | returns the epoch-based timestamp a given date input |
 | `timezoneoffset`  | returns the timezone offset from the local timezone to UTC for a given date input |
 | `utc`         | returns a timestamp for a UTC date _(year, month[, day, hour, min, sec])_|
