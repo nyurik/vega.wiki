@@ -14,6 +14,7 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 | title         | String        | A title for the axis (none by default).|
 | titleOffset   | Number        | The offset (in pixels) from the axis at which to place the title.|
 | format        | String        | The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
+| formatType    | String        | Set the type of formatter that should be used. One of `time`, `utc`, `string`, `number`. |
 | ticks         | Number        | A desired number of ticks, for axes visualizing quantitative scales. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.|
 | values        | Array         | Explicitly set the visible axis tick values.|
 | subdivide     | Number        | If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision). Only applicable for axes visualizing quantitative scales.| 
