@@ -131,7 +131,7 @@ Here is the complete vega-embed specification definition, broken down by categor
 | Property      | Type          | Description    |
 | :------------ | :------------ | :------------- |
 | `renderer`    | String        | The renderer to use for the view. One of `"canvas"` (default) or `"svg"`. |
-| `actions`     | Boolean       | Determines if action links ("View Source", "Open in Vega Editor") are included with the embedded view. The default is `true`. |
+| `actions`     | Boolean &#124; Object       | Determines if action links ("Export as PNG/SVG", "View Source", "Open in Vega Editor") are included with the embedded view. If the value is `true` (default), all action links will be shown and none if the value is `false`.  This property can take a key-value mapping object that maps keys (`export`, `source`, `editor`) to boolean values for determining if each action link should be shown.  Unspecified keys will be `true` by default.  For example, if `actions` is `{export: false, source: true}`, the embedded visualization will have two links – "View Source" and "Open in Vega Editor".        |
 
 ### Parameter Specification Reference
 
