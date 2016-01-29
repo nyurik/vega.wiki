@@ -116,7 +116,7 @@ Here is the complete vega-embed specification definition, broken down by categor
 | Property | Type             | Description    |
 | :------- | :--------------- | :------------- |
 | `source` | String | The Vega specification as a JSON text string. The _source_ property takes precedence over both the _spec_ and _url_ properties. |
-| `spec`   | Object | The Vega specification as a parsed JSON object. The _spec_ property takes precedence over the _url_ property, but not the _spec_ property. |
+| `spec`   | Object | The Vega specification as a parsed JSON object. The _spec_ property takes precedence over the _url_ property, but not the _source_. |
 | `url`    | String | A URL from which to load the Vega specification. Note that this URL will be subject to standard browser security restrictions. Typically this URL will point to a file on the same host and port number as the web page itself. The _url_ property has lower precedence than either the _source_ or _spec_ properties. |
 
 ### Adding Interactive Parameters
