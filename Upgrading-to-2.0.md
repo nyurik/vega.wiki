@@ -82,6 +82,16 @@ The old `stats` transform has been replaced with the new, more powerful [`aggreg
 * The `order` property has been replaced by the `sortby` property.
 * Names of output values are changed (See `stack` in the next section)
 
+#### Common stack transformation upgrade
+```
+{ type: "facet", keys: [ "data.x" ] },
+{ type: "stats", value: "data.y" }
+```
+would be converted to
+```
+{ type: "aggregate", groupby: [ "x" ], summarize: { y: "sum" }}
+```
+
 ### Visual Encoding Transforms
 
 For consistency, the `value` property of the `geopath`, `pie`, and `treemap` layouts has been renamed as `field`. The output values of visual encoding transforms have been changed to more clearly differentiate them from raw data values.
