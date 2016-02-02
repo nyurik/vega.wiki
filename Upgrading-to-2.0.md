@@ -118,10 +118,10 @@ The following transforms have been removed: `array`, `copy`, `flatten`, `slice`,
 
 Use `lookup` instead of `zip` type:
 * `type: "zip"` &rarr; `type: "lookup"`
-* `key: "data.id"` &rarr; `keys: { "id" }`
-* `with: "datasource"` &rarr; `on: "datasource"`  name of the other datasource
-* `withKey: "data.id"` &rarr; `onKey: "id"`  key in the other datasource
-* `as: "zipped"` &rarr; `as: { "zipped" }`   resulting table
+* `key: "data.id"` &rarr; `keys: [ "id" ]`
+* `with: "datasource"` &rarr; `on: "datasource"`    name of the other datasource
+* `withKey: "data.id"` &rarr; `onKey: "id"`     key in the other datasource
+* `as: "zipped"` &rarr; `as: [ "zipped" ]`      resulting table
 * `default: { data: { field: defaultValue } }` &rarr; `default: { field: defaultValue }`
 
 ## Value References
