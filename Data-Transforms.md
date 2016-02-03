@@ -749,10 +749,10 @@ The __pie__ transform sets the following values on each datum:
 _Examples_
 
 ```json
-{"type": "pie", "value": "data.price"}
+{"type": "pie", "field": "price"}
 ```
 
-Computes angular widths for pie slices based on the field `data.price`.
+Computes angular widths for pie slices based on the field `price`.
 
 ```json
 {"type": "pie"}
