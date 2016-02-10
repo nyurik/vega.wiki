@@ -42,7 +42,8 @@ A signal definition, and it's use in the rest of a specification, looks somethin
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
 | name                | String              | A unique name for the signal. Reserved keywords (including `datum`, `event`, `signals` and [[function names|Expressions]]) may not be used.| 
-| init                | Object &#124; *           | The initial value of the signal. If `init` is an object with an `expr` property, the expression is evaluated to produce the signal's initial value. An additional `scale` property can also be specified to invoke a [Scoped Scale Reference](#scoped-scale-references).|
+| init                | Object &#124; *     | The initial value of the signal. If `init` is an object with an `expr` property, the expression is evaluated to produce the signal's initial value. An additional `scale` property can also be specified to invoke a [Scoped Scale Reference](#scoped-scale-references).|
+| verbose             | Boolean             | By default, a signal only triggers an update when it evaluates to a _new_ value (i.e., an update does not occur if a signal's new value is equal to its current value). If `verbose` is set to `true`, the signal will always trigger an update when its value is set.|
 
 ### Expression Values
 
