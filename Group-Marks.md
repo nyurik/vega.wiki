@@ -7,9 +7,15 @@ Group marks can be used in a variety of designs. For example:
 * To create layered or stacked visualizations, in which each layer or stack contains a different subset of data.
 * To create small multiples displays in which a visualization design is systematically repeated over different data subsets.
 
-## Basic Visual Properties
+## Visual Properties
 
 Group marks support the same visual properties as `rect` marks. For instance, group marks can have `x`, `y`, `width`, and `height` values, as well as fill and stroke properties (`fill`, `fillOpacity`, `stroke`, `strokeOpacity`, `strokeWidth`, `strokeDash`, `strokeDashOffset`). By default, group marks have no stroke or fill, and inherit the spatial properties of their parent group or top-level visualization.
+
+Group marks also support the following additional properties:
+
+| Property            | Type                | Description  |
+| :------------------ |:-------------------:| :------------|
+| clip                | ValueRef &rarr; Boolean  | If true, and the group's `width` and `height` properties are specified, the contents of the group are clipped to its dimensions (i.e., any overflow is hidden).|
 
 ## Backing Data
 
