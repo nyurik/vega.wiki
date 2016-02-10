@@ -97,7 +97,7 @@ Vega supports the following color spaces:
 
 ### Templates
 
-For String-type properties (e.g., `text` for text marks), a special `template` property can be used instead of a Value Reference. The specified template string can make sure of handlebars, such as ``{{datum.price}}``, to refer to data fields. `datum`, `parent`, and `group` are available for use within the handlebars, and dot notation may be used to refer to nested properties.
+For String-type properties (e.g., `text` for text marks), a special `template` property can be used instead of a Value Reference. The specified template string can make use of handlebars, such as ``{{datum.price}}``, to refer to data fields. `datum`, `parent`, and `group` are available for use within the handlebars, and dot notation may be used to refer to nested properties.
 
 Handlebars also support a number of *filters* for text transformation. Filters are specified within a template variable using a pipe-delimited syntax (`{{property | filter1 | filter2 }}`). Some filters may take one or more arguments (`{{property | filter:arg1,arg2 }}`). The available filters are:
 
