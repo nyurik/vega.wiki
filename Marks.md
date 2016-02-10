@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Marks**
 
-Marks are the basic visual building block of a visualization. Similar to other mark-based frameworks such as [Protovis](http://protovis.org), marks provide basic shapes whose properties can be set according to backing data. Mark properties can be simple constants or data fields, and [[Scales]] can be used to map from data to property values. The basic supported mark types are rectangles (`rect`), plotting symbols (`symbol`), general paths or polygons (`path`), circular arcs (`arc`), filled areas (`area`), lines (`line`), images (`image`) and text labels (`text`).
+Marks are the basic visual building block of a visualization. Similar to other mark-based frameworks such as [Protovis](http://protovis.org), marks provide basic shapes whose properties can be set according to backing data. Mark properties can be simple constants or data fields, and [[Scales]] can be used to map from data to property values. The basic supported mark types are rectangles (`rect`), plotting symbols (`symbol`), general paths or polygons (`path`), circular arcs (`arc`), filled areas (`area`), lines (`line`), horizontal and vertical rules (`rule`), images (`image`) and text labels (`text`).
 
 Each mark supports a set of visual _properties_ which determine the position and appearance of mark instances. Typically one mark instance is generated per input data element; the exceptions are the `line` and `area` mark types, which represent multiple data elements as a contiguous line or area shape.
 
@@ -217,6 +217,10 @@ _Note:_ at the time of writing, the _strokeDash_ and _strokeDashOffset_ use blee
 | :------------------ |:-------------------:| :------------|
 | interpolate         | ValueRef &rarr; String  | The line interpolation method to use. One of `linear`, `step-before`, `step-after`, `basis`, `basis-open`, `basis-closed`, `bundle`, `cardinal`, `cardinal-open`, `cardinal-closed`, `monotone`.|
 | tension             | ValueRef &rarr; Number  | Depending on the interpolation type, sets the tension parameter.|
+
+## rule
+
+Rule marks offer a convenient way to draw horizontal and vertical lines (e.g., they are used to draw axis grid lines). For horizontal rules, the `x`, `x2`, and `y` properties must be specified. Correspondingly, the `x`, `y`, and `y2` properties jointly produce vertical rules.
 
 ## image
 
