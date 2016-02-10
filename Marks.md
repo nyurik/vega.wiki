@@ -51,7 +51,7 @@ A value reference (or _ValueRef_) specifies the value for a given mark property.
 | scale         | String &#124; Object| The name of a scale transform to apply. If the input is an object, it indicates a field value from which to dynamically lookup the scale name and follows the format described above. For example `{"datum": "s"}` will use the value of `s` on the current mark's data as the scale name, whereas `{"parent": "t"}` will use the value of `t` on the current group's data as the scale name.|
 | mult          | Number        | A multiplier for the value, equivalent to (mult * value). Multipliers are applied after any scale transformation.|
 | offset        | Number        | A simple additive offset to bias the final value, equivalent to (value + offset). Offsets are added _after_ any scale transformation and multipliers.|
-| band          | Boolean       | If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with an ordinal scale.|
+| band          | Boolean       | If true, and _scale_ is specified, uses the range band of the scale as the retrieved value. This option is useful for determining widths with a band scale (an ordinal scale where `points` is `false`).|
 
 If the _field_ property is an object, the following properties may be used:
 
