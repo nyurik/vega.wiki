@@ -13,6 +13,7 @@ Legends take one or more scales as their primary input. At least one of the __si
 | fill          | String        | The name of the scale that determines an item's fill color.|
 | stroke        | String        | The name of the scale that determines an item's stroke color.|
 | orient        | String        | The orientation of the legend. One of `"left"` or `"right"`. This determines how the legend is positioned within the scene. The default is `"right"`.|
+| offset        | Number        | The horizontal offset, in pixels, by which to displace the legend from the edge of the enclosing group or data rectangle.|
 | title         | String        | The title for the legend (none by default).|
 | format        | String        | An optional formatting pattern for legend labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
 | values        | Array         | Explicitly set the visible legend values.|
