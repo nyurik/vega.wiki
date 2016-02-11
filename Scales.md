@@ -35,9 +35,9 @@ Scales are functions that transform a _domain_ of data values (numbers, dates, s
 
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
-| clamp         | Boolean       | If true, values that exceed the data domain are clamped to either the minimum or maximum range value.|
+| clamp         | Boolean       | If true, values that exceed the data domain are clamped to either the minimum or maximum range value. (Only for `linear`, `log`, `pow`, `sqrt`.) |
 | exponent      | Number        | Sets the exponent of the scale transformation. For `pow` scale types only, otherwise ignored.|
-| nice          | Boolean       | If true, modifies the scale domain to use a more human-friendly number range (e.g., 7 instead of 6.96).|
+| nice          | Boolean       | If true, modifies the scale domain to use a more human-friendly number range (e.g., 7 instead of 6.96). (Only for `linear`, `log`, `pow`, `sqrt`.) |
 | zero          | Boolean       | If true, ensures that a zero baseline value is included in the scale domain. This option is ignored for non-quantitative scales.  If unspecified, zero is true by default. |
 
 ## Scale Domains
