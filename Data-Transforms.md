@@ -39,7 +39,18 @@ Many transforms accept data attributes, or fields (denoted below as "Field"), as
 These **transforms** can be used to manipulate the data: to filter and sort elements, form groups, and merge different data sets together.
 
 **Data Manipulation Transforms**:
-[aggregate](#-aggregate), [bin](#-bin), [countpattern](#-countpattern), [cross](#-cross), [facet](#-facet), [filter](#-filter), [fold](#-fold), [formula](#-formula), [impute](#-impute), [lookup](#-lookup), [sort](#-sort), [treeify](#-treeify)
+* [aggregate](#-aggregate) - Computes aggregate summary statistics (e.g., median, min, max) over groups of data.
+* [bin](#-bin) - Bins raw data values into quantitative bins (e.g., for a histogram).
+* [countpattern](#-countpattern) - Counts the number of occurrences of a text pattern, as defined by a regular expression.
+* [cross](#-cross) - Compute the cross-product of two data sets.
+* [facet](#-facet) - Organizes a data set into groups or "facets".
+* [filter](#-filter) - Filters elements from a data set to remove unwanted items.
+* [fold](#-fold) - Collapse ("fold") one or more data properties into two properties: a key property (containing the original data property name) and a value property (containing the data value).
+* [formula](#-formula) - Extends data elements with new values according to a calculation formula.
+* [impute](#-impute) - Performs imputation of missing values.
+* [lookup](#-lookup) - Extends a primary data set by looking up values on a secondary data set.
+* [sort](#-sort) - Sorts the values of a data set.
+* [treeify](#-treeify) - Computes a tree structure over a flat tabular dataset.
 
 -----
 ### ▸ aggregate
