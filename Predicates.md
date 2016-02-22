@@ -1,5 +1,7 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Predicates**
 
+Top-level predicates have been **deprecated** in favour of specifying `test` expressions inline with [production rules](Marks#production-rules). This documentation is provided for posterity. 
+
 Predicates define conditions, and are used with [production rules](Marks#production-rules) to describe the visual properties of marks. They are particularly useful for allowing users to select and manipulate data and marks interactively. 
 
 ## Common Predicate Properties
