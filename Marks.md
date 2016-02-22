@@ -128,28 +128,20 @@ For example,
 
 ## Production Rules
 
-Visual properties can also be set by evaluating an `if-then-else` style chain of _production rules_. A single `rule` property is specified as an array of _ValueRef_ objects, each of which must contain an additional `predicate` property. This is used to invoke a [predicate](Predicates) definition and supply any necessary arguments. A single ValueRef without a predicate may be specified as the final element within the rule to serve as the `else` condition. 
-
-The visual property is set to the ValueRef corresponding to the first predicate that evaluates to `true` within the rule. If none do, the property is set to the final, predicate-less, ValueRef if one is specified. For example, the following specification sets a mark's fill colour using a production rule:
+Visual properties can also be set by evaluating an `if-then-else` style chain of _production rules_. Rules consist of an array of _ValueRef_ objects, each of which must contain an additional `test` property. A single ValueRef, without a `test` property, can be specified as the final element within the rule to serve as the `else` condition. The value of this property should be a predicate [expression](Expressions), that evaluates to `true` or `false`. The visual property is set to the ValueRef corresponding to the first predicate that evaluates to `true` within the rule. If none do, the property is set to the final, predicate-less, ValueRef if one is specified. For example, the following specification sets a mark's fill colour using a production rule:
 
 ```json
-"fill": {
-  "rule": [
-    {
-      "predicate": {
-        "name": "isSelected",
-        "id": {"field": "_id"}
-      },
-
-      "scale": "c", 
-      "field": "species"
-    },
-    {"value": "grey"}
-  ]
-}
+"fill": [
+  {
+    "test": "indata('selectedPoints', datum._id, 'id')"
+    "scale": "c", 
+    "field": "species"
+  },
+  {"value": "grey"}
+]
 ```
 
-Here, the `isSelected` predicate is invoked with an `id` argument (argument values are ValueRefs too!) and, if it evaluates to true, the fill colour is determined by a scale transform. Otherwise, the mark is filled grey. 
+Here, if the ID of a particular data point [is found](https://github.com/vega/vega/wiki/Expressions#predicate-and-encoding-functions) is the `selectedPoints` data source, the fill color is determined by a scale transform. Otherwise, the mark instance is filled grey.
 
 ## Shared Visual Properties
 
