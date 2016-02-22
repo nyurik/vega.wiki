@@ -30,7 +30,7 @@ Documentation for each major component of a Vega specification can be found on t
 | [[Marks]]           | Visualize data using various graphical marks.|
 | [[Group Marks]]     | A special kind of mark that can contain other marks.|
 | [[Signals]]         | Dynamic variables to drive interactive behaviors.|
-| [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
+| [[Predicates]]      | *Deprecated.* Conditions (or "selections") to modify mark properties.|
 
 ### Vega API
 
