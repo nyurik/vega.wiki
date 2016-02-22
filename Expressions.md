@@ -66,6 +66,7 @@ All expression language functions, grouped by category.
 | `sqrt` 	| square root function (alias to `Math.sqrt`) |
 | `tan` 	| trigonometric tangent (alias to `Math.tan`) |
 | `clamp` 	| restricts a value between a specified min and max (e.g. `clamp(value, min, max)`) |
+| `inrange`     | tests whether a value falls within a specified inclusive extent; an optional flag uses an exclusive extent instead (i.e., `inrange(value, a, b, exclusive?) `).
 
 
 ### Date/Time Functions
@@ -138,6 +139,7 @@ All expression language functions, grouped by category.
 | :------------ | :------------- |
 | `open` 	| opens a hyperlink (alias to `window.open`). This function is only valid when running in the browser. It should not be invoked within a server-side (e.g., node.js) environment. |
 
+
 ### Event Functions
 
 These functions are only legal when performing event processing, for example within a signal stream handler. Invoking these functions within an expression for a [filter](https://github.com/vega/vega/wiki/Data-Transforms#-filter) and [formula](https://github.com/vega/vega/wiki/Data-Transforms#-formula) transform will result in an error.
@@ -148,3 +150,14 @@ These functions are only legal when performing event processing, for example wit
 | `eventGroup` 	| returns the scenegraph group mark item within which the current event has occurred. If no arguments are provided, the immediate parent group is returned. If a group name is provided, the matching ancestor group item is returned. |
 | `eventX` 	| returns the x-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
 | `eventY` 	| returns the y-coordinate for the current event. If no arguments are provided, the top-level coordinate space of the visualization is used. If a group name is provided, the coordinate-space of the matching ancestor group item is used. |
+
+
+### Predicate and Encoding Functions
+
+These functions are only legal within signal stream handlers and mark [production rules](https://github.com/vega/vega/wiki/Marks#production-rules). Invoking these functions elsewhere (e.g., with filter or formula transforms) will result in an error.
+
+| Function      | Description    |
+| :------------ | :------------- |
+| `scale` 	| applies a named scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `scale('x', val, group)`) |
+| `iscale`       | applies an inverse scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `iscale('x', val, group)`) |
+| `indata`       | tests if a specified datasource contains a tuple with a given value for a specific field (i.e., `indata('table', val, 'price')`)|
