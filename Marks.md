@@ -163,6 +163,7 @@ Here, if the ID of a particular data point [is found](https://github.com/vega/ve
 | strokeOpacity       | ValueRef &rarr; Number  | The stroke opacity.|
 | strokeDash          | ValueRef &rarr; Array   | An array of alternating stroke, space lengths for creating dashed or dotted lines.|
 | strokeDashOffset    | ValueRef &rarr; Number  | The offset (in pixels) into which to begin drawing with the stroke dash array.|
+| cursor              | ValueRef &rarr; String  | Sets the mouse pointer type when used in the `hover` property set. Any valid [CSS cursor types](https://developer.mozilla.org/en-US/docs/Web/CSS/cursor#Values) can be specified.|
 
 
 For marks involving Cartesian extents (e.g., __rect__ marks), the horizontal dimensions are determined by (in order of precedence) the _x_ and _x2_ properties, the _x_ and _width_ properties, and the _x2_ and _width_ properties. If all three of _x_, _x2_ and _width_ are specified, the _width_ value is ignored. The _y_, _y2_ and _height_ properties are treated similarly. For marks without Cartesian extents (e.g., __path__, __arc__, etc) the same calculations are applied, but are only used to determine the mark's ultimate _x_ and _y_ position. That is, a _width_ property may affect the ultimate position, but otherwise is not visualized. When using `x` and `x2` (and `y` &amp; `y2`), we recommend specifying them within the same property set (e.g., both within `enter` or both within `update`). Spreading them across property sets may yield unexpected behaviour. 
