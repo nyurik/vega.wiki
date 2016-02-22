@@ -18,8 +18,8 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 | [[Marks]]           | Visualize data using various graphical marks.|
 | [[Group Marks]]     | A special kind of mark that can contain other marks.|
 | [[Signals]]         | Dynamic variables to drive interactive behaviours.|
-| [[Predicates]]      | Conditions (or "selections") to modify mark properties.|
 | [[Expressions]]     | Expression language for filters, formulas and signals.|
+| [[Predicates]]      | *Deprecated.* Conditions (or "selections") to modify mark properties.|
 
 ### Vega API
 
