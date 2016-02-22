@@ -133,7 +133,7 @@ Visual properties can also be set by evaluating an `if-then-else` style chain of
 ```json
 "fill": [
   {
-    "test": "indata('selectedPoints', datum._id, 'id')"
+    "test": "indata('selectedPoints', datum._id, 'id')",
     "scale": "c", 
     "field": "species"
   },
