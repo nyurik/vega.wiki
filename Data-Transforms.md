@@ -49,6 +49,7 @@ These **transforms** can be used to manipulate the data: to filter and sort elem
 * [formula](#-formula) - Extends data elements with new values according to a calculation formula.
 * [impute](#-impute) - Performs imputation of missing values.
 * [lookup](#-lookup) - Extends a primary data set by looking up values on a secondary data set.
+* [rank](#-rank) - Computes an ascending rank score for each data tuple.
 * [sort](#-sort) - Sorts the values of a data set.
 * [treeify](#-treeify) - Computes a tree structure over a flat tabular dataset.
 
@@ -445,27 +446,25 @@ _Examples_
 
 ```json
 {
-  "data": [
-    {
-      "name": "table",
-      "values": [
-        {"x": 0, "y": 28, "c":0}, {"x": 0, "y": 55, "c":1},
-        {"x": 1, "y": 43, "c":0}, {"x": 1, "y": 91, "c":1},
-        {"x": 2, "y": 81, "c":0}, {"x": 2, "y": 53, "c":1},
-        {"x": 3, "y": 19, "c":0}
-      ],
-      "transform": [
-        {
-          "type": "impute",
-          "groupby": ["c"],
-          "orderby": ["x"],
-          "field": "y",
-          "method": "value",
-          "value": 500
-        }
-      ]
-    }
-  ]
+  "data": [{
+    "name": "table",
+    "values": [
+      {"x": 0, "y": 28, "c":0}, {"x": 0, "y": 55, "c":1},
+      {"x": 1, "y": 43, "c":0}, {"x": 1, "y": 91, "c":1},
+      {"x": 2, "y": 81, "c":0}, {"x": 2, "y": 53, "c":1},
+      {"x": 3, "y": 19, "c":0}
+    ],
+    "transform": [
+      {
+        "type": "impute",
+        "groupby": ["c"],
+        "orderby": ["x"],
+        "field": "y",
+        "method": "value",
+        "value": 500
+      }
+    ]
+  }]
 }
 ```
 In this example, if the transform would impute the following tuple:
@@ -505,6 +504,54 @@ _Example_
 }
 ```
 This example matches records in the input data with records in the data set named "unemployment", where the values of `id` (primary data) and `key` (secondary data) match. Matching records in the secondary data are added to the primary data in the field named "value".
+
+-----
+### ▸ rank
+
+Computes an ascending rank score for data tuples based on their observed order and any key fields. This is particularly useful for sorting ordinal scales by multiple key fields.
+
+| Property        | Type                | Description  |
+| :-------------- |:-------------------:| :------------|
+| field           | String              | The key field used to rank tuples. If undefined, tuples will be ranked in their observed sort order.|
+| normalize       | Boolean             | If true, calculated ranks will lie in the range [0, 1].|
+
+_Output_
+
+The __rank__ transform extends the primary data set with an additional field called `rank`. This property's name can changed by setting the transform's output map. For example, the parameter `"output": {"rank": "r"}` causes the name `r` to be used instead of `rank`.
+
+_Example_
+
+With the following snippet of a Vega specification
+
+```json
+{
+  "data": [{
+    "name": "table",
+    "values": [
+      {"x": "A","y": 12}, {"x": "A","y": 32},
+      {"x": "B","y": 6},  {"x": "B","y": 35},
+      {"x": "C","y": 19}, {"x": "C","y": 66}
+    ],
+    "transform": [
+      {"type": "sort","by": ["y"]},
+      {"type": "rank","field": "x"}
+    ]
+  }]
+}
+```
+
+the `table` data set will contain the following tuples:
+
+```json
+[
+  {"x":"B", "y":6,  "rank":1},
+  {"x":"A", "y":12, "rank":2},
+  {"x":"C", "y":19, "rank":3},
+  {"x":"A", "y":32, "rank":2},
+  {"x":"B", "y":35, "rank":1},
+  {"x":"C", "y":66, "rank":3}
+]
+```
 
 -----
 ### ▸ sort
