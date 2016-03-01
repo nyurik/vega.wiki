@@ -17,6 +17,7 @@ For examples of vega-embed in action, take a look at the "Parameterized" specs i
 To use the Vega embedding functionality, you'll need to load the corresponding JavaScript library. For development and debugging, import `vega-embed.js` in your HTML file. For production use, import `vega-embed.min.js`. Note that you should import vega-embed _after_ you import Vega proper.
 
 ```html
+<script src="http://vega.github.io/vega-editor/vendor/d3.min.js" charset="utf-8"></script>
 <script src="http://vega.github.io/vega-editor/vendor/vega.js" charset="utf-8"></script>
 <script src="http://vega.github.io/vega-editor/vendor/vega-embed.js" charset="utf-8"></script>
 ```
