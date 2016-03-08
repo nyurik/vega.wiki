@@ -154,10 +154,8 @@ These functions are only legal when performing event processing, for example wit
 
 ### Predicate and Encoding Functions
 
-These functions are only legal within signal stream handlers and mark [production rules](https://github.com/vega/vega/wiki/Marks#production-rules). Invoking these functions elsewhere (e.g., with filter or formula transforms) will result in an error.
-
 | Function      | Description    |
 | :------------ | :------------- |
-| `scale` 	| applies a named scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `scale('x', val, group)`) |
-| `iscale`       | applies an inverse scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `iscale('x', val, group)`) |
+| `scale` 	| applies a named scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `scale('x', val, group)`). *Note:* This function is only legal within signal stream handlers and mark [production rules](https://github.com/vega/vega/wiki/Marks#production-rules). Invoking this function elsewhere (e.g., with filter or formula transforms) will result in an error. |
+| `iscale`       | applies an inverse scale transform to a specified value; by default, looks for the scale at the top-level of the specification, but an optional signal can also be supplied corresponding to the group which contains the scale (i.e., `iscale('x', val, group)`). *Note:* This function is only legal within signal stream handlers and mark [production rules](https://github.com/vega/vega/wiki/Marks#production-rules). Invoking this function elsewhere (e.g., with filter or formula transforms) will result in an error. |
 | `indata`       | tests if a specified datasource contains a tuple with a given value for a specific field (i.e., `indata('table', val, 'price')`)|
