@@ -83,7 +83,7 @@ All expression language functions, grouped by category.
 | `minutes`     | returns the minutes component for a given date input, in local time |
 | `seconds`     | returns the seconds component for a given date input, in local time |
 | `milliseconds`| returns the milliseconds component for a given date input, in local time |
-| `time`        | returns the epoch-based timestamp a given date input |
+| `time`        | returns the epoch-based timestamp for a given date input |
 | `timezoneoffset`  | returns the timezone offset from the local timezone to UTC for a given date input |
 | `utc`         | returns a timestamp for a UTC date _(year, month[, day, hour, min, sec])_|
 | `utcdate`     | returns the day of the month for a given date input, in UTC time |
