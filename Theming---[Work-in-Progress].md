@@ -1,3 +1,13 @@
+The same set of charts can be rendered with different custom configs, creating different themes.  New configs can be created and used.
+
+In the config, a number of properties can be set.  Many of these are properties that can also be set directly in the json specifications.  By setting it in the config, specifications that are not specified in the json chart will default to the setting outlined here.  A single json chart rendered with two different custom configs will create two different charts since the defaulted values will be set differently.
+
+For example, below are two bar charts.  Both share the same json chart but are rendered with different configs. The first uses an excel custom config while the second uses a ggplot custom config.
+
+![](https://github.com/vega/vega/blob/emily/theming-wip/theme/output_excel/excel_bar.png)
+
+![](https://github.com/vega/vega/blob/emily/theming-wip/theme/output_ggplot/ggplot_bar.png)
+
 ## Axis Properties
 
 | Property          | Type          | Description    |
