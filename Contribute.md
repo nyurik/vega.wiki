@@ -8,6 +8,8 @@ Interested in helping to improve Vega? This page provides a (non-comprehensive) 
 
 * Develop new examples. Build out a corpus of stand-alone examples (both old and new) hosted through bl.ocks.org.
 
+* Wrap Vega with [Electron](http://electron.atom.io) to make opening Vega and [Vega-Lite] visualizations offline easier.
+
 * Implement new data transforms (or improve existing ones). For example, D3 includes a number of layouts (hierarchies, chord diagrams, etc) that Vega does not yet support.
 
 * Improve damage-redraw for Canvas rendering in [vega-scenegraph](http://github.com/vega/vega-scenegraph). When the CanvasRenderer is handed a list of modified ("dirty") items, it simply unions their bounding boxes to determine the redraw region. A smarter approach might (efficiently!) identify disjoint regions and re-render them separately. How might this improve rendering performance?
