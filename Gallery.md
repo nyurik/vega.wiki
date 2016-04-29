@@ -33,5 +33,7 @@ This page collates examples of Vega visualizations created by the broader commun
       <td width="33%"><a href="http://randyzwitch.com/wp-content/uploads/2015/11/jointkde.json_.zip">Joint Density Plot</a> by <a href="http://randyzwitch.com/">Randy Zwitch</a><br><a href="http://randyzwitch.com/wp-content/uploads/2015/11/jointkde.json_.zip"><img width="100%" src="http://i.imgur.com/XTiJrwd.png"></a></td>
 
 <td width="33%"><a href="http://bl.ocks.org/flother/569b14de04a3c6a878a0">Multi-layer map with legend and labels</a> by <a href="http://flother.is/">Matt Riggott</a><br><a href="http://bl.ocks.org/flother/569b14de04a3c6a878a0"><img width="100%" src="http://bl.ocks.org/flother/raw/569b14de04a3c6a878a0/preview.png"></a></td>
+
+<td width="33%"><a href="https://gist.github.com/randyzwitch/1dad850cbb12240d3181e142a065b3ed">GitHub-style "Punchcard"</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1dad850cbb12240d3181e142a065b3ed"><img width="100%" src="http://i.imgur.com/BD7HjmT.png"></a></td>
 </tr>
 </table>
