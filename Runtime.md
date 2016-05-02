@@ -75,6 +75,10 @@ The update function takes an optional options hash as its single argument. The f
 
 _Examples_
 
+`var mydata = [{"category":"A", "amount":28},{"category":"B", "amount":55}]`
+
+`view.date("table").insert(mydata)` - Inserts data at runtime. view.update() needs to be called to update the visualization.
+
 `view.update()` - Update the visualization view. Invokes the "update" property set for all marks.
 
 `view.update({props:"hover", items:item})` - Update the view by invoking the "hover" property set for the given scenegraph item.
