@@ -77,7 +77,7 @@ _Examples_
 
 `var mydata = [{"category":"A", "amount":28},{"category":"B", "amount":55}]`
 
-`view.date("table").insert(mydata)` - Inserts data at runtime. view.update() needs to be called to update the visualization.
+`view.data("table").insert(mydata)` - Inserts data at runtime. view.update() needs to be called to update the visualization.
 
 `view.update()` - Update the visualization view. Invokes the "update" property set for all marks.
 
