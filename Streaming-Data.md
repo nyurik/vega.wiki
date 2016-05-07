@@ -10,7 +10,7 @@ Within a dataset definition, a pipeline of streaming operators can be defined un
 | :------------ |:-------------:| :------------- |
 | type          | String        | Either `insert`, `remove`, or `toggle`.|
 | signal        | String        | A signal name, with dot notation to reference nested properties. The value of this signal is inserted, removed, or toggled from the dataset.|
-| field         | String | Array<String> | A field name under which the signal value is inserted. When removing or toggling signal values, an array of field names may be specified to find existing matches within the dataset. Field names are optional if the specified signal contains an object value. If field names are provided, they are used as an equality criterion for the remove and toggle operations.| 
+| field         | String &#124; Array&lt;String&gt; | A field name under which the signal value is inserted. When removing or toggling signal values, an array of field names may be specified to find existing matches within the dataset. Field names are optional if the specified signal contains an object value. If field names are provided, they are used as an equality criterion for the remove and toggle operations.| 
 
 Streaming operators are only evaluated when a signal value changes. They run _after_ all data transformations for the corresponding data set have been executed. In the event that multiple operators use the same signal, operators are evaluated in their definition order.
 
