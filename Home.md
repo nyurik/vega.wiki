@@ -51,4 +51,4 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 
 * [Vega Discussion Group / Mailing List](https://groups.google.com/forum/?fromgroups#!forum/vega-js)
 * [Online Vega Editor](http://vega.github.io/vega-editor/)
-* Academic Papers for Vega ([UIST 2014](http://idl.cs.washington.edu/files/2014-DeclarativeInteraction-UIST.pdf) and [InfoVis 2015](http://idl.cs.washington.edu/files/2015-ReactiveVega-InfoVis.pdf)).
+* Academic Papers about Vega ([UIST 2014](http://idl.cs.washington.edu/files/2014-DeclarativeInteraction-UIST.pdf) and [InfoVis 2015](http://idl.cs.washington.edu/files/2015-ReactiveVega-InfoVis.pdf)).
