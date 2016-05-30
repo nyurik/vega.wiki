@@ -4,7 +4,7 @@ In the config, a number of properties can be set.  Many of these are properties 
 
 For example, below are two bar charts.  Both share the same json chart but are rendered with different configs. The first uses an excel custom config while the second uses a ggplot custom config.
 
-![](https://github.com/vega/vega/blob/emily/theming-wip/theme/wiki_images/excel_chart.png)![](https://github.com/vega/vega/blob/emily/theming-wip/theme/wiki_images/ggplot_chart.png)
+![](https://vega.github.io/vega/images/excel_chart.png)![](https://vega.github.io/vega/images/ggplot_chart.png)
 
 Each of these sections below, except for properties under the general section, are defined as objects.  The main sections include config.load, config.scale, config.render, config.scene, config.axis, config.axis_x, config.axis_y, config.legend, config.marks, config.color, config.range and config.customShapes.  Properties are set as key value pairs within the objects.
 
