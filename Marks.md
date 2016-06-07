@@ -58,8 +58,8 @@ If the _field_ property is an object, the following properties may be used:
 | Property      | Type          | Description    |
 | :------------ |:-------------:| :------------- |
 | datum         | String &#124; Object| Perform a lookup on the current data value (the default operation when `field` is a string).|
-| group         | String &#124; Object| Use a property of the enclosing group mark element (e.g., `width` or `height`).|
-| parent        | String &#124; Object| Use a property of the enclosing group mark's datum.|
+| group         | String &#124; Object| Use a property of the enclosing group mark element (e.g., `"field": {"group": "width"}` or `"field": {"group": "height"}`).|
+| parent        | String &#124; Object| Use a property of the enclosing group mark's datum (e.g., `"field": {"parent": "fieldInParentData"}`.|
 
 These properties can be arbitrarily nested in order to perform _indirect_ field lookups. For example, `"field": {"parent": {"datum": "f"}}` will first retrieve the value of the `f` field on the current mark's data object. This value will then be used as the property name to lookup on the enclosing group mark's datum. 
 
