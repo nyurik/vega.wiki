@@ -30,6 +30,7 @@ parse("uri/to/your/vega/spec.json");
 
 The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.geo.projection.min.js`, `d3.layout.cloud.js` and `topojson.js` imports are _optional_, and only needed if you wish to use [extended geographic projections](https://github.com/d3/d3-geo-projection/), [TopoJSON](https://github.com/mbostock/topojson/wiki)-formatted data or the wordcloud visualization.
 
+<span id="parseSpec"></span>
 **vg.parse.spec**(_specification[, config], callback_)
 
 The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
