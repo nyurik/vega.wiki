@@ -1,16 +1,14 @@
-The same set of charts can be rendered with different custom configs, creating different themes.  New configs can be created and used.
+The same set of charts can be rendered with different custom configurations, resulting in different themes applied to the same underlying visualization specification. Properties in the configuration supplement those provided in a Vega JSON specification. Thus, one can omit certain properties (e.g., the `fill` color of marks) in order to automatically apply the theme's fill color value.
 
-In the config, a number of properties can be set.  Many of these are properties that can also be set directly in the json specifications.  By setting it in the config, specifications that are not specified in the json chart will default to the setting outlined here.  A single json chart rendered with two different custom configs will create two different charts since the defaulted values will be set differently.
-
-For example, below are two bar charts.  Both share the same json chart but are rendered with different configs. The first uses an excel custom config while the second uses a ggplot custom config.
+For example, below are two bar charts. Both share the same JSON specification but are rendered with different theme configurations. The first uses an "Excel" theme while the second uses a "ggplot2" theme.
 
 ![](https://vega.github.io/vega/images/excel_chart.png)![](https://vega.github.io/vega/images/ggplot_chart.png)
 
-Each of these sections below, except for properties under the general section, are defined as objects.  The main sections include config.load, config.scale, config.render, config.scene, config.axis, config.axis_x, config.axis_y, config.legend, config.marks, config.color, config.range and config.customShapes.  Properties are set as key value pairs within the objects.
+The sections below document the various configuration and theme properties that can be set.
 
 ### General Properties
 
-In the general section, the properties are directly set to a value instead of being contained within an outer object.  For example, ```config.width = 400;``` and ```config.height = 200;```
+These general properties are defined at the top-level of the configuration.
 
 | Property          | Type          | Description    |
 | :---------------- |:-------------:| :------------- |
@@ -22,7 +20,7 @@ In the general section, the properties are directly set to a value instead of be
 
 ## Axis Properties
 
-These properties are for config.axis, config.axis_x and config.axis_y.  Properties that are specified in config.axis_x or config.axis_y will only modify that specific axis.  If the same property is specified in config.axis, the property in config.axis_x and config.axis_y will take precedence. 
+The following properties can be nested under the `axis`, `axis_x`, and `axis_y` keys. Properties specified under `axis_x` or `axis_y` will only modify the corresponding axis, and take precedence over any specified under `axis`. For example,
 
 ```
 config.axis = {
@@ -87,7 +85,7 @@ config.axis_y = {
 
 | Property          | Type          | Description    |
 | :---------------- |:-------------:| :------------- |
-| defaultFill       | Color &#124; String | The 'default' fill color predefined.  The string 'default' can be used in configs or json files for marks and axis colors.  It will use the string predefined here in place of 'default'.|
+| color             | Color &#124; String | The default `fill` or `stroke` color, depending on the mark type, that is applied if none is specified in the specification.|
 | symbolSize        | Number        | The pixel area of the symbol for marks. For example: in the case of circles, the radius is determined in part by the square root of the size value.|
 
 ### Legend Properties
@@ -119,7 +117,7 @@ config.axis_y = {
 
 ### Scene Properties
 
-These properties modify the chart's scenegraph.  The scenegraph is what encloses the marks (including group marks) of a chart.  This does not include items like legends, axis and ticks.  To change an area including those items, the background property should instead be modified.  For more information on the scenegraph definition, take a look at the [scenegraph read me](https://github.com/vega/vega-scenegraph/blob/master/README.md).
+These properties modify the "data rectangle" (i.e., the area that encloses the marks but does not include legends and axes).  
 
 | Property          | Type          | Description    |
 | :---------------- |:-------------:| :------------- |
@@ -144,42 +142,22 @@ These properties modify the chart's scenegraph.  The scenegraph is what encloses
 | :---------------- |:-------------:| :------------- |
 | retina            | Boolean       | Modifies for retina displays.|
 
-### Color Properties
-(TODO: not sure when this is defaulted to)
-
-| Property          | Type          | Description    |
-| :---------------- |:-------------:| :------------- |
-| rgb            | Array       | An array specifying "r", "g", and "b".|
-| lab            | Array       | An array specifying "h", "s", and "l" (hue, saturation, lightness).|
-| hcl            | Array       | An array with properties "l", "a", and "b". A perceptual color space with distances based on human color judgments. The "L" dimension represents luminance, the "A" dimension represents green-red opposition and the "B" dimension represents blue-yellow opposition..|
-| hsl            | Array       | An array with properties "h", "c", and "l" (hue, chroma, lightness). This is a version of LAB which uses polar coordinates for the AB plane.|
-
 ### Range Properties
 
-Custom ranges can be added here.  By doing so, the ranges predefined here can be used in json specifications for range properties.  The values should be of type Array.  Custom ranges can include array's of colors and different shapes.
+Custom scale ranges can be defined within the configuration, and invoked by name when defining scales in the JSON specification. For example, 
 
-```config
+```json
 config.range = {
-  category10:  d3.scale.category10().range(),
-  shapes: [
-    'circle',
-    'cross',
-    'diamond',
-    'square',
-    'triangle-down',
-    'triangle-up'
-  ]
+  summer: ["#ffffe0", "#ffd59b", "#ffa474", "#f47461", "#db4551", "#b81b34", "#8b0000"]
 };
-
 ```
-
 ```json
 "scales": [
     {
-      "name": "shapes",
+      "name": "fillColor",
       "type": "ordinal",
       "domain": {"data": "nodes", "field": "group"},
-      "range": "shapes"
+      "range": "summer"
     }
   ]
 ```
