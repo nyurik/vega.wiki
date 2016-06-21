@@ -35,7 +35,7 @@ The HTML headers import the necessary libraries: D3 and Vega. Note that the `d3.
 
 The main starting point is then the method `vg.parse.spec`, which takes either a Vega JSON specification or a URL as input. The specification file is then loaded and parsed into a chart component.
 
-_Advanced Use:_ An optional _config_ object can be passed as the second parameter to `vg.parse.spec` in order to override the [default configuration options](https://github.com/vega/vega/blob/master/src/core/config.js) for the current specification.
+_Advanced Use:_ An optional _config_ object can be passed as the second parameter to `vg.parse.spec` in order to override the [default configuration options](https://github.com/vega/vega/blob/master/src/core/config.js) or [specify a theme](https://github.com/vega/vega/wiki/Theme-Configuration) for the current specification.
 
 Assuming no errors occur, the compiled chart component is returned by a callback. (This can be assigned to a variable for later use e.g. `{ view = chart(...)  }` ). The callback argument `chart` above is a function that serves as a constructor for new chart view instances. This constructor takes an options hash as a single argument. The following options are supported:
 
