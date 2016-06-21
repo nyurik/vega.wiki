@@ -27,7 +27,7 @@ __Vega__ is a _visualization grammar_, a declarative format for creating, saving
 | :------------------ | :------------|
 | [[Runtime]]         | Deploying and using the browser-based Vega runtime.|
 | [[Streaming Data]] | Operators and APIs to insert, update, and remove data tuples.|
-| [[Theme Configuration]]   | Configuration properties to define the default look and feel of visualizations.|
+| [[Theme Configuration]]   | Configuration properties to define the default look and feel.|
 | [Web Embedding](Embed-Vega-Web-Components) | Embed interactive views and query widgets into web pages. |
 | [[Headless Mode]]   | Server-side Vega using "headless" rendering.|
 
