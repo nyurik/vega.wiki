@@ -161,3 +161,7 @@ config.range = {
     }
   ]
 ```
+
+### Custom Shapes
+
+Custom shapes can also be specified within a theme configuration, and used with `symbol` mark types and legends. See the [custom shapes documentation](https://github.com/vega/vega/wiki/Custom-Shapes) for more information.
