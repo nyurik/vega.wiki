@@ -140,7 +140,7 @@ These properties modify the "data rectangle" (i.e., the area that encloses the m
 
 | Property          | Type          | Description    |
 | :---------------- |:-------------:| :------------- |
-| retina            | Boolean       | Modifies for retina displays.|
+| retina            | Boolean       | Set to false to display pixel doubling when using the Canvas renderer on retina displays.|
 
 ### Range Properties
 
