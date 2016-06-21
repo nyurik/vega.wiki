@@ -148,7 +148,7 @@ Custom scale ranges can be defined within the configuration, and invoked by name
 
 ```json
 config.range = {
-  summer: ["#ffffe0", "#ffd59b", "#ffa474", "#f47461", "#db4551", "#b81b34", "#8b0000"]
+  "summer": ["#ffffe0", "#ffd59b", "#ffa474", "#f47461", "#db4551", "#b81b34", "#8b0000"]
 };
 ```
 ```json
