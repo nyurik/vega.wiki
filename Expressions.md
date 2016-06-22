@@ -12,6 +12,10 @@ __datum__
 
 In all cases, Vega includes a `datum` variable in the top-level scope, corresponding to an input data object. To lookup object properties, use normal JavaScript syntax (`datum.value`).
 
+__parent__
+
+When using expressions within mark definitions (e.g., as the `test` condition for [production rules](https://github.com/vega/vega/wiki/Marks#production-rules)), `parent` refers to the datum of the enclosing group mark. To lookup object properties, use normal JavaScript syntax (`parent.value`).
+
 __event__
 
 If the expression is being invoked in response to an event (e.g., within a signal stream handler), an `event` variable is also included. This variable consists of a standard JavaScript DOM event, providing access to bound properties of the event, such as `event.metaKey` or `event.keyCode`.
