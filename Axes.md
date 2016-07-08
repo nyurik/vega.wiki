@@ -13,8 +13,8 @@ Axes provide three types of tick marks: major, minor and end ticks. Minor ticks 
 | orient        | String        | The orientation of the axis. One of `top`, `bottom`, `left` or `right`. The orientation can be used to further specialize the axis type (e.g., a `y` axis oriented for the `right` edge of the chart).  By default, `x` axis is placed on the bottom and `y` axis is placed on the left. |
 | title         | String        | A title for the axis (none by default).|
 | titleOffset   | Number        | The offset (in pixels) from the axis at which to place the title.|
-| format        | String        | The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting).|
-| formatType    | String        | Set the type of formatter that should be used. One of `time`, `utc`, `string`, `number`. |
+| format        | String        | The formatting pattern for axis labels. Vega uses [D3's format pattern](https://github.com/mbostock/d3/wiki/Formatting) (`d3.format` if `formatType` is `number and `d3.timeFormat` if `formatType` is `time` or `utc`).|
+| formatType    | String        | Set the type of formatter that should be used. One of `time`, `utc`, `string`, `number`. For `string`, the data will be coerced to string type. |
 | ticks         | Number        | A desired number of ticks, for axes visualizing quantitative scales. The resulting number may be different so that values are "nice" (multiples of 2, 5, 10) and lie within the underlying scale's range.|
 | values        | Array         | Explicitly set the visible axis tick values.|
 | subdivide     | Number        | If provided, sets the number of minor ticks between major ticks (the value 9 results in decimal subdivision). Only applicable for axes visualizing quantitative scales.| 
