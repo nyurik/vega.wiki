@@ -105,8 +105,8 @@ All expression language functions, grouped by category.
 | Function      | Description    |
 | :------------ | :------------- |
 | `length` 	| returns the length of an array or string |
-| `indexof` 	| returns the first index of an element (for array inputs) or substring (for string inputs) |
-| `lastindexof` | returns the last index of an element (for array inputs) or substring (for string inputs) |
+| `indexof` 	| returns the first index of an element (for array inputs) or substring (for string inputs) e.g., `indexof('visualization', 'i') == 1` |
+| `lastindexof` | returns the last index of an element (for array inputs) or substring (for string inputs)  e.g., `lastindexof('visualization', 'i') == 10` |
 
 
 ### String Functions
