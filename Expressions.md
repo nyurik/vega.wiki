@@ -78,7 +78,7 @@ All expression language functions, grouped by category.
 | Function      | Description    |
 | :------------ | :------------- |
 | `now`		| returns the timestamp for the current time |
-| `datetime`    | returns a new `Date` instance _(year, month[, day, hour, min, sec, millisec])_ |
+| `datetime`    | returns a new `Date` instance _(year, month[, day, hour, min, sec, millisec])_  Note that, just like Javascript, `month` is 0-based. For example, `1` represents February. |
 | `date`        | returns the day of the month for a given date input, in local time |
 | `day`  	| return the day of the week for a given date input, in local time |
 | `year`        | returns the year for a given date input, in local time |
