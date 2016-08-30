@@ -106,7 +106,7 @@ vg.embed('#vis', embed_spec, function(error, result) {
 </script>
 ```
 
-By default, the parameter input widgets are included in the web page under the same parent DOM element. However, you can specify an alternative container for the widgets by using the `parameter_el` property of the embedding specification. All generated widgets are standard HTML form elements which you can style using CSS. To see an example (including the various class names used for the embedded widgets), check out the [vega-embed test CSS file](http://github.com/vega/vega-embed/test/style.css).
+By default, the parameter input widgets are included in the web page under the same parent DOM element. However, you can specify an alternative container for the widgets by using the `parameter_el` property of the embedding specification. All generated widgets are standard HTML form elements which you can style using CSS. To see an example (including the various class names used for the embedded widgets), check out the [vega-embed test CSS file](https://github.com/vega/vega-embed/blob/master/test/style.css).
 
 ## Vega Embed Specification Reference
 
