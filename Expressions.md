@@ -120,7 +120,9 @@ All expression language functions, grouped by category.
 | `replace` 	| replace a pattern with a given string (alias to `String.replace`) |
 | `slice` 	| slices a string into a substring (alias to `String.slice`) |
 | `substring` 	| extracts a substring from a string (alias to `String.substring`) |
-
+| `format`      | formats a string as a numeric value; the first argument must be a valid [d3-format specifier](https://github.com/d3/d3-format/) (e.g., `format(',.2f', datum.value)`) |
+| `timeFormat`  | formats a string as a local datetime; the first argument must be a valid [d3-time-format specifier](https://github.com/d3/d3-time-format/) (e.g., `timeFormat('%A', datum.timestamp)`) | 
+| `utcFormat`   | formats a string as a [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) datetime; the first argument must be a valid [d3-time-format specifier](https://github.com/mbostock/d3/wiki/Time-Formatting) (e.g., `utcFormat('%A', datum.timestamp)`). |  
 
 ### Regular Expression Functions
 
