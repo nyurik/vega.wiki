@@ -37,6 +37,6 @@ This page collates examples of Vega visualizations created by the broader commun
 <td width="33%"><a href="https://gist.github.com/randyzwitch/1dad850cbb12240d3181e142a065b3ed">GitHub-style "Punchcard"</a> by <a href="http://randyzwitch.com">Randy Zwitch</a><br><a href="https://gist.github.com/randyzwitch/1dad850cbb12240d3181e142a065b3ed"><img width="100%" src="http://i.imgur.com/BD7HjmT.png"></a></td>
 </tr>
 <tr> 
-      <td width="33%"><a href="https://bl.ocks.org/DavidLiebowitz/raw/c451449e683941e698f6c42d327f4589/">Peak Power Curve comparison</a> by David Liebowitz<br><a href="http://bl.ocks.org/DavidLiebowitz/raw/c451449e683941e698f6c42d327f4589/"><img width="100%" src="https://gist.github.com/DavidLiebowitz/c451449e683941e698f6c42d327f4589/thumbnail-png"></a></td>
+<td width="33%"><a href="https://bl.ocks.org/DavidLiebowitz/raw/c451449e683941e698f6c42d327f4589/">Peak Power Curve comparison</a> by David Liebowitz<br><a href="http://bl.ocks.org/DavidLiebowitz/raw/c451449e683941e698f6c42d327f4589/"><img width="100%" src="https://gist.githubusercontent.com/DavidLiebowitz/c451449e683941e698f6c42d327f4589/raw/2800c519e4209c93b5242a744eed1b59f5413261/thumbnail.png"></a></td>
 </tr>
 </table>
