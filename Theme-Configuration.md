@@ -1,6 +1,6 @@
 The same set of charts can be rendered with different custom configurations, resulting in different themes applied to the same underlying visualization specification. Properties in the configuration supplement those provided in a Vega JSON specification. Thus, one can omit certain properties (e.g., the `fill` color of marks) in order to automatically apply the theme's fill color value.
 
-For example, below are two bar charts. Both share the same JSON specification but are rendered with different theme configurations. The first uses an "Excel" theme while the second uses a "ggplot2" theme.
+For example, below are two bar charts. Both share the same JSON specification but are rendered with different theme configurations. The first uses an "[Excel](https://github.com/vega/vega/blob/master/examples/themes/excel.json)" theme while the second uses a "[ggplot2](https://github.com/vega/vega/blob/master/examples/themes/ggplot2.json)" theme.
 
 ![](https://vega.github.io/vega/images/excel_chart.png)![](https://vega.github.io/vega/images/ggplot_chart.png)
 
