@@ -132,7 +132,7 @@ Similarly, this long format aggregate transform:
   "type": "aggregate",
   "summarize": [
     {"field": "foo", "ops": ["valid"]},
-    {"field": "bar", "ops": ["sum", "media"], "as": ["s", "m"]}
+    {"field": "bar", "ops": ["sum", "median"], "as": ["s", "m"]}
   ]
 }
 ```
