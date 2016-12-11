@@ -15,7 +15,7 @@ Group marks also support the following additional properties:
 
 | Property            | Type                | Description  |
 | :------------------ |:-------------------:| :------------|
-| clip                | ValueRef &rarr; Boolean  | If true, and the group's `width` and `height` properties are specified, the contents of the group are clipped to its dimensions (i.e., any overflow is hidden).|
+| clip                | [ValueRef](https://github.com/vega/vega/wiki/Marks#value-references) &rarr; Boolean  | If true, and the group's `width` and `height` properties are specified, the contents of the group are clipped to its dimensions (i.e., any overflow is hidden).|
 
 ## Backing Data
 
