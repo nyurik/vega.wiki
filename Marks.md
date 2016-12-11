@@ -115,8 +115,8 @@ Handlebars also support a number of *filters* for text transformation. Filters a
 | slice:a,b     | returns a substring according to `String.slice(a, b)`.|
 | pad:n,pos     | pads the string with whitespace using the provided length (_n_) and optional position argument (_pos_).|
 | truncate:n,pos| truncates the string with the provided length (_n_) and an optional position argument (_pos_).|
-| number:fmt    | formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/mbostock/d3/wiki/Formatting) and accepts a valid D3 number format pattern.|
-| time:fmt      | formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/mbostock/d3/wiki/Time-Formatting) and accepts a valid D3 time format pattern.|
+| number:fmt    | formats the string as a number using the provided format (_fmt_) string. The filter uses [D3's formatting utilities](https://github.com/d3/d3-3.x-api-reference/blob/master/Formatting.md) and accepts a valid D3 number format pattern.|
+| time:fmt      | formats the string as a date/time using the provided format (_fmt_) string. The filter uses [D3's time formatting utilities](https://github.com/d3/d3-3.x-api-reference/blob/master/Time-Formatting.md) and accepts a valid D3 time format pattern.|
 
 
 For example,
