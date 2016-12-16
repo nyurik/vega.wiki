@@ -242,4 +242,4 @@ Rule marks offer a convenient way to draw horizontal and vertical lines (e.g., t
 
 ## group
 
-Group marks have the same visual properties as __rect__ marks. They can also contain children marks, as well as scales, axes and legends. See the [[Group Marks]] page for more details.
+Group marks have the same visual properties as __rect__ marks. They can also contain children marks, as well as [[scales]], [[axes]] and [[legends]]. See the [[Group Marks]] page for more details.
