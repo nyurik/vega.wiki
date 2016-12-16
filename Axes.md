@@ -50,6 +50,7 @@ The following example shows how to set custom colors, thickness, text angle, and
          "strokeWidth": {"value": 2}
        },
        "labels": {
+         "text": {"template": "{{datum.data|number:'+,'}}"},
          "fill": {"value": "steelblue"},
          "angle": {"value": 50},
          "fontSize": {"value": 14},
