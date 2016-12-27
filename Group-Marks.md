@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Group Marks**
 
-Group marks are a special kind of mark that can contain other marks. A group mark definition is in many ways similar to the top-level [[Visualization]] definition: a group can contain scales, axes, legends and marks. However, note that one can not set top-level `width`, `height`, `padding` or `data` definitions. Instead, group marks use the same `"from"` data definition and visual property sets as other marks.
+Group marks are a special kind of mark that can contain other marks. A group mark definition is in many ways similar to the top-level [[Visualization]] definition: a group can contain [[scales]], [[axes]], [[legends]] and [[marks]]. However, note that one can not set top-level `width`, `height`, `padding` or `data` definitions. Instead, group marks use the same `"from"` data definition and visual property sets as other marks.
 
 Group marks can be used in a variety of designs. For example:
 * To incorporate multiple visualizations within the same Vega specification.
@@ -25,7 +25,7 @@ Groups differ from other mark types in their ability to contain children marks. 
 
 ## Scales, Axes and Legends
 
-Groups can also contain their own `scales`, `axes`, and `legends` definitions. These definitions are the same as those used in a top-level visualization definition, barring a few simple differences:
+Groups can also contain their own [[scales]], [[axes]], and [[legends]] definitions. These definitions are the same as those used in a top-level visualization definition, barring a few simple differences:
 
 * Scales, axes and legends defined at the group level reference the width and height values of the current group, _not_ the top-level visualization.
 * If a scale is defined using the same name as a previously defined scale, the pre-existing scale will be shadowed (overloaded) by the new definition within the context of this group. Scale definitions cascade, so that any (non-shadowed) scales defined at a higher level are still accessible.
