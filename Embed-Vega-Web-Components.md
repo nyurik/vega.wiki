@@ -142,7 +142,7 @@ Each parameter definition describes the signal to manipulate, interactive widget
 | Property  | Type          | Description    |
 | :-------- | :------------ | :------------- |
 | `type`    | String        | The input type of this parameter, which determines the form of input widget generated. The supported options are `"checkbox"` (a single checkbox widget), `"range"` (a numeric slider), `"radio"` (a group of radio buttons), `"select"` (drop-down menu) and `"text"` (text entry box). (__required__)  |
-| `signal`  | String        | The name of the [signal](Signal) associated with this parameter. If this signal is not defined within the Vega specification, it will be automatically added. (__required__) |
+| `signal`  | String        | The name of the [signals](Signal) associated with this parameter. If this signal is not defined within the Vega specification, it will be automatically added. (__required__) |
 | `name`    | String        | The display name to use for this parameter within the generated HTML. If unspecified, the signal name will be used. |
 | `rewrite` | Array&lt;String&gt; | An array of rewrite rules indicating properties in the input Vega spec that should be added or re-written to reference the signal name of this parameter. Each rewrite rule string should be a legal JavaScript access path (e.g., `foo[0].bar['baz']`). Except for the very last property in the path, all elements must already exist in the Vega spec JSON. |
 | `value`   | String &#124; Number &#124; Boolean | The initial value at which to set the signal. |
