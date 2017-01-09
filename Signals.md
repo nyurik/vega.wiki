@@ -37,6 +37,28 @@ A signal definition, and its use in the rest of a specification, looks something
 }
 ```
 
+## Available Events
+| Property            | Description  |
+| :------------------ |:------------ |
+| click | ... |
+| dblclick | ... |
+| dragenter | ... |
+| dragleave | ... |
+| dragover | ... |
+| keydown | ... |
+| keypress | ... |
+| keyup | ... |
+| mousedown | ... |
+| mousemove | ... |
+| mouseout | ... |
+| mouseover | ... |
+| mouseup | ... |
+| mousewheel | ... |
+| touchend | ... |
+| touchmove | ... |
+| touchstart | ... |
+| wheel | ... |
+
 ## Signal Properties
 
 | Property            | Type                | Description  |
