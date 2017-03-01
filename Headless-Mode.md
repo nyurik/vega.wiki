@@ -32,7 +32,7 @@ bin/vg2svg -h test/spec/bar.json bar.svg
 
 Render the choropleth example to a PNG file. A base directory is specified for loading data files:
 ```
-bin/vg2png -b test/ test/spec/bar.json bar.svg
+bin/vg2png -b test/ test/spec/bar.json bar.png
 ```
 
 Render the arc example to SVG and pipe through svg2pdf (requires [svg2pdf](http://brewformulas.org/Svg2pdf)):
