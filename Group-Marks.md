@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Group Marks**
 
 Group marks are a special kind of mark that can contain other marks. A group mark definition is in many ways similar to the top-level [[Visualization]] definition: a group can contain [[scales]], [[axes]], [[legends]] and [[marks]]. However, note that one can not set top-level `width`, `height`, `padding` or `data` definitions. Instead, group marks use the same `"from"` data definition and visual property sets as other marks.
