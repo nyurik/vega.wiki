@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ **Documentation**
 
 __Vega__ is a _visualization grammar_: a declarative format for describing and creating data visualizations. Other, existing grammars ([Wilkinson's Grammar of Graphics](http://books.google.com/books/about/The_Grammar_of_Graphics.html?id=_kRX4LoFfGQC), [Wickham's ggplot2](http://ggplot2.org/) [Tableau's VizQL](http://www.tableausoftware.com/products/technology), and [Vega-Lite](https://github.com/vega/vega-lite)) focus on rapid generation of charts to support analysis. However, in service of rapid specification these systems make a number of decisions on behalf of the user, and also impose limits on the type of visualizations one can create. Vega is intended to be lower-level, enabling fine-grained control of the visualization design. Vega's model of visualization design is intimately influenced by the [Protovis](http://protovis.org) and [D3](http://d3js.org) frameworks, and [research](http://idl.cs.washington.edu) at Stanford and the University of Washington.
