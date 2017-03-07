@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Marks**
 
 Marks are the basic visual building block of a visualization. Similar to other mark-based frameworks such as [Protovis](http://protovis.org), marks provide basic shapes whose properties can be set according to backing data. Mark properties can be simple constants or data fields, and [[Scales]] can be used to map from data to property values. The basic supported mark types are [[rectangles|Marks#rect]] (`rect`), plotting [[symbols|Marks#symbol]] (`symbol`), general [[paths or polygons|Marks#path]] (`path`), [[circular arcs|Marks#arc]] (`arc`), [[filled areas|Marks#area]] (`area`), [[lines|Marks#line]] (`line`), horizontal and vertical [[rules|Marks#rule]] (`rule`), [[images|Marks#image]] (`image`) and [[text labels|Marks#text]] (`text`).
