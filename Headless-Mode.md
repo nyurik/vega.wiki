@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Headless Mode**
 
 Vega can be run server-side using node.js to render visualizations outside the browser. When running in "headless" mode, Vega can render specifications directly to PNG (using [node-canvas](https://github.com/LearnBoost/node-canvas)) or SVG.
