@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 This page collates examples of Vega visualizations created by the broader community, to complement the ones found in the [Vega Live Editor](http://vega.github.io/vega-editor/). Feel free to edit the page and add your own!
 
 <table>
