@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 The following configuration needs to be used to get webpack working with vega. Be sure to be using vega-scenegraph 1.0.15 or higher.
 
 ### package.json devDependencies
