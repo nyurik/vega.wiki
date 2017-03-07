@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Runtime**
 
 The Vega runtime takes a Vega spec as input, parses it, and generates an interactive visualization in your browser using HTML5 technologies.
