@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Streaming Data**
 
 Vega 2.0 supports streaming data through a set of operators that can be used within the specification, and API endpoints on the [View component](#view-component-streaming-api). 
