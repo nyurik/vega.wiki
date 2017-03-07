@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Tutorial**
 
 This tutorial is intended to introduce you to the basics of Vega. We'll look at a bar chart with tooltips, and deconstruct it into its component elements. After completing the tutorial, you should be ready to start exploring and modifying Vega visualizations.
