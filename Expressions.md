@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 To enable custom calculations, Vega includes its own _expression language_ for writing basic formulas. These expressions are used by the [filter](https://github.com/vega/vega/wiki/Data-Transforms#-filter) and [formula](https://github.com/vega/vega/wiki/Data-Transforms#-formula) transforms to modify data, and within [signal](https://github.com/vega/vega/wiki/Signals) definitions to process user input.
 
 The expression language is a restricted subset of JavaScript. All basic arithmetic, logical and property access expressions are supported, as are boolean, number, string, object (`{}`) and array (`[]`) literals. 
