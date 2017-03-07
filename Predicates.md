@@ -1,3 +1,5 @@
+**This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
+
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Predicates**
 
 Top-level predicates have been **deprecated** in favour of specifying `test` expressions inline with [production rules](Marks#production-rules). This documentation is provided for posterity. 
