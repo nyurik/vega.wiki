@@ -1,3 +1,5 @@
+**Vega-Embed documentation for the latest version is at https://github.com/vega/vega-embed**
+
 **This wiki documents Vega version 2. For Vega 3 documentation, see [vega.github.io/vega](https://vega.github.io/vega/).**
 
 > [Wiki](Home) ▸ [[Documentation]] ▸ **Embed Vega Web Components**
