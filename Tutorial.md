@@ -8,7 +8,7 @@ This tutorial is intended to introduce you to the basics of Vega. We'll look at 
 
 Here is one of the most basic (but also most useful!) forms of visualization, the humble bar chart:
 
-![Vega Bar Chart](http://vega.github.io/vega/images/bar1.png)
+![Vega Bar Chart](https://github.com/vega/vega/blob/master/docs/examples/img/bar-chart.png)
 
 Here is the Vega specification that defines this bar chart. First take a look over the full definition; we'll then examine each part in turn.
 
