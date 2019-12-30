@@ -132,6 +132,7 @@ Here is the complete vega-embed specification definition, broken down by categor
 | `parameter_el` | String           | A CSS selector string indicating the DOM element to which to add the generated HTML input elements. By default, input elements are placed within a new `div` element under the container specified by the first argument of the `vg.embed` function; this parent `div` is added to the document _after_ the Vega View instance. |
 
 ### Configuration Propeties
+See how to set these parameters [here](https://stackoverflow.com/a/59536439/287948).
 
 | Property      | Type          | Description    |
 | :------------ | :------------ | :------------- |
